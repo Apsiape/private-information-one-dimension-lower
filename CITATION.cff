@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: Please cite the paper. This repository supplies its source and programs.
+type: software
+title: "Private information lives one dimension lower than total information in commuting thermal memories"
+version: "1.1.0"
+doi: "10.5281/zenodo.25371719"
+date-released: '2026-12-18'
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25371719"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25394482"
+    description: "Version 1.1.0"
+license: [CC-BY-4.0, MIT]
+authors: [{"family-names": "Douglas", "given-names": "Seth", "orcid": "https://orcid.org/0009-0007-4708-3252"}, {"family-names": "Mghirbi", "given-names": "Nidhal", "orcid": "https://orcid.org/0009-0005-6534-1118"}]
+keywords: ["passive quantum memory", "private information", "secret key", "Gibbs states", "Davies generators", "energy barriers", "self-correcting quantum memory", "noncommuting Hamiltonians"]
+abstract: "How much information can a thermal memory keep secret from an observer holding the purified bath? We study bounded local Hamiltonians on boxes and tori of side L under Gibbs-preserving Markov dynamics with dissipation in every single-site direction. In dimension D>=3, commuting interactions and sufficiently small local perturbations of them allow even one reliable secret bit or qubit only if log(1+T)<= C L^(D-2) at time T. Ordinary bits can survive on the larger logarithmic scale L^(D-1) up to logarithmic losses at low temperature. With N=L^D and u=1+log(1+T), one bath measurement chosen before the input leaves at most C L^D u^(-2/(D-2)) nats of conditional mutual information between the output and any reference. This bound also holds for noncommutation confined to a bounded number of parallel bands. For general interactions a quantum register gives a private information density bound of order u^(-2/(D-1)), the square of our total density bound. For commuting interactions in D>=3 after a wait of at least N^(10) time units, one classical label and a quantum register of log dimension at most C L^D u^(-2/(D-2)) suffice to approximate the entire channel without shared entanglement."

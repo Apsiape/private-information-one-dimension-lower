@@ -1,0 +1,149 @@
+\section{Many ordinary bits at low temperature}\label{classical}
+We construct a diagonal memory for continuous-time dynamics. A locally testable code supplies many parity constraints. The routing and layout lemmas realize them using wide Ising strips, as in the strategy of \cite[Theorem B]{capacity}. A linear-algebra estimate controls simultaneous failed constraints in the Gibbs law. We then bound the rate of changes of the decoded label in stationarity. For long-lived classical labels in specific toric and periodic CSS memories see Wang \cite[Theorems III.2 and III.3]{wangtoric} and \cite[Theorem 1.1]{wanglate}. Here the number of bits grows with the boundary scale, and Corollary~\ref{public} analyzes access to them by the purified bath.
+
+\begin{thm}[Classical lower bound]\label{example}
+For every $D\ge2$ there is a fixed $\beta_0$ such that at each fixed $\beta\ge\beta_0$ there are, on an unbounded sequence of sides $L$, engineered diagonal Hamiltonians satisfying \aref{local} with a bounded number of spins per site. Under the complete exact dynamics of Definition~\ref{exact}, for fixed $\kappa>0$, they store
+\begin{equation}\label{lowerclass}
+ k\ge c(L/\log L)^{D-1}\quad\text{bits jointly up to}\quad
+ T=\exp\!\left(c'(L/\log L)^{D-1}\right).
+\end{equation}
+The block error for every message is at most $\exp[-c''(L/\log L)^{D-1}]$. The encoding is the Gibbs state conditioned on a decoded label, with mean exactly $\sigma$. The interactions are spatially nonuniform. The conclusion holds for boxes and tori.
+\end{thm}
+
+\subsection{A code and a bounded-density layout}
+\begin{lem}[Parity checks with global soundness]\label{ltc}
+There is an infinite family of binary linear codes $\cC\subset\bF^n$ of dimension at least $c_* n$ and minimum distance at least $d_* n$, with a list of $O(n)$ bounded-weight, bounded-incidence parity checks satisfying
+\begin{equation}\label{soundness}
+ \#\{\text{checks rejected by }x\}\ge a_*\,\dist_{\rm Ham}(x,\cC).
+\end{equation}
+Here $c_*,d_*,a_*>0$ are constants and the distance counts bits.
+\end{lem}
+\begin{proof}
+Use the left/right Cayley codes of Dinur, Evra, Livne, Lubotzky and Mozes \cite[Theorem 4.1, Definition 4.3 and Eqs.~(4.3)--(4.4)]{ltc} at a fixed positive rate. For their fixed degree $r_*$ there are $r_*^2$ squares at a vertex and each square has four incident vertices, so $n=|V_*|r_*^2/4$ for vertex set $V_*$. A uniformly random vertex rejects with probability at least $\kappa_*\,\dist_{\rm Ham}(x,\cC)/n$ for fixed soundness $\kappa_*>0$. Multiply by $|V_*|$ to get the number of rejecting vertices. Replace each local linear membership condition by a basis of parity equations for its orthogonal space. Every rejected test violates at least one equation. Each bit meets only a bounded number of vertices, each supplying at most $r_*^2$ equations. This gives \eqref{soundness} with $a_*=4\kappa_*/r_*^2$ and the required incidence bound.
+\end{proof}
+
+\begin{lem}[Permutation routing]\label{routing}
+In a $d$-dimensional mesh of side $M$, any permutation is realized by at most $C_d M$ layers of disjoint nearest-neighbour swaps.
+\end{lem}
+\begin{proof}
+On a line, sort by destination using alternating odd and even bonds. It suffices to sort every thresholding of the keys into zeros and ones, since compare-and-exchange commutes with thresholding and an unsorted pair survives some threshold. Label zeros from the left and ones from the right. An initially inverted pair of a one and zero of indices $i,j$ crosses by phase $2(i+j)$. Indeed each intervening one must first cross that zero and has smaller index, and each intervening zero must cross that one and has smaller index. No new intervening label can enter before the pair crosses, since the relative order within a type is fixed. After the earlier crossings the pair is adjacent until swapped within two phases. This proves the claim by induction.
+
+For the induction on $d$ use first-coordinate slices as vertices on the two sides of a bipartite multigraph. Each item supplies an edge from its starting slice to its final slice. Every degree is $M^{d-1}$. Any subset on the left has at least as many neighbours by counting its edges, so Hall's theorem gives a perfect matching. Repeated removal partitions the edges into matchings indexed by transverse positions. Within each starting slice route items to those positions by induction. Along each first-coordinate line the destinations now form a permutation of the slices. Route along the lines and then inside the final slices. Parallel routing inside distinct slices gives a linear total number of layers.
+\end{proof}
+
+\begin{defn}[Incidence rectangles and energy]\label{wires}
+Place the $n$ variables and the checks on two copies of a $(D-1)$-dimensional mesh of side $M=\Theta(n^{1/(D-1)})$ large enough for both. An incidence is a variable appearing in a check. Greedily colour incidence edges into matchings, using at most twice the maximum degree since only the two endpoints forbid colours. With dummy positions complete each matching to a permutation. Use \lref{routing} in parallel for the bounded number of matchings.
+
+Let $w_n=\lceil C_w\log(2n)\rceil$. Space mesh vertices $4w_n$ apart and give each routing layer height $4w_n$ in the last \emph{spatial} coordinate. Interpolate a swap by moving one horizontal unit per unit rise and a wait by rising vertically. Pad the routings to common height $H_*=\Theta(Mw_n)$. For each incidence let $p(t)$ denote its resulting lattice path. Give it a distinct spin at each abstract grid vertex
+\begin{equation}\label{rectangle}
+ (t,i)\ \mapsto\ p(t)+i e_1,\qquad 0\le t\le H_*,\quad 0\le i<w_n ,
+\end{equation}
+where $e_1$ is the first horizontal unit vector. Spins from different rectangles stay distinct even when their positions coincide.
+
+Put a root spin at each variable. Impose equality on every abstract grid edge and from each root to the $(0,0)$ corner of every incident rectangle. At each top location impose the original check on the arriving $(H_*,0)$ corners. The energy is the sum of violation indicators. In binary notation a clause on $x_1,\ldots,x_j$ has energy $x_1\oplus\cdots\oplus x_j$, including equality for $j=2$.
+\end{defn}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.87]
+\begin{scope}
+\foreach \x in {0,2.1,4.2}{
+ \fill[ink] (\x,0) circle (.09);
+ \fill[ink] (\x-.09,4.2) rectangle ++(.18,.18);}
+\foreach \x/\col in {0/sea,2.1/rust,4.2/ink}{
+\pgfmathsetmacro{\endx}{\x<3 ? 2.1-\x : \x}
+\draw[\col!22,line width=9pt,line join=round] (\x,0.12)--(\x,1)--(\endx,3.1)--(\endx,4.1);
+\draw[\col,thick] (\x,0.12)--(\x,1)--(\endx,3.1)--(\endx,4.1);}
+\node[above] at (2.1,4.46) {check locations};
+\node[below] at (2.1,-.13) {roots};
+\node[align=center,fill=white,inner sep=2pt] at (3.15,2.06) {distinct\\spins};
+\draw[flow] (2.38,2.06)--(1.33,2.06);
+\end{scope}
+\begin{scope}[shift={(8.2,.08)}]
+\draw[step=.52,ink!48] (0,0) grid (2.6,4.16);
+\draw[ink] (0,0) rectangle (2.6,4.16);
+\draw[sea,very thick] (0,0)--(0,4.16);
+\fill[sea] (0,0) circle (.095) (0,4.16) circle (.095);
+\draw[rust,line width=1.5pt] (0,1.3)--(.78,1.3)--(.78,1.82)--(1.82,1.82)--(1.82,2.34)--(2.6,2.34);
+\foreach \x/\y in {0/1.3,2.6/2.34}\fill[rust] (\x,\y) circle (.07);
+\node[left] at (-.15,0) {$(0,0)$};
+\node[left] at (-.15,4.16) {$(H_*,0)$};
+\node[below] at (1.3,-.2) {$w_n$ columns};
+\node[above] at (1.3,4.35) {one rectangle};
+\node[right,align=left,rust] at (2.85,2.34) {dual\\path};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, one matching routed between the two meshes. A crossing uses separate spins. Right, the abstract rectangle of an incidence. If its designated corners disagree, a dual path of violated bonds joins the highlighted side to the complementary boundary arc.}\label{wirefig}
+\end{figure}
+
+\begin{lem}[Locality of the layout]\label{layout}
+The energy of Definition~\ref{wires} obeys the local bounds on a side $L=\Theta(Mw_n)$ with constants independent of $n$. Its zero-energy patterns on used spins correspond bijectively to $\cC$.
+\end{lem}
+\begin{proof}
+At a given height, a physical position can be hit only from starting mesh vertices of that layer within $5w_n$ in horizontal maximum distance. There are boundedly many such vertices per matching at spacing $4w_n$. Each contributes at most one value of $i$ to that position. The extra roots and the number of matchings are bounded per position. Thus a constant number of binary spins per site suffices. Bonds have maximum-coordinate diameter at most one even during a diagonal step. Root equalities and top equations involve spins at the same location, with bounded incidence by \lref{ltc}. The height, mesh width and end padding all fit in a cube of the stated side. Leave wrap-around interactions absent on a torus. At zero energy every rectangle is constant, equal to its root. The top equations then say exactly that the root word belongs to the code.
+\end{proof}
+
+\subsection{A joint probability bound for failed checks}
+\begin{lem}[Specified failures]\label{coset}
+Let $s(x)$ be the vector of violations of a homogeneous binary linear system with unit cost per clause. For its Gibbs law and $q_0=e^{-\beta}$, any specified set of clauses $J_0$ satisfies
+\begin{equation}\label{violations}
+ \bP_\sigma[s_j=1\text{ for all }j\in J_0]\le q_0^{|J_0|}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Each attainable syndrome has the same number of preimages under the linear map $s$, so its weight is proportional to $q_0^{|s|}$. Fixing zeros on $J_0$ leaves a subspace $B$ of possible syndromes on the remaining positions. Fixing ones leaves either the empty set or a translate $y+B$. For the latter,
+\[
+ \sum_{x\in y+B}q_0^{|x|}
+ =\frac1{|B^\perp|}\sum_{v\in B^\perp}(-1)^{v\cdot y}
+ \prod_i\big(1+(-1)^{v_i}q_0\big).
+\]
+This follows by expanding the indicator in binary characters. Every product is nonnegative, so the sum is largest for $y=0$. Multiply by $q_0^{|J_0|}$ and compare with the contribution of the all-zero restriction in the denominator. Redundant equations cause no change.
+\end{proof}
+
+\begin{lem}[A failed transport has a path of violations]\label{dual}
+In one rectangle, call transport bad if the designated corners differ. This event is covered by witnesses, each requiring a specified set of violated grid bonds. The sum of $q_0^{\text{number of bonds}}$ over the witnesses is at most
+\begin{equation}\label{peierls}
+ C\sum_{j\ge1}(j+2)(4q_0)^j
+ +C(H_*+w_n)\sum_{j\ge w_n-2}(4q_0)^j
+\end{equation}
+for $w_n\ge3$ and $H_*\ge w_n$.
+\end{lem}
+\begin{proof}
+Draw the dual edges of the violated bonds with a separate leaf at each violated perimeter bond. Each interior dual vertex has even degree, since walking around a square changes the spin an even number of times. The two boundary arcs between the designated corners each contain an odd number of leaves if the corner values differ. Pair edges at internal vertices to make trails. Some trail must join the two arcs, since pairing the leaves within either arc alone is impossible. Erase loops to obtain a simple path.
+
+Start that path on the long side between the designated corners. For a fixed starting bond the number of length-$j$ paths is at most $4^j$. For $j<w_n-2$ the path cannot reach the opposite long side, so its starting point must be within $j+2$ of one end to reach a short side. This gives at most $C(j+2)$ choices. For longer paths the entire perimeter supplies at most $C(H_*+w_n)$ choices. Summing the weights proves \eqref{peierls}.
+\end{proof}
+
+\begin{prop}[Roots far from the code are exponentially rare]\label{rare}
+For sufficiently large fixed $\beta$ and sufficiently large fixed $C_w$, the root string $x$ satisfies
+\begin{equation}\label{bad}
+ \bP_\sigma[\dist_{\rm Ham}(x,\cC)\ge d_*n/4]\le e^{-c_1' n}
+\end{equation}
+for some $c_1'>0$ and all sufficiently large code lengths in the family.
+\end{prop}
+\begin{proof}
+List the bad transports, failed bottom equalities and failed top checks as events. Each single-clause event has witness weight $q_0$. Although events can share spins, the lists of clauses used by witnesses for distinct events are disjoint. For any specified events choose one witness each, apply \eqref{violations} to the union of their required failures and sum over choices. The resulting upper bound is the product of their witness sums. No independence of the rectangles is required.
+
+Each violated outer check on the roots requires at least one event associated with that check. Every event is associated with just one outer check. Thus \eqref{soundness} requires at least $\alpha n$ events on the left of \eqref{bad}, where $\alpha=\min(a_*d_*/4,1/2)$. There are at most $C_0'n$ events altogether. Choose $\eta>0$ with $2^{C_0'}\eta^\alpha<1$. First choose $\beta_0$ so $q_0$ and the first term of \eqref{peierls} are at most $\eta/2$ for $\beta\ge\beta_0$. Next increase $C_w$ until the second term tends to zero as $n$ grows at $\beta_0$, using $H_*=\Theta(n^{1/(D-1)}\log(2n))$. This choice works for larger $\beta$ as well. A union bound over subsets of $\lceil\alpha n\rceil$ events gives at most $2^{C_0'n}\eta^{\alpha n}$.
+\end{proof}
+
+\subsection{Stationarity turns the estimate into a lifetime}
+\begin{proof}[Proof of \thref{example}]
+Choose once for each coset of $\cC$ a minimum-weight representative $r(x+\cC)$, breaking ties within that coset. Decode the roots by
+\[
+ D_{\rm cl}(x)=x-r(x+\cC)\in\cC .
+\]
+This is a nearest codeword and satisfies $D_{\rm cl}(x+c)=D_{\rm cl}(x)+c$ for $c\in\cC$. By \lref{layout} each $c$ extends to a zero-energy configuration. Its addition preserves every syndrome and permutes the decoded labels transitively. Under the Gibbs law these labels are therefore uniform. For a desired label use the Gibbs law conditioned on it. Their uniform mixture is exactly the Gibbs state.
+
+As in \corref{heat}, the diagonal chain for Definition~\ref{exact} changes a single cell to any proposed new value with rate $\kappa\min(1,e^{-\beta\Delta E})$. The drift acts trivially on diagonal states. The total exit rate is at most $CN$ and a jump changes at most a fixed number of roots. If the source has distance less than $d_*n/4$ from the code, its nearest codeword remains within distance strictly below $d_*n/2$ after a jump for all large $n$. It is still uniquely nearest. A change of label therefore requires a source in \eqref{bad}.
+
+For a uniform message the process starts in stationarity. Integrating the jump intensity from bad sources up to $t$ bounds the probability of any change by $CNt e^{-c_1'n}$. Addition of each extended word preserves energies and permutes proposals, so the bound holds separately for every initial label. For $t\le e^{c_1'n/3}$ it is exponentially small in $n$, since $N$ is polynomial in $n$. Finally $\log L=\Theta(\log n)$ and $L=\Theta(n^{1/(D-1)}\log(2n))$. Together with \lref{ltc} this proves \eqref{lowerclass}.
+\end{proof}
+
+\begin{cor}[A thin wire suffices for a static barrier]\label{thin}
+With one column per incidence, the linear system of Definition~\ref{wires} has $k=\Theta(n)$, $L=O(n^{1/(D-1)})$ and minimum barrier $\Omega(n)$.
+\end{cor}
+\begin{proof}
+Use the occupied spins only. The zero-energy correspondence still holds. A single-bit path to a different ground word first reaches root distance $\lceil d_*n/4\rceil$ from the initial word while that word is still uniquely nearest for large $n$. By \eqref{soundness}, order $n$ outer checks fail. Each needs a distinct failed clause, because differing endpoints of a path require a failed bond. The layout bound now has constant width. This proves the claimed static order.
+\end{proof}
+The long-path term of \eqref{peierls} explains the role of the logarithmic width at positive temperature. The static crossing argument by itself does not suppress thermal errors on a long wire.

@@ -1,0 +1,25 @@
+\section{Discussion and outlook}\label{outlook}
+The distinction between total and private memory can be seen in a single experiment. The classical example has a Gibbs mean, yet one observer of the purified bath can recover the entire stored message.
+
+\begin{cor}[A public message in three dimensions]\label{public}
+In the three-dimensional family of \thref{example} at sufficiently low fixed temperature, choose $\log T$ equal to a sufficiently small fixed multiple of $(L/\log L)^2$. Both the lattice decoder and an observer of the purified bath recover the uniform message of order $(L/\log L)^2$ bits with block errors tending to zero along this family.
+\end{cor}
+\begin{proof}
+The lattice error is exponentially small in the message length. By \eqref{whole} the residual conditional mutual information tends to zero, since the negative term of order $(L/\log L)^2$ in its logarithm dominates the positive term of order $L$. The error terms in \pref{messages} tend to zero even in absolute units, so $H(M\mid Z)$ tends to zero in nats. For each $z$ the entropy dominates minus the logarithm of the largest conditional probability. Choose a most likely label given $z$. By convexity of the exponential the mean success probability is at least $\exp[-H(M\mid Z)]$, which tends to one.
+\end{proof}
+
+This conclusion uses access to a purification. An observer of one reservoir component may have far less information. A spatially local measurement theorem would require a specification of the dilation and of the accessible subsystems. The present theorem is invariant under isometries on the environment and allows a global measurement.
+
+\subsection{Private information with noncommuting interactions}\label{noncommuting}
+There are two ways to keep a classical answer. Noncommuting terms confined to bands can be put wholly in the family whose collars we never measure. Small perturbations throughout the system allow a preliminary measurement that determines where to place the collars. In the general case a quantum register gives a density bound, but measuring it may increase conditional mutual information.
+
+Claim L in Appendix~\ref{screening} asks for one local estimate that would give compatible classical answers at the cost of cutting a thin panel across its short direction. Its implication includes explicit logarithmic losses. It is a sufficient condition. Equilibrium decay of conditional mutual information alone does not control the effect of measuring several collars on a state chosen by the encoder.
+
+\subsection{Endpoint losses and temperature}
+In the classical construction a single column per wire suffices for the energy barrier. At positive temperature the path count instead uses a width logarithmic in the code length. It remains to decide whether a bounded-density system can attain the full $L^{D-1}$ scale in both the number of ordinary bits and the logarithm of their lifetime at fixed temperature.
+
+For commuting quantum memories in $D\ge3$, achieving both quantities at order $L^{D-2}$ would close even the logarithmic gap in the conditional comparison. In dimension two our argument gives an upper bound on a residual information quantity with a power $2/3$ of time. We do not know its optimal power. For qubits alone in commuting planar samples, Wang's bound is already linear in $n/m$ up to a logarithm \cite[Theorem 11.1]{wang}. More quantitative control of the constants as the temperature decreases would also be needed to compare the two time scales in small systems.
+
+\section*{How this work was done}\phantomsection\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The upper bounds use entropy production, finite-dimensional operator inequalities and geometric counts. The lower classical estimate uses a coding theorem, a character sum and a count of paths on a rectangle. The local energy rule is checked on its binary inputs as described in Appendix~\ref{imports}. The asymptotic estimates follow from the proofs. The quantum comparison is conditional on \aref{yuaninput}. No formal proof certificates are claimed for the results of this paper.

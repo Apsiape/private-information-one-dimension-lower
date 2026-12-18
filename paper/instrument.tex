@@ -1,0 +1,106 @@
+\section{A first measurement for small perturbations}\label{instrument}
+Assume \aref{smallhyp} and the physical dynamics of Assumptions~\ref{local}--\ref{bath}. First we recover the half-power tests. We then resolve a positive matrix into a sum indexed by separated sets. The resulting measurement transfers the tests exactly in mean and determines where the second measurement will act.
+
+\begin{lem}[Half powers for the actual Hamiltonian]\label{pertpower}
+For sufficiently small $\eps_0$ the conclusion of \pref{summed} holds at $s=1/2$.
+\end{lem}
+\begin{proof}
+For $B$ on $l$ sites and $|x|\le1$ only the terms of $K_c$ meeting its support survive in $\Gamma_x^{K_c}(B)$. It has support in the $r$-enlargement and norm at most $e^{2l\beta J_c}\norm B$. Write $e^{xK}=e^{xK_c}F(x)$. The left generator of $F$ is $\sum_\nu\Gamma_{-x}^{K_c}(V_\nu)$, with bounded incidence and support size, and term norms at most $e^{C\beta J_c}\eps_0$. For bounded initial support, the time-ordered commutator series of $F B F^{-1}$ at order $j$ has at most $C^j j!$ contributing lists by the argument of \lref{radius}. The simplex costs $1/j!$ for $0\le x\le1/2$. Each resulting support has at most $C(j+1)$ sites. Thus even after the final conjugation by $e^{xK_c}$ the series is bounded by
+$C e^{C\beta J_c}\norm B\sum_{j\ge0}(C e^{C\beta J_c}\eps_0)^j$.
+This controls the bounded words needed in \lref{remove}.
+
+Choose the zero-height rotation in \lref{line}. At $w=1/2$ the commutator identity of \lref{interpolate} gives the filtered Hilbert--Schmidt errors directly since $\tau^{1/4}\widehat J_{j\ell}\tau^{-1/4}=J_{j\ell}$ and $\tau^{-1/4}\widehat J_{j\ell}\tau^{1/4}=\Gamma_{1/2}(J_{j\ell})$. The product rule and the conjugation bound just proved give \eqref{vprime} for the actual $K$. The compactness and Gaussian uniqueness proof of \lref{remove}, then the limit in \pref{summed}, give $g_{1/2}(S)\le CN/T$.
+\end{proof}
+
+Bakshi, Liu, Moitra and Tang \cite[Theorems 1.5 and 4.18]{blmt} use a positive product expansion to prove high-temperature separability. Here the matrix being expanded is the relative weight $e^{K_c/2}e^{-K}e^{K_c/2}$. The commuting Gibbs state itself can be entangled at low temperature. We will need a positive-order bound that survives weighting by any input. Our earlier paper \cite[Sections 14.2 and 16.2]{tolerance} expands this relative weight over connected sets and resolves it positively with random marked sets. Goel \cite[Section 5.1, Eqs.~(5.1)--(5.2)]{goelweak} gives the closely related positive expansion over compatible connected families and its operator-order tail bound. We give the version used by the instrument below.
+
+\begin{defn}[Connected perturbations]\label{roots}
+Associate to the index $\nu$ of a perturbation the set $U_\nu=(\mathrm{supp}\,V_\nu)^{+r}$. Join indices if their sets have distance at most $100r+100$. For a nonempty connected set $\gamma$ put
+\[
+ m_\gamma=|\gamma|,\qquad U_\gamma=\bigcup_{\nu\in\gamma} U_\nu,\qquad H_\gamma=U_\gamma^{+5r}.
+\]
+A family $\mathcal D$ is compatible if its members are disjoint with no edges between them. The $H_\gamma$ in such a family have mutual distances greater than $20r$. Their diameters and volumes are at most $C_bm_\gamma$. At most $C_b^m$ sets of size $m$ have $H_\gamma$ containing a specified site. Indeed start at one of the boundedly many nearby indices and traverse a spanning tree in $2m-2$ steps of a bounded-degree graph. The visited vertices determine the set.
+\end{defn}
+
+\begin{lem}[Positive resolution]\label{resolution}
+Let $Q=e^{K_c/2}e^{-K/2}$. For any prescribed small $\lambda>0$ and sufficiently small $\eps_0$ there are positive coefficients and matrices
+\[
+ QQ^\dagger=\sum_{\mathcal D} a_{\mathcal D}T_{\mathcal D},\qquad
+ T_{\mathcal D}=\prod_{\gamma\in\mathcal D}D_\gamma,\quad
+ \tfrac12 I\le D_\gamma\le\tfrac32 I ,
+\]
+where $D_\gamma$ acts on $U_\gamma$ and the sum uses compatible families. For any prescribed subfamily $\mathcal E$,
+\begin{equation}\label{orderprob}
+ \sum_{\mathcal D\supseteq\mathcal E}a_{\mathcal D}T_{\mathcal D}
+ \le\lambda^{\sum_{\gamma\in\mathcal E}m_\gamma} QQ^\dagger .
+\end{equation}
+\end{lem}
+\begin{proof}
+Give each $V_\nu$ a real scalar variable. The matrix $QQ^\dagger$ is the ordered exponential on $[0,1]$ with generator $-\sum_\nu\Gamma_{x-1/2}^{K_c}(V_\nu)$ including the variables. This follows by differentiating $e^{xK_c}e^{-xK}$ and conjugating by $e^{-K_c/2}$. Each generator term has norm at most $\delta=e^{C\beta J_c}\eps_0$ at unit variables and acts on $U_\nu$.
+
+Group the absolutely convergent series by the set of distinct indices used. Each group on $m$ indices has norm at most $(e^\delta-1)^m$, since the simplex denominator cancels the multinomial numerator, leaving the product of positive-multiplicity exponential sums. Each group is Hermitian by inclusion-exclusion applied to the positive products with variables zero or one. Groups factor across connected components since after setting all other variables to zero the component generators commute at every pair of times. Denoting connected groups by $A_\gamma$ gives $QQ^\dagger=\sum_{\mathcal D}\prod_{\gamma\in\mathcal D} A_\gamma$, including the empty family.
+
+Omit zero groups. Put $t_\gamma=2\norm{A_\gamma}$ and $D_\gamma=I+A_\gamma/t_\gamma$. On a sublist $\mathcal L$ of connected sets write
+\[
+ Z(\mathcal L)=\sum_{\mathcal D\subseteq\mathcal L\ {\rm compatible}}
+                    \prod_{\gamma\in\mathcal D}(-t_\gamma).
+\]
+Let $N[\gamma]$ contain all incompatible members including $\gamma$ itself, taking unions for families. By the rooted count we can require $t_\gamma e^{m_\gamma}\le1/2$ and
+$2\sum_{\alpha\in N[\gamma]}t_\alpha e^{m_\alpha}\le m_\gamma$.
+Indeed the initial index of an incompatible set may be chosen next to one of $m_\gamma$ indices, with a convergent geometric sum thereafter.
+
+Induct on list size, starting at $Z(\varnothing)=1$, to get positivity and
+$1\le Z(\mathcal L\setminus N[\gamma])/Z(\mathcal L)\le e^{m_\gamma}$.
+For $\alpha\in\mathcal L$ separate families containing it. The ratio of $Z(\mathcal L)$ to $Z(\mathcal L\setminus\{\alpha\})$ is one minus $t_\alpha$ times the asserted neighbourhood ratio on the smaller list. It therefore lies in $[1-t_\alpha e^{m_\alpha},1]$. Delete the members of $N[\gamma]$ successively, each costing at most $\exp(2t_\alpha e^{m_\alpha})$. This proves the induction.
+
+Expanding $A_\gamma=t_\gamma(D_\gamma-I)$ gives, for the full list $\mathcal L_0$,
+\[
+ a_{\mathcal D}=\left(\prod_{\gamma\in\mathcal D}t_\gamma\right)
+              Z(\mathcal L_0\setminus N[\mathcal D])>0 .
+\]
+Removing $\gamma$ from a family bounds its original coefficient by $t_\gamma e^{m_\gamma}$ times the new one. The positive product increases by at most a factor $3/2$ on insertion since the supports are disjoint. Require $(3/2)t_\gamma e^{m_\gamma}\le\lambda^{m_\gamma}$. Delete the specified members and sum, an injective correspondence on the families containing them. This gives \eqref{orderprob}, trivially also for incompatible requests.
+\end{proof}
+
+\begin{lem}[An instrument preserving the sum of errors]\label{branch}
+Put $V_*=\sqrt\rho e^{K/2}$, $G_{\mathcal D}=e^{-K_c/2}T_{\mathcal D}^{1/2}$ and $\norm M_{\mathcal D}=\norm{M G_{\mathcal D}}_2$. A measurement on the primed lattice yields unnormalized vectors $\sqrt{a_{\mathcal D}}\ket{V_*G_{\mathcal D}}$. For every matrix $M$,
+\begin{equation}\label{exactmean}
+ \sum_{\mathcal D}a_{\mathcal D}\norm M_{\mathcal D}^2=\norm{M e^{-K/2}}_2^2 .
+\end{equation}
+Normalizing the summands gives a law $\pi_M$ for $M\ne0$ satisfying
+$\Pr_{\pi_M}(\mathcal D\supseteq\mathcal E)\le\lambda^{\sum_{\gamma\in\mathcal E} m_\gamma}$.
+\end{lem}
+\begin{proof}
+Use right multiplication by $B_{\mathcal D}=\sqrt{a_{\mathcal D}}Q^{-1}T_{\mathcal D}^{1/2}$, that is, the transpose on the primed vector factor. The resolution gives $\sum B_{\mathcal D}B_{\mathcal D}^\dagger=I$. Multiplication into $\sqrt\rho$ gives the stated vectors. Congruence of the resolution and \eqref{orderprob} by $M e^{-K_c/2}$ followed by trace proves both assertions. In particular $\pi_{V_*}$ is the actual law. For $M=[A_j,V_*]$ the right side of \eqref{exactmean} is exactly $\norm{E_{1/2}(A_j)}_2^2$.
+\end{proof}
+
+Write $d_{\mathcal D}(J)$ for the distance of $V_*$ to $\cK_J$ in this norm, and $g_{\mathcal D}(J)$ for the sum of $\norm{[A_j,V_*]}_{\mathcal D}^2$ over the sites in $J$.
+
+\begin{lem}[Splitting a tested set]\label{splitbranch}
+Let $J=M\sqcup\bigsqcup_i J_i$. Suppose the $J_i^{+r}$ are disjoint and no $U_\gamma$ in the answer meets two of them. Then
+\[
+ d_{\mathcal D}(J)\le C e^{C|M|}
+ \left(\sqrt{|M|g_{\mathcal D}(M)}+\sum_i d_{\mathcal D}(J_i)\right).
+\]
+\end{lem}
+\begin{proof}
+Remove the commuting terms missing $\bigcup_i J_i$ by right multiplication of the variable by their exponential at $-1/2$. This is an exact isometry to the norm with amplitude $e^{-K_i/2}T_{\mathcal D}^{1/2}$ where $K_i$ here denotes the entire incident sum. It maps each child avoidance space and their intersection onto themselves. The new weight is a tensor product on the disjoint groups $J_i^{+r}$ enlarged by the $U_\gamma$ meeting each, with a spectator factor. The orthogonal projections avoiding the respective children therefore commute. Their product gives distance at most the sum of the separate distances, also in the original norm.
+
+To average conjugations on $M$, temporarily delete all background terms and all $D_\gamma$ meeting $M$. Both amplitude ratios on the right have norm at most $e^{C|M|}$. Indeed each removed background exponential commutes past the retained background and needs conjugation by only the disjoint square-root factors meeting its own bounded support. Each has condition number at most $\sqrt3$. There are at most $C|M|$ removed factors. In the reduced weight conjugation on $M$ is isometric. Telescope products of site unitaries in the commutator, expand each in the site basis, apply Cauchy--Schwarz and average. Changing back costs at most $Ce^{C|M|}\sqrt{|M|g_{\mathcal D}(M)}$ for the difference of $V_*$ from its average. The average has operator norm at most $e^{C|M|}$ on the original weighted space. Apply it to the joint approximant to remove $M$ while retaining all child identities. This also covers an empty child list.
+\end{proof}
+
+\begin{lem}[Sector measurements after the first answer]\label{branchsector}
+Suppose each $H_\gamma$ lies in one piece or in the reserve of a two-colour partition with disjoint $r$-enlargements within each colour. In a branch of probability $p_{\mathcal D}>0$ set $J=X^{+r}$ and
+\[
+ y_{\mathcal D,X}=\min\{1,4a_{\mathcal D}d_{\mathcal D}(J)^2/p_{\mathcal D}\}.
+\]
+The three bounds of \lref{record} hold in the branch with $e_X$ replaced by
+$y_{\mathcal D,X}(1+|J|+\log(1/y_{\mathcal D,X}))$, interpreted as zero at zero.
+\end{lem}
+\begin{proof}
+Any $U_\gamma$ within $r$ of $X$ has $H_\gamma$ meeting $X$, hence is wholly inside $X$. With $Y=J\setminus X$ and $F=J^c$ we have $T_{\mathcal D}=T_XT_F$. Let $Z_F$ be a nearest matrix avoiding $J$. Splitting the background into terms touching $X$ and the rest gives the comparison amplitude
+\[
+ Z_FG_{\mathcal D}=(e^{-K_i/2}T_X^{1/2})\,
+                       (Z_F e^{-K_o/2}T_F^{1/2}).
+\]
+The coefficient algebras of $K_i,K_o$ on $Y$ commute by expanding in the outside matrix units. The splitting of \lref{sector} thus gives equal row and column sectors and a product vectorization in each, including the extra factors on $X$ and $F$. When the cap is inactive, normalizing the approximant costs at most twice the unnormalized vector error divided by $\sqrt{p_{\mathcal D}}$. Thus disagreement of sector labels and failure of the conditional pure-vector test in \lref{record} each have probability at most $y_{\mathcal D,X}$. The same pinching, concavity and chain rules there apply to this pure branch, with no positivity requirement on the amplitude. In the capped case use dimension.
+\end{proof}

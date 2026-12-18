@@ -1,0 +1,62 @@
+\subsection{Quantum conditioning, two classical cases and simulation}
+The following results use the same dynamics. In each information bound we fix $T$ and the dilation first. The channel or finite POVM on $E$ then works for every joint input. Write $q_D(h)=h^{D-2}$ for $D\ge3$ and $q_2(h)=\log^2(2+h)$.
+
+\begin{mainthm}[Quantum conditioning]\label{quantum}
+Under Assumptions~\ref{local}--\ref{bath}, some channel $E\to Q_e$ with finite-dimensional quantum output satisfies
+\[
+ I(R:S_T\mid Q_e)\le CN u^{-2/(D-1)} .
+\]
+The same upper bound holds for private information and for twice the coherent information.
+\end{mainthm}
+The proof in Appendices~\ref{cross}--\ref{taper} uses the canonical purification on two different scales. The register can include a classical flag. Its dimension is unrestricted and the construction provides no copyable record. The chain rule and data processing give $I(R:S_T)-I(R:E)\le I(R:S_T\mid Q_e)$. The improvement over \thref{total} is in density. For one bit the whole-system estimate used here still has the scale $u=O(L^{D-1})$.
+
+\begin{mainthm}[Parallel bands]\label{bands}
+Under Assumptions~\ref{local}--\ref{bath} and~\ref{bandhyp}, for each sufficiently large integer $h\le L$ and $T\ge1$ a classical answer satisfies
+\[
+ I(R:S_T\mid Z)\le C{\bf1}_{h<L}N\left(h^{-2}+\frac{k}{Lh}\right)
+       +CN h^C e^{Cq_D(h)} T^{-c}.
+\]
+Consequently one can attain, for all $T\ge0$,
+\[
+ CN\begin{cases}
+ u^{-2/(D-2)}+(k/L)u^{-1/(D-2)},&D\ge3,\\
+ \exp(-c\sqrt u),&D=2 .
+ \end{cases}
+\]
+For bounded $k$ the bound for $D\ge3$ reduces to $CN u^{-2/(D-2)}$. Even one secret bit or qubit at the accuracies of Corollary~\ref{lifetime} requires $u\le C_\delta q_D(L)$.
+\end{mainthm}
+The bands here locate exceptional interactions within the bulk, whereas Wang \cite[Theorem 11.1]{wang} bounds storage in a commuting sample of limited thickness.
+
+\begin{mainthm}[Small local perturbations]\label{pert}
+Under Assumptions~\ref{local}--\ref{bath} and~\ref{smallhyp}, for a sufficiently small fixed $\eps_0>0$ a classical answer satisfies
+\[
+ I(R:S_T\mid Z)\le B_D(N,T)
+\]
+with the rates of \eqref{residual} and possibly different constants. In particular for $D\ge3$ one secret bit or qubit requires $u\le C_\delta L^{D-2}$. In the plane $1+T\le C_\delta N^{3/2}$.
+\end{mainthm}
+The perturbations may occur everywhere. The sufficient strength is genuinely small. With $J_c$ the local background strength in energy units, the construction takes $\eps_0$ of order $c\exp(-C\beta J_c)$ in dimensionless units, with other local bounds fixed. It gives no guarantee at moderate strength. The construction adapts the second measurement to the first answer. Keeping the transcript gives a single finite POVM fixed before the input.
+
+Appendix~\ref{bandproof} proves \thref{bands}. Appendices~\ref{instrument}--\ref{planarpert} prove \thref{pert}. In both cases the cutoff uses the classical arguments of Propositions~\ref{bell} and~\ref{messages}. Appendix~\ref{screening} specifies the remaining local question for general Hamiltonians.
+
+\begin{mainthm}[Serial conversion]\label{serial}
+Suppose $m$ groups of $n$ successive channels have live dimensions at most $d$. For each step and every input with arbitrary reference, suppose the joint output admits a finite classical extension of conditional mutual information at most $B$ between reference and output. Define
+\[
+ x=\min\{1,\sqrt{4\log d/n}\},\quad
+ g(v)=(1+v)h_2(v/(1+v)),\quad a=B+4x\log d+2g(x).
+\]
+For every integer $k\ge1$ put $K_*=\min(d,mk)$ and $\eta=\min\{1,a/\log(k+1)\}^m$. The composite has an exact Kraus list $(A_i)$ and output projections $\Pi_i$ of ranks at most $K_*$ with
+\[
+ \sum_i A_i^\dagger(I-\Pi_i)A_i\le\eta I.
+\]
+One classical label and a $K_*$-level quantum register simulate the channel to diamond error at most $2\sqrt\eta+\eta$, without shared entanglement.
+\end{mainthm}
+
+\begin{cor}[Whole thermal channel]\label{thermalcost}
+Under Assumptions~\ref{local}--\ref{comm}, for $D\ge3$ and $T\ge N^{10}$ one such simulation has
+\[
+ \log K_*\le CN u^{-2/(D-2)}+O(\log(2N)),\qquad
+ \norm{\cN_T-\widetilde{\cN}}_\diamond\le 2\,2^{-N/2}+2^{-N}.
+\]
+Up to $T=\exp(C_*L^{D-2})$ the logarithmic term is absorbed into $C$. From that time on, with $C_*$ sufficiently large, \pref{eb} already gives $K_*=1$ at error $\sqrt{2\mathfrak B}\le C T^{-1/4}$.
+\end{cor}
+Appendix~\ref{simulation} proves both statements. At polynomial times the upper bound is nearly extensive, of order $N/(\log N)^{2/(D-2)}$. The constants are unspecified. This is an upper bound on the resource needed, with no matching necessity assertion. The label can be collective and depend on the channel and time. Its size, the existence of a preferred observable and the agreement of different observers are outside this conclusion.

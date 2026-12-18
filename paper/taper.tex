@@ -1,0 +1,63 @@
+\section{Two nested regions give a quantum register}\label{taper}
+We use the Gibbs comparison at the outside of a box. Inside it, the two regions on which we apply the entropy bound become narrower close to corners. This keeps the total error proportional to the size of the intersections.
+
+\begin{lem}[Variable widths]\label{tapergeom}
+For sufficiently large $h\le L$ there is a partition as in Definition~\ref{partition} with at most $CN/h^D$ pieces and $|C_0|\le CN/h^2$. Put $w=\lceil C_2\log(2+h)\rceil$. Each piece has $X\subset J_X\subset H_X\subset X^{+3w}$, with the $H_X$ disjoint within each colour. For $(U,V)=(X,J_X),(J_X,H_X)$ we have $\dist(U,V^c)>r$ and, for fixed $c>0$ and sufficiently large $C_2$,
+\[
+ \sum_{x\in U} e^{-c\,\dist(x,V^c)}\le C h^{D-2}.
+\]
+\end{lem}
+\begin{proof}
+Choose $2\lceil L/(2h)\rceil$ balanced intervals per axis, of lengths between $h/4$ and $2h$. Colour their products by parity of the sum of indices. Reserve the sites within $b>1000(r+1)$ of faces in at least two different directions. The pair count gives the reserve bound. Same-colour boxes either skip an interval or differ on at least two axes, including at periodic seams. The trimmed pieces of that colour are therefore more than $b$ apart.
+
+Let $\ell(x)$ be the distance to another piece of that colour, infinite if none. For $t<h/4$ the condition $\ell(x)\le t$ puts two coordinates near endpoints, so at most $C(1+t)^2h^{D-2}$ such sites occur in $X$. Volume gives the same bound for larger $t$. Take the unions of balls about $x\in X$ of radii $r_x=\min(w,\lfloor\ell(x)/10\rfloor)$ and $3r_x$ respectively. The larger balls from different pieces of one colour have radii summing to at most six tenths of their centre distance. For the second sum each site assigned to a covering centre is at depth at least $2r_x$ in $H_X$, with at most $C(1+r_x)^D$ sites assigned per centre. Summing the exponential by the counting bound absorbs this polynomial. The capped terms cost at most $Ch^D(1+w)^D e^{-cw}$, sufficient for both sums.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.86]
+\foreach \x/\y/\col in {0/0/sea,3/2.35/sea,3/0/ink,0/2.35/ink}{
+ \draw[draw=\col,fill=\col!10] (\x,\y) rectangle ++(3,2.35);}
+\fill[gold!70] (2.56,1.91) rectangle (3.44,2.79);
+\node at (1.45,1.15) {$A$}; \node at (4.5,3.5) {$A$};
+\node at (4.5,1.15) {$B$}; \node at (1.45,3.5) {$B$};
+\draw[flow] (3,5.05)--(3,2.88);
+\node[above] at (3,5.05) {reserve};
+\begin{scope}[shift={(8,.4)}]
+\foreach \a/\col in {.77/ink,.29/sea,0/rust}{
+ \draw[\col,thick,fill=\col!9] (-\a,.45)--(.45,-\a)--(3.55,-\a)--(4+\a,.45)--(4+\a,3.05)--(3.55,3.5+\a)--(.45,3.5+\a)--(-\a,3.05)--cycle;}
+\node at (2,1.7) {$X$};
+\draw[flow,sea] (5.42,2.7)--(4.29,2.7);
+\node[above,sea] at (5.2,2.8) {$J_X$};
+\draw[flow] (5.55,.95)--(4.77,.95);
+\node[above] at (5.3,1) {$H_X$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, only a fixed corner neighbourhood is reserved. Right, the inner and outer enlargements narrow as another piece of the same colour approaches. The register retains the primed inner enlargement.}\label{taperfig}
+\end{figure}
+
+\begin{lem}[Two cuts in one purification]\label{twocuts}
+Use the state of \lref{shorttest} with $p$ as in Appendix~\ref{patch}. Let $P$ be the untrimmed box enlarged by $15w$. For either pair $(U,V)$ of \lref{tapergeom}, put $Y=V\setminus U$, $F=V^c$ including $R$. In $\ket{\sqrt\rho}$ each of $I(UU':FF'\mid Y)$ and $I(UU':FF'\mid Y')$ is at most
+\[
+ C h^{D-2}+C h^C\big(e^{-cw}+e^{Csh^{D-1}}g_s(P)^{1/8}\big).
+\]
+\end{lem}
+\begin{proof}
+The lexicographic sweep of \lref{prefix} costs $b\le Ch^{D-1}$ also for the enlarged box, by counting its boundedly many boundary and seam layers. Lemmas~\ref{relative} and~\ref{polarpatch} give trace error at most $Ch^C(e^{-cw}+e^{Csh^{D-1}}\sqrt{g_s(P)})$. The additional term misses $H_X$ by the $15w$ margin. Apply Corollary~\ref{doublegibbs} and Lemmas~\ref{weightedkim} and~\ref{tapergeom} to this comparison state.
+
+For any states $\rho,\omega$ the squared vector distance of their square roots is at most $\norm{\rho-\omega}_1$. Indeed pair the difference with $\operatorname{sign}D$ for $D=\sqrt\rho-\sqrt\omega$, obtaining $\tr|D|(\sqrt\rho+\sqrt\omega)\ge\tr D^2$ by diagonal entries in the eigenbasis of $D$. The half trace distance of the vectors' states is at most their vector distance. By purity the doubled information is $H(UU'\mid Y)+H(UU'\mid Y')$. The conditional entropy calculation in \lref{continuity} therefore costs only the fourth root of the initial trace error times $C\log(2\dim UU')\le Ch^D$.
+\end{proof}
+
+\begin{proof}[Proof of \thref{quantum}]
+Retain $Q_e=\bigotimes_{X\in\mathcal A}J_X'$ in the canonical purification. Expand $I(R:Q_e\mid S)$ in the order of these factors. For $J_X'$ apply the larger cut of \lref{twocuts} with live middle. Move $J_X$ to the conditioning argument, then the rest of the live exterior except $R$ and all previous primed registers, and discard the other primes. This only decreases the bound by the chain rule. For $I(R:A\mid Q_e)$ use the smaller cut with primed middle. Move $X'$ to the conditioning argument. The other registers in $Q_e$ and earlier live pieces are on the far side, so can be moved there as well. Finally $I(R:B\mid AC_0)$ uses the smaller live cut on $B$, since its middle lies in $AC_0$. As in \lref{twocolour},
+\[
+ I(R:S\mid Q_e)\le 2|C_0|\log d_0+ I(R:Q_e\mid S)+I(R:A\mid Q_e)+I(R:B\mid AC_0).
+\]
+The patches have bounded overlap. H\"older and \lref{shorttest} bound the sum by
+\[
+ CN/h^2+CNh^C(e^{-cw}+e^{Csh^{D-1}}T^{-s/4}).
+\]
+Take $C_2$ large and $h=\lfloor c_3u^{1/(D-1)}\rfloor$ with $c_3$ small. Then $C h^{D-1}\le u/8$, and $su$ dominates every fixed multiple of $\log h$ as $u$ increases because $p=O(\log^D(2+h))$. Use dimension for bounded $u$. For $h>L$ use \thref{total} with trivial register, decreasing $c_3$ so the time exponent absorbs the side cost.
+
+Process $S$ by the remaining channel of \pref{summed}. To obtain the extension from the specified environment for a purified input, purify the extension, identify the two purifying supports by their Schmidt bases, trace out the unused factor and complete the channel off support. For fixed processing of $E$, continuity and concavity in the input marginal follow by the coherent reference flag in \lref{fixed}. That proof uses data processing on the reference even with quantum conditioning. A finite randomization retaining the choice in a direct-sum flag realizes exactly the convex combination, so \lref{minimax} gives one channel at twice the bound. All mixed extensions follow by reference processing. The chain rule following \thref{quantum} proves its operational assertions.
+\end{proof}

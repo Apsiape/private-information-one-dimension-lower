@@ -1,0 +1,157 @@
+\section{Small entropy production controls a sum of local tests}\label{tests}
+We work under Assumptions~\ref{local}--\ref{bath}. We first select one time and one rotation. An interpolation lemma then converts the symmetric dissipation form into a sum of errors in a Schatten norm. Finally we remove the Gaussian filters \emph{after} summing the sites. This gives an extensive bound even for a reference of unbounded size. The argument develops \cite[Lemmas 17.1--17.4]{plane} in a form that controls information density.
+
+\begin{defn}[Errors at a positive power]\label{err}
+For a joint state $\rho$ and $\Re w>0$ set
+\[
+ \Gamma_w(A)=e^{wK}Ae^{-wK},\qquad E_w(A)=A\rho^w-\rho^w\Gamma_w(A).
+\]
+For real $0<s\le1/2$ and a set $U$ of sites, write
+\[
+ g_s(U)=\sum_{j:\,\mathrm{site}(j)\in U}\norm{E_s(A_j)}_{1/s}^2.
+\]
+Zero eigenvalues contribute zero in the positive powers. On faithful states we also use imaginary powers.
+\end{defn}
+
+\subsection{An extensive entropy budget}
+\begin{lem}[Choice of time]\label{budget}
+For a faithful initial state bounded below by $\eps\tau$ with $\eps>0$ and $T>0$, some regular time in $(0,T)$ has joint state $\rho$ and frozen generator $\cL$ satisfying
+\[
+ 0\le \mathcal I:=-\tr\rho\,\cL(\log\rho-\log\tau)\le CN/T .
+\]
+\end{lem}
+\begin{proof}
+Stationarity keeps the same lower bound throughout. At almost every time differentiation of relative entropy gives the negative of the displayed production. It is nonnegative by data processing for the frozen semigroup. For any joint state $\xi$,
+\[
+ D(\xi\Vert\tau)=D(\xi_S\Vert\sigma)+I(R:S)_\xi+
+ D(\xi_R\Vert I_R/\dim R).
+\]
+The last term cancels in the decrease. The first two at the initial time are bounded by $2\norm{K}+N\log d_0$ and $2N\log d_0$, respectively. Indeed $\log\tr e^{-K}\le N\log d_0+\norm K$ and the sum of all term norms is extensive. The integral of $\mathcal I$ is therefore at most $CN$. Choose a time with production at most twice the resulting average bound where the evolution and dissipation assumptions hold.
+\end{proof}
+
+\begin{lem}[One rotation on the middle line]\label{line}
+For the state of \lref{budget}, put $X_w=\tau^{-w/2}\rho^w\tau^{-w/2}$. There is a rotation of $\rho$ by an element of the closed group such that, recomputing $X_w$ for the rotated state,
+\begin{equation}\label{lineeq}
+ \int_{\mathbb R}e^{-(\pi+1)|y|}\cD(X_{1/2+\ii y})\,\dd y\le C\mathcal I .
+\end{equation}
+Alternatively a rotation may be chosen for $\cD(X_{1/2})\le C\mathcal I$ alone.
+\end{lem}
+\begin{proof}
+For $v>0$ let $P=e^{v\cL}$ and, on $0\le\Re w\le1$, set
+\[
+ f(w)=\tr\tau^{w/2}\rho^{1-w}\tau^{w/2}P(X_w).
+\]
+On the left edge the first factor has trace norm one and $P(X_w)$ has operator norm at most one. On the right edge move $P$ across the pairing. The first factor is $\sqrt\tau B\sqrt\tau$ for a unitary $B$, and the map
+$B\mapsto\tau^{-1/2}P_*(\sqrt\tau B\sqrt\tau)\tau^{-1/2}$ is unital completely positive. Meanwhile $\sqrt\tau X_w\sqrt\tau$ has trace norm one. The bounded analytic function $f$ thus obeys $|f|\le1$. Direct differentiation gives
+\[
+ f(0)=1,\qquad f'(0)=\tr\rho(P-\id)(\log\rho-\log\tau).
+\]
+
+For clarity, apply the harmonic comparison to $g=1-\Re f$ after mapping the strip to the upper half-plane by $w\mapsto e^{\ii\pi w}$. Compare $z=\ii e^{-\pi y}$ to $a=e^{\ii\pi x}$, $x>0$ small. Under the disk map sending $a$ to zero, the Poisson kernel at radius $r'=|z-a|/|z-\bar a|$ is at most $(1+r')/(1-r')$. The same bound for positive harmonic functions follows first on smaller disks and then by a limit. This factor equals
+\[
+ \frac{(|z-\bar a|+|z-a|)^2}{4\,\Im z\,\Im a}.
+\]
+Its product with $x$ tends to $2\cosh(\pi y)/\pi$. Since $g(0)=0$, we obtain
+$g(1/2+\ii y)\le(2/\pi)\cosh(\pi y)(-\Re f'(0))$.
+
+On the middle line $f(w)=(X_w,P X_w)_{\KMS}$ and $\norm{X_w}_{\KMS}=1$. Divide the comparison by $v$ and send $v$ to zero. The right side becomes $(2/\pi)\cosh(\pi y)\mathcal I$. Apply \eqref{diss} and \lref{tensor}, then integrate in $y$ with the indicated weight. The integral of the right side is finite. By positivity, some rotation costs at most the average. It commutes with $\tau$ in the sense that it fixes $\tau$, so it acts on $X_w$ by rotating $\rho$. The same reasoning at zero alone proves the alternative.
+\end{proof}
+
+\subsection{From filtered commutators to errors}
+\begin{lem}[Interpolation of the sum]\label{interpolate}
+For the rotation in \eqref{lineeq} and $0<s<1/2$,
+\begin{equation}\label{interpeq}
+ \int_{[-1,1]^2}\sum_j\norm{E_s(\alpha_t J_{j\ell})}_{1/s}^2\,\dd t\,\dd\ell
+ \le C_s N^{1-2s}\mathcal I^{2s}.
+\end{equation}
+At $s=1/2$ the same estimate holds for the alternative rotation of \lref{line}.
+\end{lem}
+\begin{proof}
+For $w=1/2+\ii y$ and $t=v-y/2$, multiplication on the two sides gives
+\[
+ \tau^{1/4}[\alpha_v(\widehat J_{j\ell}),X_w]\tau^{1/4}
+ =\tau^{-\ii y/2}E_w(\alpha_t J_{j\ell})\tau^{-\ii y/2}.
+\]
+In particular $\Gamma_w(\alpha_t J)=\Gamma_{1/2}(\alpha_{v+y/2}J)$. Both exterior factors in the identity are unitary. On $|t|\le1$ the product of the weight of \eqref{lineeq} and $1/\cosh(2\pi(t+y/2))$ is bounded below by $c e^{-(2\pi+1)|y|}$. Hence
+\[
+ b_j(t,\ell)^2:=\int_{\mathbb R}e^{-(2\pi+1)|y|}
+     \norm{E_{1/2+\ii y}(\alpha_t J_{j\ell})}_2^2\,\dd y
+ \quad\text{satisfies}\quad
+ \int_{[-1,1]^2}\sum_j b_j^2\le C\mathcal I .
+\]
+At the endpoint use just the integrand at zero, which proves that case.
+
+For fixed $j,t,\ell$ the left edge $\norm{E_{\ii y}(\alpha_t J_{j\ell})}$ is bounded by a constant. The filters on this label interval are Fourier transforms of Gaussians of bounded $L^1$ norm, and all imaginary powers here are unitary. At $s$ choose a norming dual matrix for the trace pairing without an adjoint in the pairing. Its positive singular values $\lambda_i$ satisfy $\sum_i\lambda_i^{1/(1-s)}=1$. Keep its singular vectors and replace these values by $\lambda_i^{(1-w)/(1-s)}$, leaving zeros unchanged, to obtain $D_w$. This gives $\norm{D_{\ii y}}_1=\norm{D_{1/2+\ii y}}_2=1$. The zero error case is immediate.
+
+Apply Cauchy's integral formula in the strip of width $1/2$ to
+\[
+ e^{w^2}(b_j+\eta)^{-2w}\tr D_w E_w(\alpha_tJ_{j\ell}),\qquad \eta>0.
+\]
+Horizontal edges of expanding rectangles vanish by Gaussian decay at fixed size. The left vertical integral at $s$ is bounded by $C_s$. The right is bounded by $C_s b_j/(b_j+\eta)$ by Cauchy--Schwarz, since $e^{-2y^2+(2\pi+1)|y|}$ is integrable. Letting $\eta$ decrease to zero yields the bound $C_s b_j^{2s}$ for the desired norm. Squaring and applying H\"older on the square times the list of $O(N)$ indices proves \eqref{interpeq}.
+\end{proof}
+
+\begin{lem}[Imaginary-time radius]\label{radius}
+Let $Q\ge1$ bound the number of sites in a term, for instance $(2r+1)^D$ times the occupancy bound. Let $\Lambda=2\beta J z_0 Q$. If $O$ is supported on at most $Q$ sites, then
+\[
+ \norm{\ad_K^n(O)}\le n!\Lambda^n\norm O,\qquad
+ \norm{\Gamma_x(O)}\le 2\norm O\quad
+ (0\le x\le[2\max(1,\Lambda)]^{-1}).
+\]
+These estimates hold on disjoint copies, including supports consisting of widely separated sites. Fix an integer $m\ge\max(1,\Lambda)$ and $s=1/(2m)$ for the general case. Under \aref{comm}, $\norm{\Gamma_x(O)}\le e^{2x\beta Jz_0 Q}\norm O$ for all $x\ge0$, so $s=1/2$ is available.
+\end{lem}
+\begin{proof}
+In a nonzero nested commutator, the next term must meet the union of the previous supports. After $j$ commutations this union contains at most $(j+1)Q$ sites, giving at most $z_0(j+1)Q$ choices. Each commutator costs at most $2\beta J$ in norm. Multiplication over $j=0,\ldots,n-1$ and summation of the exponential series give both bounds. When terms commute we can move every term missing the initial support next to $O$ and cancel its two exponential factors. The remaining sum has norm at most $\beta Jz_0 Q$.
+\end{proof}
+
+\begin{lem}[Removing the Gaussian filters]\label{remove}
+For either admissible choice of $s$ in \lref{radius} and any state,
+\[
+ g_s(S)\le C\int_{[-1,1]^2}\sum_j\norm{E_s(\alpha_t J_{j\ell})}_{1/s}^2\,\dd t\,\dd\ell .
+\]
+\end{lem}
+\begin{proof}
+Consider the vector $V(t)=(E_s(\alpha_t A_j))_j$ with norm the Euclidean sum of its Schatten norms. It satisfies
+\begin{equation}\label{vprime}
+ \norm{V'(t)}\le C\norm{V(t)} .
+\end{equation}
+Indeed each $\ii[K,A_j]$ expands in a bounded list of products of at most $Q$ nearby basis elements with bounded coefficients. Use
+\[
+ E_s(AB)=A E_s(B)+E_s(A)\Gamma_s(B).
+\]
+Real evolution preserves products and norms and commutes with $\Gamma_s$. The factors after the error cost a constant by \lref{radius}. Each index appears in only boundedly many such expansions by bounded incidence and dimension. Squaring and summing proves \eqref{vprime}.
+
+If $V(0)\ne0$, take one norm-one functional $\varphi$ with $\varphi V(0)=\norm{V(0)}$. The scalar function $g(t)=\varphi V(t)/\norm{V(0)}$ satisfies
+\[
+ g(0)=1,\qquad |g(t)|+|g'(t)|\le C e^{C|t|}
+\]
+by integration of \eqref{vprime} in both directions. Apply the same functional to the vector of filtered observations divided by $\norm{V(0)}$. Fourier inversion gives, up to a scalar of modulus bounded above and below on the label interval,
+\[
+ \int_{\mathbb R} e^{-v^2/(4b)-\ii\Omega v}g(t'+v)\,\dd v,\qquad
+ (\Omega,t')=
+ \begin{cases}
+ (-1/(8b),\,t+\ell/\beta),\\
+ (\beta\ell,\,t).
+ \end{cases}
+\]
+Indeed the Fourier multiplier before the translation is proportional to $e^{-b(x-\Omega)^2}$.
+
+The squared integral of this observation over the square has a uniform positive lower bound. Otherwise the derivative bound gives a subsequence converging locally uniformly on the line, with limit $g_*$ and $g_*(0)=1$. Dropping the bounded scalar, Gaussian domination gives a continuous limiting convolution vanishing throughout the square. At $\ell=0$ substitute $u'=t+v$ and remove the nonzero factor depending only on $t$. The entire function
+\[
+ z\longmapsto \int_{\mathbb R} e^{zu'} e^{-(u')^2/(4b)-\ii\Omega u'}g_*(u')\,\dd u'
+\]
+then vanishes at $z=t/(2b)$ for $|t|\le1$. Analytic continuation and uniqueness of the Fourier transform give $g_*=0$, a contradiction. The functional bounds each normalized observation by its vector norm, proving the claim. If $V(0)=0$ the claim holds directly.
+\end{proof}
+
+\begin{prop}[Summed local tests]\label{summed}
+For each input, $T>0$ and the choice of $s$ in \lref{radius}, there exist $t\in[0,T]$ and a rotation $\cU$ in the closed group such that the state $\rho=\cU\cN_{t,0}(\rho_{RS})$ satisfies
+\begin{equation}\label{small}
+ g_s(S)\le C N T^{-2s}.
+\end{equation}
+The channel $\cN_{T,t}\cU^{-1}$ on the system takes this state to the actual joint output. Under \aref{comm} one may make the choices for $s=1/2$.
+\end{prop}
+\begin{proof}
+Apply Lemmas~\ref{budget}, \ref{line}, \ref{interpolate} and~\ref{remove} to
+$\rho_0^\eps=(1-\eps)\rho_{RS}+\eps\tau$. The powers combine as $N^{1-2s}(CN/T)^{2s}$. All constants are independent of $\eps$.
+
+Fix the lattice, reference, input and waiting time. For a sequence $\eps_i\downarrow0$ choose the corresponding $t_i,\cU_i$. Compactness gives a joint subsequence converging to $t,\cU$. These rotations are unitary conjugations on the system, since at fixed dimension the unitary group is compact. The rotated states converge in trace norm. Replacing $\rho_0^{\eps_i}$ by $\rho_{RS}$ costs at most $2\eps_i$, and the remaining difference vanishes by continuity of the propagators and rotations. Positive powers are continuous also at zero eigenvalues, for example by polynomial approximation on $[0,1]$. Each summand and the finite sum therefore converge. Passing to the limit proves \eqref{small}. The limit time need not be a point of differentiability. Composition of propagators gives the final assertion at every time.
+\end{proof}

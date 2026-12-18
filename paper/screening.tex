@@ -1,0 +1,51 @@
+\section{A sufficient local statement for a classical record}\label{screening}
+The missing estimate concerns a single state at a single time. It must control the effect of retaining other answers as well as correlations with distant live sites.
+
+\begin{defn}[Regions and costs for Claim L]\label{localcost}
+For large integer $h$ take $w=\lceil c_0\log(2+h)\rceil$, $p$ the least even integer at least $C_0(1+w)^D$, $s=1/p$. For $h<L$ take Definition~\ref{rooms} with width $100w$. For $h\ge L\ge1000w$ use balanced alternating parallel slabs of widths $100w$ to $200w$ with even count, keeping $h$ as the error parameter. For a piece $X$ write
+\[
+ XY=X^{+10w},\quad Y=X^{+10w}\setminus X,\quad
+ F=(RS)\setminus XY,\quad g_X=g_s(X^{+C_6 w\log(2+h)}).
+\]
+For any state $\rho_{RS}$ take $\ket{\rho^{1/2+\ii t}}$, with $t$ uniform on $[-1,1]$. For a finite measurement of $(XY)'$ with answer $Z_X$ set
+\[
+ \ell_X=I(X:F\mid Y)+I(X:FF'\mid Z_X)+I(Z_X:FF'\mid XY).
+\]
+Unlisted systems are discarded. The first term uses only the unchanged live marginal.
+\end{defn}
+
+\phantomsection\label{claimL}
+\paragraph{Claim L (open).}
+Under \aref{local}, for every sufficiently large fixed $c_0$ there are fixed $a,b,C,\theta>0$ and a sufficiently large fixed $C_6$, depending only on the local bounds and $c_0$, such that for all the pieces above and every state,
+\[
+ \mathbb E_t\inf_{\mathrm{POVM\ on}\ (XY)'}\ell_X
+ \le h^{-D-4}+Ch^a\exp\!\left(Cs h^{D-2}\log^b(2+h)\right)g_X^\theta .
+\]
+The measurements may depend on the state, piece and $t$. The assertion includes the indicated slabs for $h>L$. No local assertion is needed for $L<1000w$ in that regime.
+
+\begin{prop}[Implication of Claim L]\label{limplies}
+Assume Claim L and Assumptions~\ref{local}--\ref{bath}. Write $b'=\max(b,D+1)$. With the quantifiers of \thref{private} one can attain
+\[
+ I(R:S_T\mid Z)\le
+ \begin{cases}
+ CN u^{-2/(D-2)}\log^{\,2+2b'/(D-2)}(2+u),&D\ge3,\\
+ CN\exp(-c u^{1/b'}),&D=2 .
+ \end{cases}
+\]
+For one reliable secret bit or qubit this gives $u\le C_\delta L^{D-2}\log^{b'}(2+L)$.
+\end{prop}
+\begin{proof}
+Choose the intermediate state of \lref{shorttest}. For fixed outcome count the measurement infimum is measurable by continuity and a countable dense subset of POVMs. Take the countable infimum over counts. A common $t$ and measurements achieve total cost at most twice the sum bound by averaging and arbitrarily small slack. Retain just the answers on $\mathcal A$. Their primed supports are disjoint by \lref{count} at width $100w$.
+
+For $I(R:Z\mid S)$ use the third term of $\ell_X$ in each chain summand. Earlier answers come from $F'$. Process that system, move the answers and the live exterior other than $R$ to the conditioning argument, and discard the rest. For $I(R:A\mid Z)$ use the second term, moving all other answers and earlier live pieces to the conditioning argument. For $I(R:B\mid AC_0)$ use the first term on $\mathcal B$ with its live middle contained in $AC_0$. The identity in \lref{twocolour} now gives
+$I(R:S\mid Z)\le2|C_0|\log d_0+\sum_X\ell_X$.
+A bound on the first term alone would leave both costs of the measurement uncontrolled.
+
+Reduce $\theta$ to at most one if necessary. For $g_X>1$ use the dimension bound $C\log\dim(XY)$ instead, by retaining the measured input in the third term and increasing $a$. Test sets overlap at most polynomially in $h$ by counting a distinct core site within the enlargement radius. There are at most $N$ pieces. H\"older, \lref{shorttest} and \lref{fixed} give
+\[
+ C|C_0|+CN\left(h^{-D-4}+h^{a'}e^{Cs h^{D-2}\log^b(2+h)}T^{-2s\theta}\right)
+\]
+for a fixed $a'$. For $D\ge3$ take $h$ the integer part of a small multiple of $(u/\log^{b'}(2+u))^{1/(D-2)}$. In the plane take the integer part of $\exp(c_1u^{1/b'})$ with small $c_1$. These choices make $Cs h^{D-2}\log^b(2+h)\le s\theta\log T$ and $s\theta\log T$ larger than any required fixed multiple of $\log h$ for large $u$, by $p=O(\log^D(2+h))$ and the small coefficients. The reserve costs $CNw^2/h^2$ for $h<L$ and vanishes otherwise. For $L<1000w$ the time exponent dominates $L^{D-1}$, so \thref{total} with trivial record suffices. Dimension covers bounded $u$.
+
+For the cutoff take $h=L$ directly. At $u\ge C' L^{D-2}\log^{b'}(2+L)$ with sufficiently large $C'$, the exponential term after multiplying by all polynomial factors can be made at most $L^{-4}$ for large $L$. The algebraic term is also $L^{-4}$. Apply Propositions~\ref{bell} and~\ref{messages}, using \thref{total} for bounded sides.
+\end{proof}

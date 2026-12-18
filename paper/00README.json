@@ -1,0 +1,36 @@
+{
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "abstract.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/parity.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/altered.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "usage": "ignore"
+    }
+  ]
+}

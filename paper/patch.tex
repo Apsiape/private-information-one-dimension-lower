@@ -1,0 +1,95 @@
+\section{A Gibbs comparison deep inside a tested region}\label{patch}
+We first turn short powers into a positive matrix with an arbitrary exterior weight. The main issue is that taking its logarithm can amplify small eigenvalues of this weight. Lemmas~\ref{regpatch}--\ref{polarpatch} isolate the exterior logarithm and compare the remaining evolutions before returning to the states.
+
+\begin{lem}[Uniform short powers]\label{shorttest}
+For even $p$ sufficiently large and $s=1/p$, the conclusion of \pref{summed} holds with $g_s(S)\le C(1+p)^C N T^{-2s}$. For any patch $P$ ordered site by site, let $b$ be its boundary strength plus the largest strength crossing an internal prefix cut, measured in $K$. Put $K_0=K_P+K_{P^c}$ as in \secref{swaps}. With $\gamma_P$ Gibbs for $K_P$, some exterior matrix $Z$ satisfies
+\[
+ \norm{\rho^s-(\gamma_P^s\otimes Z)e^{sK_0}e^{-sK}}_p
+ \le C\sqrt{1+|P|}\,e^{Csb}\sqrt{g_s(P)} .
+\]
+\end{lem}
+\begin{proof}
+In \lref{interpolate} the near vertical integral costs at most
+$C\int e^{-y^2}(s^2+y^2)^{-1/2}\dd y\le C(1+|\log s|)$.
+The other edge is uniformly separated for $s\le1/4$. The derivative estimate and compactness argument in \lref{remove} are uniform by \lref{radius}, hence so is the stated polynomial bound after the limit in \pref{summed}. For the second assertion, in \lref{exchange} each prefix changes only the boundary terms and internal terms meeting both sides, counting originals and images on both copies. Their total strength is at most $4b$. Lemma~\ref{comparepower} thus costs $e^{8sb}$ per prefix, used once in each summand. The one-site swap errors cost at most $C\sqrt{|P|g_s(P)}$ in sum. The two weight changes in the contraction each cost at most $e^{2sb}$ and the contraction has norm one. Keeping the factors separate gives the claim.
+\end{proof}
+
+Write $E_0=P^c$ including spectators, $J=P^{+w}\setminus P$, $F_0=E_0\setminus J$, $n=1+|P|+|J|$. Take $w$ a sufficiently large integer, $p=2m$ the least even integer at least $C_0(1+w)^D$ and $s=1/p$, with $C_0$ large. In this appendix a polynomial means $C(n+w)^C$ with fixed exponent.
+
+\begin{lem}[Relative truncation]\label{relative}
+Write $K_l,K_{0l}$ for restrictions to terms internal to $P^{+w}$. There is a matrix
+\[
+ B=e^{-sK_l}(I_P\otimes Y)e^{-sK_l},\quad Y\ge0,\quad \tr B^m=1,
+\]
+such that $\norm{\rho-B^m}_1\le C(n+w)^C(e^{-cw}+e^{Csb}\sqrt{g_s(P)})$.
+\end{lem}
+\begin{proof}
+Normalize the approximant of \lref{shorttest} in Schatten $p$, at most doubling its error. Here and below if an error before normalization exceeds $1/2$, the trace bound two suffices with a larger constant and any normalized comparison. For $V=K-K_0=K_l-K_{0l}$ set
+\[
+ R(x)=e^{xK}e^{-xK_0}e^{xK_{0l}}e^{-xK_l},
+ \quad R'R^{-1}=\Gamma_x^K(V-\Gamma_{-x}^{K_0}\Gamma_x^{K_{0l}}V)
+\]
+where the superscript specifies the generator. For each crossing term the coefficients through degree $\lfloor w/(3r)\rfloor$ vanish. A nested commutator of this length cannot reach a term omitted from $K_{0l}$, and replacing $K_{0l}$ by $K_0$ gives zero. At total degree $j$ the bound of \lref{radius} and the multinomial sum for the three series give $(Cx)^j$ times the initial term norm. Integration on $[0,s]$ therefore gives $\norm{R(s)-I}\le Cn e^{-cw}$ when the latter is small. Right multiplication by $R(s)$ makes the desired replacement on a unit vector in Schatten norm, so the error carries no boundary exponential. Normalize again, obtaining $W$. Since $\gamma_P^s e^{sK_P}$ is scalar, $B=W^\dagger W$ has the indicated form. Telescope the $p$ factors of $(W^\dagger W)^m$ against $\rho^s$ and apply Schatten H\"older.
+\end{proof}
+
+In the next three lemmas abbreviate $K_l$ by $K$ and suppress exterior identities. We seek a Gibbs density with unchanged interactions in the interior.
+\begin{lem}[Regularization on the exterior]\label{regpatch}
+Up to trace error $Ce^{-cw}$ in $B^m$ one can restrict $F_0$ to a support and take $B$ faithful there with
+$\norm{H-H_f}\le C(n+w)$, where $H=-\log B$ and $H_f$ acts only on $F_0$.
+\end{lem}
+\begin{proof}
+Let $d_J=\dim\cH_J$, $Y_f=\tr_JY$. Pinching into $d_J$ blocks gives $Y\le d_J I_J\otimes Y_f$ (apply Cauchy--Schwarz to the sum of block vectors after $\sqrt Y$). Restrict to the support of $Y_f$ and add $\xi I_J\otimes Y_f$ to $Y$, with $\xi=e^{-C_1(n+w)}$. By duality $\norm{I_J\otimes Y_f}_m\le d_J\norm Y_m$, and $\norm{I_P\otimes Y}_m\le e^{2s\norm K}$. Thus the change in $B$ in Schatten $m$ costs at most $\xi d_J e^{4s\norm K}$. Normalize in that norm and telescope, costing at most $2m$ times this error. Take $C_1$ large since $\norm K\le Cn$. The new $Y$ lies between $\xi$ and $d_J+\xi$ times the same rescaled $I_J\otimes Y_f$. Congruence by $e^{-sK}$ costs factors $e^{\pm2s\norm K}$ because $K$ misses $F_0$. Operator monotonicity of log gives the assertion with $H_f$ the negative logarithm of the rescaled exterior weight.
+\end{proof}
+
+\begin{lem}[Agreement of local evolutions]\label{evolpatch}
+For a site unitary $A$ at depth greater than $3w$ in $P$ and $|t|\le1$,
+\[
+ \norm{B^{\ii t}e^{2\ii stK} A e^{-2\ii stK} B^{-\ii t}-A}
+ \le C(n+w)^C e^{-cw}.
+\]
+\end{lem}
+\begin{proof}
+Let $K_b$ be internal to the radius-$w$ ball at the site and $K_d$ the result of deleting just the boundary terms of this ball. Write $G=e^{-sK}$. On the strip of width $1/2$ set
+\[
+ L(z)=B^zG^{-1} e^{(2z-1)sK_b} A e^{-(2z-1)sK_b}G B^{-z}.
+\]
+On the far edge this is unitary since $B^{1/2}G^{-1}$ is a unitary times $\sqrt Y$ by polar decomposition, and $\sqrt Y$ commutes with the ball. On the near edge the expression between the $B$ powers is $R A_b(t)R^{-1}$ with $R=e^{sK}e^{-sK_d}$ and $A_b(t)=e^{2\ii stK_b}Ae^{-2\ii stK_b}$. The detached exterior cancels. Lemma~\ref{comparepower} bounds both norms of $R^{\pm1}$ by a constant since $sw^D$ is bounded.
+
+For $|t|\le w$ truncate the series for $A_b(t)$, the corresponding full evolution and each term of the generator $\Gamma_x^K(K-K_d)$, $0\le x\le s$, at degree $\lfloor w/(5r)\rfloor$. The tails are $Ce^{-cw}$ per term by \lref{radius}, since $2sw$ is within half the convergence radius. The first two truncations agree and commute with the third by separation of supports. Integrating the commutator of $e^{xK}e^{-xK_d}$ with $A_b(t)$ therefore costs $Ce^{-cw}$, absorbing powers of $w$ into the exponent. Consequently
+\[
+ \norm{R A_b(t)R^{-1}-e^{2\ii stK}Ae^{-2\ii stK}}\le Ce^{-cw}
+\]
+also for $A^\dagger$.
+
+The log norms of $L$ and $L^{-1}$ on either edge are thus bounded above by a constant everywhere and by $Ce^{-cw}$ for $|\Im z|\le w$. In $|\Im z|\le2$ throughout the strip they are at most $\epsilon=Ce^{-c'w}$. Indeed $\Re(C'e^{-c'w}\cos(z-1/4))$ majorizes the edge bounds for $0<c'<\min(c,1)$ and large $C'$. Apply the maximum principle to scalar pairings divided by the exponential of this analytic majorant on expanding rectangles. At fixed size the strip norms are finite.
+
+On a circle of radius $a$ inside the smaller rectangle, the mean of $\norm{L(z)v}^2$ for unit $v$ is at least the squared centre value plus $a^2\norm{L'v}^2$ there, by Taylor expansion. The centre value squared is at least $e^{-2\epsilon}$ by the inverse bound, so $\norm{L'}\le C\sqrt\epsilon/a$. Join $d$ to $d+\ii t$ via real part $1/4$ for $0<d<1/8$. Radii half the distance to the nearer edge give total variation at most $C\sqrt\epsilon(1+\log(1/d))$.
+
+For the two remaining segments, differentiation on the near edge costs at most $C(n+w)^C$. Indeed the commutator with $H$ there can use $H-H_f$ since $H_f$ misses $R A_b(t)R^{-1}$, and differentiating $A_b(t)$ costs at most $4s\norm{K_b}$. The strip norm is bounded by an absolute constant by three lines. For $L(z)-L(\ii t)$ the near-edge Poisson density at $d+\ii t$ is
+$\sin(2\pi d)/(\cosh(2\pi(y-t))-\cos(2\pi d))$.
+It is at most $Cd/(d^2+(y-t)^2)$ for $|y-t|\le1$ and has tail mass $O(d)$. The opposite edge has mass $2d$. Integrating the near-edge Lipschitz bound on that unit interval and the constant elsewhere costs $C(n+w)^C d(1+\log(1/d))$. Use $d=e^{-w}$ at both ends and the truncated comparison above at $0$ and $t$.
+\end{proof}
+
+\begin{lem}[A Gibbs state with an exterior term]\label{polarpatch}
+For the original normalized sandwich of \lref{relative}, some Hermitian $V$ supported in $E_0^{+5w}$ satisfies
+\[
+ \left\| B^m-\frac{\exp(-K_l-V)}{\tr\exp(-K_l-V)}\right\|_1
+ \le C(n+w)^C e^{-cw}.
+\]
+\end{lem}
+\begin{proof}
+Use \lref{regpatch}. Set $H_0=2sK$, $U(t)=e^{-\ii tH}e^{\ii tH_0}$. Average over site unitaries on all sites deeper than $3w$ by the conditional expectation $\mathcal E$ that traces them out and restores normalized identities. Lemma~\ref{evolpatch} and telescoping give $\norm{U(t)-\mathcal E U(t)}\le\delta=C(n+w)^C e^{-cw}$ for $|t|\le1$. If $\delta$ is larger than a small constant use the trace bound two. Otherwise the polar unitary $V_t$ of $\mathcal E U(t)$ is within $2\delta$ of $U(t)$ and supported in $E_0^{+3w}$.
+
+The derivative of $e^{\ii tH_f}V_t$ costs at most a polynomial. Before polar normalization this follows from $\norm{H-H_f}+\norm{H_0}$ and the bimodule property of $\mathcal E$ over the exterior. For singular values in $[1/2,2]$ the polar operation has bounded derivative by differentiating
+\[
+ (A^\dagger A)^{-1/2}=\pi^{-1}\int_0^\infty v^{-1/2}(A^\dagger A+v I)^{-1}\,\dd v .
+\]
+Thus $D_t=\ii V_t'V_t^\dagger-H_f+V_tH_0V_t^\dagger-H_0$ is Hermitian, polynomially bounded and supported in $E_0^{+4w}$, since all disjoint terms cancel. For $W_t=U(t)V_t^\dagger$ differentiation gives
+$\ii W_t'=H W_t-W_t(H_0+H_f+D_t)$.
+
+Average $W_t,D_t$ with a smooth probability density compactly supported in $(-1,1)$ to get $W,D$. With $H_1=H_0+H_f+D$, integration by parts gives
+$\norm{HW-WH_1}\le C(n+w)^C\delta$.
+Indeed the derivative integral uses $W_t-I$ and the covariance term uses $(W_t-W)D_t$. The polar unitary $O$ of $W$ satisfies the same estimate up to a constant and $\norm{O-I}\le C\delta$. To see this put $A=HW-WH_1$. Then $[H_1,W^\dagger W]=W^\dagger A-A^\dagger W$, and the resolvent integral bounds the commutator with the inverse square root. No exterior log norm occurs.
+
+The generators $mO^\dagger H O$ and $mH_1$ now differ by a polynomial times $\delta$. For normalized Gibbs densities a generator change $B_1$ costs at most $2\norm{B_1}$ in trace norm. Along a straight segment with instantaneous density $\omega$ the derivative is $-\int_0^1\omega^v B_1\omega^{1-v}\dd v+\omega\tr(\omega B_1)$, so this follows by H\"older. Undoing $O$ costs at most $2\norm{O-I}$. Since $mH_0=K_l$, take $V=m(H_f+D)$ on the restricted support. On its complement in $F_0$ use a sufficiently large scalar energy to give trace error at most $e^{-w}$. The local generator misses $F_0$, so this extension preserves the support assertion.
+\end{proof}

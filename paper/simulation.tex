@@ -1,0 +1,97 @@
+\section{Classical extensions control simulation along a sequence}\label{simulation}
+We prove \thref{serial} without any spatial assumptions. A step losing little mutual information admits a useful comparison of purifications. Doubling the reference then converts a classical extension into a bound on entanglement of formation. We apply that conversion to successive Schmidt tails and only at the end choose a single instrument.
+
+\begin{lem}[A rotated lift acting on the primed output]\label{lift}
+Let $V:A\to YE$ be an isometric dilation, $\rho_{RA}$ an input and $\gamma_{RY}$ its output. Set $\Delta=I(R:A)_\rho-I(R:Y)_\gamma$. For arbitrarily small positive slack and $w=1/2+\ii t$ at some common $t$, the two vectors
+\[
+ \ket{V\rho^w},\qquad \ket{\gamma^w\gamma_Y^{-w}V\rho_A^w}
+\]
+are at distance at most $\sqrt{2\Delta}$ plus the slack, also with $w$ replaced by $\bar w$. The second vector is obtained from $\ket{\gamma^w}$ by an isometry on the support of $Y'$ into $EA'$.
+\end{lem}
+\begin{proof}
+This is a variant of the dimension-free rotated lift of Huang, Sang, Wang and Zou \cite[Theorem $2'$ and Appendix A.4]{huang}. Their lift acts on the output and its copy. We need a selected rotation with the live output untouched. Following the strip method of Junge et al.\ \cite[Theorem 2.1]{jrsww}, consider
+\[
+ f(z)=\tr\rho^{1-z} V^\dagger\gamma^z\gamma_Y^{-z}V\rho_A^z,
+ \qquad 0\le\Re z\le1/2 .
+\]
+All powers vanish off support, including at exponent zero. The function is bounded and analytic. The support of $V\rho V^\dagger$ lies in $\mathrm{supp}\,\gamma\otimes E$, and the input and output supports lie under the corresponding marginal projections. Thus $f(0)=1$. In differentiating, the other support projections can be removed against the positive-weight eigenvectors on the corresponding side. This gives
+$f'(0)=H(RA)-H(RY)+H(Y)-H(A)=-\Delta$.
+
+On the imaginary edge trace duality gives $|f|\le1$. On the far edge it is the Hilbert--Schmidt inner product of the displayed matrices. Both have norm one. In the second squared norm tracing out $E$ from $V\rho_A V^\dagger$ gives $\gamma_Y$, so the inverse powers leave its support projection. For $g_0(z)=(f(z)+\overline{f(\bar z)})/2$, let $M$ be the supremum of its real part on the far edge. The strip maximum principle applied to $\exp(g_0(z)-1-2z(M-1))$ gives $\Re g_0(v)\le1+2v(M-1)$ for $0<v<1/2$. Differentiation at zero gives $M\ge1-\Delta/2$. Along a sequence approaching this supremum, the two nonnegative deficits $1-\Re f(1/2\pm\ii t)$ sum to at most $\Delta$ plus vanishing slack. The squared distances equal twice these deficits.
+
+Writing $V_e$ for the blocks of $V$ indexed by $E$, put $G_e=\gamma_Y^{-w}V_e\rho_A^w$. The map $W:Y'\to EA'$ with blocks $G_e^{\mathsf T}$ satisfies
+$W^\dagger W=(\sum_eG_eG_e^\dagger)^{\mathsf T}=\Pi_{\gamma_Y}^{\mathsf T}$.
+The vectorization identity gives the second vector by acting with $W$ on $Y'$ alone. Null directions can be completed after padding. The proof uses a sequence of rotations and requires no maximizer on the infinite line.
+\end{proof}
+
+\begin{lem}[Doubling the reference]\label{doubleef}
+Assume every output with arbitrary reference of the channel in \lref{lift} has a finite classical extension of conditional mutual information at most $B$. Let $d$ bound the live output dimension. For $v=\min(1,\sqrt{2\Delta})$,
+\[
+ E_F(R:Y)_\gamma\le B+4v\log d+2g(v),
+\]
+where $E_F$ is the minimum mean entropy of either marginal over pure ensembles and $g$ is as in \thref{serial}.
+\end{lem}
+\begin{proof}
+Set $X=RR'$ and $\psi=\ket{\gamma^w}$. The first vector in \lref{lift} is obtained by applying $V$ to the live $A$ of $\ket{\rho^w}$. Tracing out $EA'$ gives a channel output with reference $X$, so the hypothesis applies to this comparison input. Realize its classical extension by a POVM on $EA'$ using the Schmidt formula in \lref{fixed}. Apply the same measurement to the second vector, equivalently pulling it back through $W$ to $Y'$ and completing off support. The two resulting states on $XYZ$ have half trace distance at most $v$ plus vanishing slack, since restriction and measurement contract trace distance.
+
+At half trace distance $v'$ a conditional entropy of $Y$ changes by at most $2v'\log d+g(v')$ by Winter's bound \cite[Lemma 2]{winter}, proved by the mixture calculation in \lref{continuity}. Apply it to $H(Y\mid Z)$ and $H(Y\mid XZ)$. Thus the extension obtained from $\psi$ has $I(X:Y\mid Z)$ at most the claimed bound up to vanishing slack.
+
+The two products of $\gamma^w$ and its adjoint, in either order, equal $\gamma$. Hence $Y,Y'$ have the same spectra. Purity and the unchanged $XY$ marginal after ignoring the answer give
+\[
+ H(X)=I(X:Y)\le I(X:YZ)=I(X:Z)+I(X:Y\mid Z).
+\]
+Consequently $H(X\mid Z)\le I(X:Y\mid Z)$. With one square-root Kraus operator per effect on $Y'$, each branch on $X:YY'$ is pure. Its mean entanglement is exactly $H(X\mid Z)$. Refine by rank-one measurements first on $R'$ and then on the residual $Y'$. Each is local to one side and cannot raise the mean entanglement by concavity on the opposite side. The resulting pure ensemble averages to $\gamma_{RY}$, since the live systems were untouched.
+
+For fixed $R,Y$ the pairs consisting of a pure state and its marginal entropy form a compact set. Its convex hull is compact by finite-dimensional Carath\'eodory, so the limiting mean at fixed first coordinate is attainable by a finite ensemble. This removes the slack even if the rotations have no finite limit.
+\end{proof}
+
+\begin{lem}[One group and its pure ensembles]\label{group}
+Under \thref{serial}, any pure input to one group admits an exact Kraus list of that group whose output branches have mean entanglement at most $a$.
+\end{lem}
+\begin{proof}
+Keep the original reference. By data processing the nonnegative losses of mutual information telescope to at most $2\log d$. Some step therefore has $\Delta\le2\log d/n$. This is the chain-rule pigeonhole argument over time, analogous to the fragment argument of Brand\~ao, Piani and Horodecki \cite[proofs of Theorems 1--2]{bph}. The step input may be mixed. Lemma~\ref{doubleef} applies since its hypothesis covers all such inputs, and the continuity cost is increasing. Propagate the pure ensemble through the remaining steps by their Kraus operators. Concavity of entropy on the reference bounds the mean at the group output by $a$.
+
+Realize that ensemble on the dilation environment of the entire group by the formula of \lref{fixed}. Rank-one refinement only splits a pure conditional state into proportional substates. Complete on unused directions by rank-one effects. Contracting the dilation with their defining bras gives the desired list. Completeness of the effects makes this a decomposition of the channel on every input, although the choice of list used this input.
+\end{proof}
+
+\begin{lem}[Schmidt tails add ranks]\label{tails}
+For an unnormalized bipartite vector $v$ let $t_r(v)$ be the sum of squared Schmidt coefficients after the first $r$ in decreasing order. For each branch $v$ and next group there is an exact list $(L_j)$ such that
+\[
+ \sum_j t_{r+k}(L_jv)\le\min\{1,a/\log(k+1)\}\,t_r(v).
+\]
+\end{lem}
+\begin{proof}
+The best squared error at rank $r$ is $t_r(v)$ since a rank-$r$ output projection captures at most the largest $r$ marginal eigenvalues and the Schmidt projection attains them. For a unit vector each omitted probability beyond $k$ is at most $1/(k+1)$, so $t_k(v)\le H(v_R)/\log(k+1)$. Split $v$ into the leading part and the tail. Apply \lref{group} to the normalized tail and use its list on the whole vector. The leading part still has rank at most $r$ on every branch. Add it to a best rank-$k$ approximant for that branch's tail. The sum of squared errors is bounded by the tail norm squared times $a/\log(k+1)$ and also by the tail norm squared by trace preservation. A zero tail allows any list.
+\end{proof}
+
+\begin{lem}[A single deficit operator]\label{deficit}
+If for every input marginal $p$ some Kraus list and rank-at-most-$K_*$ projections have deficit $G=\sum_i A_i^\dagger(I-\Pi_i)A_i$ with $\tr pG\le\eta$, one list and projections satisfy $G\le\eta I$.
+\end{lem}
+\begin{proof}
+Take the compact convex hull of pairs
+$(\ket A\bra A,A^\dagger(I-\Pi)A)$ with $\norm A_2=1$ and $\Pi$ an orthogonal projection of rank at most $K_*$. Multiply by the input dimension and fix the first coordinate to the unnormalized Choi matrix of the channel. The second coordinates are exactly the possible deficits. Indeed a Kraus list has squared Hilbert--Schmidt norms summing to the input dimension, and conversely the weights of any finite combination can be absorbed into the matrices, with the first coordinate enforcing equality of channels. Finite combinations suffice by Carath\'eodory. If this compact convex set missed the closed convex set $\{G:G\le\eta I\}$, strict separation would give a nonzero positive semidefinite separating matrix, since the latter set is unbounded downwards. Normalize its trace to obtain a contradicting marginal.
+\end{proof}
+
+\begin{lem}[Communication through a register]\label{protocol}
+The deficit conclusion of \thref{serial} gives its simulation error. A channel admits exact simulation through $K_*$ levels and one unrestricted classical label precisely when it has a Kraus list of ranks at most $K_*$.
+\end{lem}
+\begin{proof}
+Project the Kraus matrices to $\Pi_i A_i$. For every eigenpair $(g_j,v_j)$ of $G$ add a failure matrix $\sqrt{g_j}\ket{0}\bra{v_j}$ with fixed unit output. The new list is trace preserving. For a purified input, the original and projected dilated vectors differ in norm by at most $\sqrt\eta$ by the deficit inequality. Their outer products differ in trace norm by at most $2\sqrt\eta$ by expanding the difference, and filling adds at most $\eta$. The Hermitian block argument in \pref{eb} gives the full diamond bound.
+
+For each resulting matrix $A_i'$ choose an orthonormal basis of its range, with inclusion isometry $U_i$. The instrument sends $U_i^\dagger A_i'$ into the first $\rank A_i'$ coordinates of the register together with $i$. Decode by $U_i$ on these coordinates and prepare a fixed state on unused coordinates. Conversely multiply the Kraus operators of each instrument branch by those of its decoder. Every product factors through $K_*$ dimensions. This is the Kraus characterization of channel Schmidt number \cite[Definition 2 and Eq.~(8)]{ck}. The protocol uses no prior entanglement.
+\end{proof}
+
+\begin{proof}[Proof of \thref{serial}]
+Start with a purified input and $r=0$. Iterate \lref{tails} on each branch, increasing $r$ by $k$ each time. The lists may depend on earlier indices. Summing over the final list first at each stage shows that their products still give exactly the composite. Thus the mean tail at rank $mk$ is at most $\eta$, with zero tail if the live dimension is smaller. Choose the leading output projections of $A_i p A_i^\dagger$. The mean tail is now $\tr pG$. Apply Lemmas~\ref{deficit} and~\ref{protocol}. In any specified dilation the Kraus index is available by a measurement after padding. Indeed expansion in input and output matrix units gives environment coefficient vectors with the same Gram matrix for either dilation, so their spans are isometric.
+\end{proof}
+
+\begin{proof}[Proof of \corref{thermalcost}]
+Take $m=N$, $n=N^4$, $d=d_0^N$ with bounded multiplicity absorbed into $d_0$, and $\tau_*=T/N^5$. The hypotheses of \thref{private} restrict to every translated interval, so use $B=B_D(N,\tau_*)$. For $T\ge N^{10}$ we have $1+\log(1+\tau_*)\ge u/2$. With $\alpha=2/(D-2)$, $B\le 2^\alpha C_A N/u^\alpha$ if $C_A$ is the constant in \eqref{residual}. We have $x\le2\sqrt{\log d_0}\,N^{-3/2}$, so $a-B=O(N^{-1/2})$, including $g(x)=O(N^{-3/2}\log(2N))$. Choose $k=\lceil e^{2a}\rceil$. Then $\eta\le2^{-N}$ and the qubit count is at most
+\[
+ \lceil\log_2 K_*\rceil
+ \le 1+\frac{2B+8xN\log d_0+4g(x)+\log(2N)}{\log 2}.
+\]
+One may always send the entire system. A sufficient condition for the displayed count to improve on that bound at large $N$ is $2^{1+\alpha}C_A/u^\alpha$ below $\log d_0$ by a fixed margin. There is no numerical onset prediction.
+
+For $T\le\exp(C_* L^{D-2})$, $N/u^\alpha\ge c_* L^{D-2}$ absorbs $\log(2N)$. Beyond this window \eqref{whole} is at most $C T^{-1/2}$ for large enough $C_*$, absorbing the polynomial and logarithmic factors. Apply \pref{eb}, already proved in \cite[Proposition 8.6]{vone}. In three dimensions Wang's measure-and-prepare comparison \cite[Proposition 9.6]{wang} gives an error of order $e^{CL}/T$. The planar zero-register result for square tori under its own hypotheses is also known \cite[Theorem F(D)]{plane}. It gives diamond error at most $\exp(-N^{a_*})$ for any fixed $a_*>0$ after a sufficiently large polynomial time. These endpoints are separate from the intermediate rank estimate.
+\end{proof}

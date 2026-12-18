@@ -1,0 +1,45 @@
+\section{Imported results and finite checks}\label{imports}
+\subsection{Inputs to the proofs}
+The symmetric-form identity is \cite[Lemma 4.1]{plane} and the rotation average is \cite[Lemma 2.1]{plane}, with the dimensionless change of variables given in \pref{compare}. These are the lemmas of version 3.0.0 of \emph{No superpolynomial passive qubit storage on square tori} \cite{plane}, whose numbering we use throughout. The arguments in Sections~\ref{tests} and~\ref{swaps} derive the summed tests and surface estimate here.
+
+The planar argument uses the commuting strip estimate \cite[Lemma 4.1]{stripref}, v1.0.1, \href{https://doi.org/10.5281/zenodo.25182642}{doi:10.5281/zenodo.25182642}, in the form reproduced in Appendix~\ref{strip}. The earlier storage results of \cite[Theorems A--D]{capacity}, v1.0.0, \href{https://doi.org/10.5281/zenodo.25026522}{doi:10.5281/zenodo.25026522}, provide comparisons.
+
+The two-way capacity normalization uses \cite[Theorems 9 and 12]{tgw}. The only coding existence theorem needed for \thref{example} is \cite[Theorem 4.1]{ltc} with its vertex tester. The quantum lower comparison uses \aref{yuaninput} as specified in \secref{sharp}. Theorems~\ref{private}--\ref{serial} are independent of this assumption.
+
+The Gibbs purification estimate in Appendix~\ref{cross} uses Kim's variational inequality \cite[Proposition 1 and Eq.~(6)]{kim}. We give the extension of the locality argument needed for an arbitrary exterior term. The simulation proof in Appendix~\ref{simulation} derives the rotated lift and the conversion to a rank bound. Its zero-register comparisons use \cite[Proposition 8.6]{vone} and \cite[Theorem F(D)]{plane}.
+
+\subsection{The exact rate after rotation averaging}
+\begin{lem}[A direct check of the averaged form]\label{directform}
+For the time shifts in \eqref{filters}, let $\mu_{\rm H}$ be Haar probability on the rotation group. Define
+\[
+ \mathcal L_q(X)=\sum_{j,x}q(x)\big(B^\dagger X B-\tfrac12\{B^\dagger B,X\}\big),
+ \qquad B=(A_j)_x,\qquad q(x)=e^{-2bx^2-x/2}.
+\]
+Then in any finite dimension,
+\[
+ \int\cD(\cU X)\,\dd\mu_{\rm H}(\cU)
+ =\frac12\sum_{j,x}e^{-2bx^2}\norm{[(A_j)_x,X]}_{\KMS}^2
+ =-\Re(X,\mathcal L_q X)_{\KMS}.
+\]
+\end{lem}
+\begin{proof}
+Move each rotation from $X$ to the other member of the commutator by invariance of the norm. Haar orthogonality eliminates products of different gap characters. The tilt in $\widehat J$ cancels $e^{-x/4}$ and the remaining time phases have modulus one. The label measure has total mass one, and the integral of $1/\cosh(2\pi v)$ over the real line is $1/2$. This gives the first equality, with distinct transitions of the same gap still grouped.
+
+For the second let $G=\sqrt\tau$. Since $GB=e^{-x/2}BG$ and $B^\dagger B$ commutes with $G$, cycling the trace gives
+\begin{align*}
+ \norm{BX}_{\KMS}^2&=e^{-x/2}(X,B^\dagger B X)_{\KMS},\\
+ \norm{XB}_{\KMS}^2&=e^{x/2}(X,XBB^\dagger)_{\KMS},\\
+ (BX,XB)_{\KMS}&=e^{-x/2}(X,B^\dagger X B)_{\KMS}.
+\end{align*}
+In the second line exchange $x$ and $-x$ in the sum, using $(A_j)_{-x}=B^\dagger$. Thus both loss terms and the real cross term acquire the same rate $q(x)$, including at $x=0$. Expanding the squared commutator proves the identity.
+\end{proof}
+
+\subsection{The local energy rule}
+The \hyperref[archive]{archive} gives the binary transition table for a parity clause and a deliberately altered table. Starting with accumulator zero, update the accumulator by exclusive or with the next spin and use the final accumulator as the energy. The four possible pairs of accumulator and input bit exhaust the transition rule for clauses of every length. Induction on the number of inputs gives Definition~\ref{wires}. A two-spin equality fails precisely on the two unequal pairs.
+
+The archive includes instructions for running the checker. The expected output is
+\begin{quote}\ttfamily
+4 transitions and 4 equality cases passed\\
+altered transition rejected
+\end{quote}
+The check is exact on binary data. It tests the local rule only. Neither the existence of the code family nor the lifetime estimates are inferred from finite examples.

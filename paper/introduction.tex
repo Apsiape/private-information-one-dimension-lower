@@ -1,0 +1,140 @@
+\section{Introduction}\label{intro}
+A cold magnet can keep a bit long after the environment has learned its value. A qubit demands more. For a pure input the coherent information is half the difference $I(R:S_T)-I(R:E)$ between the mutual informations of the reference with the output and with the purified environment. How much can a passive thermal memory keep secret from that environment?
+
+An energy barrier describes a path for a chosen code \cite{review}. The storage experiment allows any encoding, even one concentrated on a rare thermal event. We bound the correlations left by the channel itself. In a commuting three-dimensional cube of side $L$, even one reliable secret bit or one qubit requires $\log(1+T)\le CL$. For qubits Wang proved this scale first, together with the bound for many qubits, under a related dissipation hypothesis \cite[Theorem 8.1 and Proposition 9.5]{wang}. At low fixed temperature an engineered diagonal system retains ordinary bits up to $\log T$ of order $(L/\log L)^2$.
+
+The difference comes from geometry. Walls limit the total information and their intersections limit what stays private. A single global measurement on the purified bath accounts for the difference. This conclusion survives sufficiently small local perturbations throughout the lattice. For unrestricted interactions we can still separate the two densities by retaining a quantum system from the bath. This bound alone leaves the single-bit cutoff at the ordinary scale.
+
+There is also a converse question. How much quantum communication would reproduce the output for every input, even one entangled with another system? For a long sequence of noisy steps we turn bounds on classical extensions into a simulation protocol. For commuting memories the quantum register needed by this protocol obeys the same geometric upper scale as private information.
+
+\subsection{Two lifetime scales}
+Let $N=L^D$ and $u=1+\log(1+T)$, where $T$ is the waiting time in fixed microscopic units. The local dimensions, interaction bounds, temperature and dissipation bound are fixed as $L$ varies. The noise preserves the Gibbs state and dissipates in every single-site direction as specified in \secref{setting}. One example is the complete Davies generator with Metropolis rates. We allow an additional time-dependent Gibbs-preserving Markov generator.
+
+\paragraph{Theorem A (informal).}
+For commuting interactions, one classical record $Z$ of the environment leaves at most order $Nu^{-2/(D-2)}$ conditional mutual information between the output and any reference in $D\ge3$. In the plane our bound is of order $N(1+T)^{-2/3}$. The same record works for all inputs, including entangled ones (\thref{private}).
+
+To see the effect on an ordinary message $M$, let $S_T$ be the output. The chain rule gives
+\[
+ H(M\mid Z)\le H(M\mid S_T)+I(M:S_T\mid Z).
+\]
+If decoding has small error, the first term is small relative to the message length. Beyond the scale of the second term the observer learns nearly all the message in the sense of Shannon information. If secrecy is required, the same inequality limits the message length itself. In three dimensions, for $T=\exp(cL)$ with any fixed $c>0$, this leaves at most order $L$ secret bits. A Bell test gives the same conclusion for qubits. For sufficiently large $c$ a separate estimate excludes even one at fixed accuracy.
+
+\paragraph{Theorem B (informal).}
+With general local interactions, the total mutual information between the output and any reference is at most of order $Nu^{-1/(D-1)}$. One reliable bit requires $\log(1+T)=O(L^{D-1})$ (\thref{total}). In three dimensions at $\log T=cL$ this permits order $L^{5/2}$ bits in total.
+
+The one dimension in the title refers to the powers $D-2$ and $D-1$ in the upper bounds on log lifetime for $D\ge3$. The density exponents are $2/(D-2)$ and $1/(D-1)$. At sufficiently low fixed temperature the total bound is sharp up to logarithms. Matching the private power $D-2$ up to logarithms assumes the construction and stability theorem of Yuan's recent preprint (Assumption~\ref{yuaninput}). Unconditionally, three-dimensional memories are known that keep qubits for stretched-exponential times, $\log T\ge L^{c}$ for a small fixed $c>0$. These include commuting constructions under the complete Davies bath used here \cite[Theorem A]{tiqm}, \cite[Theorem B]{spins} and the self-correcting code of Balasubramanian, Davydova and Lin \cite{bdl}. The private side bound is therefore far from vacuous, but its power is matched only conditionally. In the plane the private lifetime bound is polynomial in $L$.
+
+\paragraph{Theorem C (informal).}
+For a local stabilizer code, count independent canonical Pauli pairs that commute with every logical error of barrier at most $b$. In $D\ge3$ their number is at most of order $Nb^{-2/(D-2)}$, and it vanishes above a constant times $L^{D-2}$ (\thref{rank}). Wang's ordered list of commuting logical errors also implies this bound (\pref{orderedcomparison}). The remaining commuting observables can still carry classical labels.
+
+\paragraph{Theorems D--F (informal).}
+For all local interactions a channel on the environment leaves conditional mutual information at most $CNu^{-2/(D-1)}$ (\thref{quantum}). This squares the density bound of \thref{total} while leaving the single-bit scale unchanged. A bounded number of parallel bands of noncommuting terms permits the classical bound of \thref{private} for $D\ge3$ (\thref{bands}). Sufficiently weak local perturbations of a commuting system permit its classical density bounds also in the plane (\thref{pert}).
+
+\paragraph{Theorem G (informal).}
+A classical extension bound at each step of a sequence controls the dimension needed to simulate the entire sequence (\thref{serial}). For commuting systems in $D\ge3$ and $T\ge N^{10}$, a classical label and $O(Nu^{-2/(D-2)})$ qubits suffice without shared entanglement, with the error guarantees of \corref{thermalcost}. The label need have no local interpretation.
+
+\begin{table}[t]
+\centering\small
+\caption{Upper bounds on what can survive. The first nine rows concern thermal evolution for $D\ge3$. The last two concern Pauli paths. Constants are suppressed.}\label{landscape}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.37\linewidth}p{.25\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}@{}}
+\toprule
+Quantity and assumptions & Bound & Source\\\midrule
+Qubits, commuting Davies dynamics above a size-dependent time threshold & $Nu^{-1/(D-1)}$ & \cite[Theorem C]{capacity}\\[3pt]
+Total information, all local interactions & $Nu^{-1/(D-1)}$ & Theorem B here\\[3pt]
+Qubits, commuting, $D=3$, fixed Bell excess over $2^{-k}$ & $Nu^{-2}$ & Wang \cite[Theorems 8.1 and 10.1, Proposition 9.5]{wang}\\[3pt]
+Qubits, stabilizer Hamiltonians, Bell probability above $1/2$ & $Nu^{-2/(D-2)}$ & Wang \cite[Theorem 7.3]{wang}\\[3pt]
+Log lifetime of a stabilizer register, Pauli dynamics and specified encodings & $L^{D-2}$ & Yuan \cite[Theorem 73]{yuan}\\[3pt]
+Information left given one bath record, commuting terms & $Nu^{-2/(D-2)}$ & Theorem A here\\[3pt]
+Private information, general interactions & $Nu^{-2/(D-1)}$ & Theorem D here\\[3pt]
+Given a classical record, bounded bands or small perturbations & $Nu^{-2/(D-2)}$ & Theorems E--F here\\[3pt]
+Simulation qubits, commuting, \mbox{$T\ge N^{10}$} & $Nu^{-2/(D-2)}$ & Theorem G and Corollary~\ref{thermalcost} here\\[3pt]
+Minimum nontrivial Pauli barrier & $(N/k)^{(D-2)/2}$ & He \cite[Theorem 2]{he}; Wang \cite[Corollary 2.2]{wang}\\[3pt]
+Canonical pairs commuting with all errors of barrier $\le b$ & $Nb^{-2/(D-2)}$ & Theorem C here; implied by \cite[Theorem 2.1]{wang}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What earlier bounds measure}
+\paragraph{A barrier for one logical error.}
+Bravyi and Terhal locate a logical Pauli in a thin slab and sweep a string in two dimensions \cite[Proposition 1 and Theorem 2]{bt}. Haah and Preskill obtain a slab for commuting projector codes in any dimension \cite[Theorem 3]{hp}. For stabilizers the cross section of a sweep costs order $L^{D-2}$, as stated explicitly by Lin, Wills and Hsieh \cite[Theorem A.1]{lwh}. The barrier exponent is known. A general unitary in a commuting projector code need not have a Pauli factorization suitable for this sweep, a distinction discussed in \cite[Section VIII]{hp}.
+
+\paragraph{Dimension and barrier.}
+Bravyi, Poulin and Terhal bounded the dimension of a code using two correctable regions and their complement \cite[Fig.~1 and Eqs.~(11)--(14)]{bpt}. Their parameter is distance. Lin, Wills and Hsieh asked for the corresponding barrier tradeoff after constructing families by subdivision and replication \cite[Corollaries 1.5--1.6 and Appendix A]{lwh}. Zixuan He answered it for stabilizer codes and for classical linear codes \cite[Theorems 1--2]{he}. His proof also uses translated walls, shells and sweeps. Wang's ordered list of commuting logical errors \cite[Theorem 2.1]{wang} also implies the stabilizer rank and endpoint assertions of \thref{rank}, as we show in \secref{barriers}. We give a direct proof from the partition used for the thermal theorem. Corollary 1.5 of \cite{lwh} makes the power sharp in its range. A classical dimension bound for general local predicates appears in \cite[Theorem D]{capacity}.
+
+\paragraph{From a path to a storage experiment.}
+Yuan gives the side exponent $D-2$ for the loss of whole-register entanglement fidelity under a specified Pauli dynamics with code-space or decoder-defined thermal initialization \cite[Appendix C]{yuan}. For Pauli stabilizer Hamiltonians, Temme bounds the Davies gap by a generalized energy barrier \cite[Theorem 15]{temme}, and K\'om\'ar, Landon-Cardinal and Temme do so for abelian quantum doubles \cite{klt}. Such results convert a barrier into a mixing time for a specified model. In an earlier paper we obtained the surface power for commuting Davies qubit storage above a time threshold and asked for the quantum endpoint with arbitrary encodings \cite[Theorem C and open problem 4]{capacity}. Wang \cite[Theorem 7.3 and Corollary 7.4]{wang} already obtains the powers in \eqref{time} for Pauli check Hamiltonians in every $D\ge3$ at a fixed joint Bell score above one half, under his form bound on single-qubit Pauli commutators \cite[Eq.~(7.8)]{wang}. Our environmental bound treats general commuting interactions and secret messages under \aref{bath}. It needs neither a code subspace nor an estimate converting a barrier to a mixing time. The capacity implications use the general channel bounds of Takeoka, Guha and Wilde \cite[Theorems 9 and 12]{tgw}.
+
+\paragraph{Earlier qubit bounds.}
+Wang obtained the qubit consequences of \thref{private} in three dimensions before our first version. Consider commuting interactions and a Gibbs-preserving evolution whose dissipation, in the right-weighted inner product, dominates $a$ times the sum of unfiltered single-site commutator squares. Under these hypotheses, arbitrary writing and one recovery of $m$ qubits at joint Bell probability $f\ge f_0>1/2$ require $m\log^2(2+aT)\le Cn$ and $\log(2+aT)\le Cn^{1/3}$ \cite[Theorem 8.1]{wang}. At a fixed excess over the baseline $2^{-m}$, as in Corollary~\ref{lifetime}, his Proposition 9.5 and Theorem 10.1 already imply both three-dimensional qubit bounds in \eqref{time}. Theorem 10.1 also treats vanishing joint success probabilities. His Proposition 9.6 gives a measure-and-prepare comparison with diamond error $CK_nn/(aT)$, $K_n=Ce^{Cn^{1/3}}$, which contains the three-dimensional case of \pref{eb}. For stabilizer Hamiltonians his Theorem 7.3 implies $\log(2+aT)\le C\min\{n^{1/D},\sqrt{n/m}\}^{D-2}$ in every dimension $D\ge3$, and gives the planar bound $aT\le C(n/m)^{3/2}$. For commuting planar samples his Theorem 11.1 improves the planar qubit bound to $aT\le C(n/m)\log(2+n/m)$. His dissipation hypothesis differs from \aref{bath} in its inner product and in its test operators. For commuting interactions the complete exact Davies bath satisfies both.
+
+For stabilizer codes under Pauli-type dynamics, Wang bounds the number of surviving logical qubits by order $n(\beta/\log t)^{2/(D-1)}$ and the surviving logical dimension by order $n(\beta/\log t)^{1/(D-1)}$, where a subspace of logical Paulis survives if each of its nonzero elements can be read separately \cite[Definition 2.1, Theorem 5.2 and Corollary 5.3]{survival}. These are the exponents of Theorems~\ref{quantum} and~\ref{total}. His Corollary 5.5 leaves no logical qubit after $\log t$ of order $L^{D-2}$. His proof starts from the comparison of projections under interaction cuts in \cite{capacity} and uses the center argument of \cite[Sections 5.2--5.3]{stripref}. Wang's local information-loss estimate conditions on a physical buffer of spins \cite[Lemma 8.5]{wang}.
+
+New here are the conditional mutual information given one record of the purified environment, chosen before the input and valid for every input, the bounds for secret classical messages, general commuting interactions in $D\ge4$, and the noncommuting extensions. The serial theorem addresses the quantum dimension of a simulation before the measure-and-prepare regime.
+
+\paragraph{Total information at every time.}
+The continuous-time classical and commuting quantum estimates in \cite[Theorems A(v) and C]{capacity} have a size-dependent entry condition for the surface power. Here even waits growing more slowly than every power of $N$ force the stored density to zero. We adapt the planar entropy and swap arguments of \cite[Sections 17--18]{plane} to sums over all sites and compare logarithms at a small fractional power. The planar result there gives more information about the fate of a single qubit with noncommuting interactions. Here the total bound holds in every dimension $D\ge2$. For commuting three-dimensional samples, the third bound of Wang's Theorem 10.1 and his estimate (10.9) give the density $u^{-1/2}$ and the endpoint $\log T=O(L^2)$ of \thref{total} for a fixed excess of joint Bell success over $4^{-m}$, the score of a reader that returns a fixed state \cite[Theorem 10.1 and Eq.~(10.9)]{wang}. \thref{total} bounds total mutual information for an arbitrary input and reference, also for noncommuting interactions.
+
+\paragraph{Which correlations survive purification?}
+Bergamaschi, Chen and Vazirani \cite[Theorems II.1--II.2]{bcv} obtain Markov and area-law structure for approximately stationary states of detailed-balance dynamics. Kim's global Markov theorem \cite[Theorem 1 and Proposition 1]{kim} bounds the conditional mutual information of a Gibbs state by estimating real-time evolution in an ordered norm. We use the other boundary of the analytic strip to control the correlations between two doubled regions when only the original middle is given. With no middle this controls the Markov gap of Hayden, Parrikar and Sorce \cite[Section 2]{gap}. Kimura \cite[Theorem 5]{kimura} controls equilibrium conditional mutual information by the spectral spread of a perturbation of a Markov Gibbs state. That spread can grow with volume for perturbations at every site. The transition from equilibrium to arbitrary inputs needs another argument. We replace the state deep in each tested box by a Gibbs state allowing an arbitrary exterior term. Goel \cite[Theorems 1.1--1.3]{goelcorner} and \cite[Theorem D]{goeltests} studies separability of Gibbs states, recovery for filtered Gibbs states and a conditional criterion for preparing planar Gibbs states. Our conditioning system instead comes from a dilation of the storage channel.
+
+\paragraph{From information to simulation.}
+Berta, Brand\~ao, Christandl and Wehner \cite{cost} relate entanglement cost to entanglement of formation for many copies with classical communication. Here we simulate one long composition. We use the chain-rule selection of Brand\~ao, Piani and Horodecki \cite[Theorems 1--2]{bph} over time, and a version of the rotated purification lift of Huang et al.\ \cite[Theorem $2'$]{huang}. At one step with small information loss we double the reference. An extension bound then gives a pure ensemble of small mean entanglement. Repeating on the discarded Schmidt coefficients gives the error bound for the whole channel.
+
+\paragraph{Lower bounds at low temperature.}
+Liu, Ma and Fang \cite{lmf} study stability of the four-dimensional toric code under weak local perturbations in thermal equilibrium. For weak perturbations of commuting spins on an open square, Goel \cite[Theorem 5.1]{goelweak} proves that the Gibbs state is thermally trivial. Theorem~\ref{pert} instead gives a dynamical upper bound on private information for arbitrary preparations under our dissipation bound. The classical scaling and the use of wide magnetic strips already occur for a synchronous dynamics in \cite[Theorem B]{capacity}. Our low-temperature example uses a spatially nonuniform diagonal Hamiltonian with boundedly many spins per site and continuous-time Davies dynamics. We condition the Gibbs law on a decoded label, so the uniform mean of the preparations is exactly Gibbs. The quantum comparison assumes the low-temperature equilibrium stability asserted in \cite[Theorem 11]{yuan}. It enters only in the lower comparison. Unconditional quantum comparisons with smaller powers of $L$ are given in three dimensions by \cite[Theorem 1.1]{bdl}, \cite[Theorem A]{tiqm} and \cite[Theorem B]{spins}, and in four dimensions by the toric code \cite{ahhh}. Without fixed-dimensional geometric locality, Goel \cite[Theorems 1.1--1.3]{goelqltc} obtains exponential-time protection at constant rate for bounded-degree quantum locally testable codes, also under weak perturbations, and his Theorem 1.4 extends this to bounded-degree stabilizer codes with linear energy barrier.
+
+\paragraph{Corrections to version 1.0.0.}
+Version 1.0.0 claimed the symplectic-rank refinement in \thref{rank} as new. Wang's earlier ordered list \cite[Theorem 2.1 and Eq.~(2.3)]{wang} already implies it (\pref{orderedcomparison}), and we withdraw that claim. Version 1.0.0 also omitted Wang's earlier qubit bounds \cite[Theorems 7.3, 8.1, 10.1 and 11.1, Propositions 9.5 and 9.6]{wang}. They contain the qubit statements of Corollary~\ref{lifetime} for $D=3$ and for stabilizer Hamiltonians, a stronger planar qubit bound, and the three-dimensional case of \pref{eb}. Version 1.0.0 also described as new the cutting of thin shells whose outer layer is kept, which Wang's Lemmas 8.4 and 9.1 \cite{wang} already do in three dimensions. No statement of version 1.0.0 changes.
+
+\subsection{Walls bound the total and their intersections bound the private part}
+The summed local tests of \pref{summed} locate a time of small entropy production. At that time a cube can be exchanged with a Gibbs copy at a cost controlled by its surface. The resulting bound on mutual information adds over cubes. For privacy a solid cube is too expensive. We divide its interior into thin shells and keep all interactions across the outer boundary of each tested region. Only cuts \emph{along} a shell cost anything. The size of a cut drops by one power of length.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.84]
+\foreach \x in {0,6.4}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[ink!4] (0,0) rectangle (5.4,3.6);
+ \foreach \u in {0,1.8,3.6,5.4}\draw[sea!70,line width=4pt] (\u,0)--(\u,3.6);
+ \foreach \v in {0,1.8,3.6}\draw[sea!70,line width=4pt] (0,\v)--(5.4,\v);
+ \end{scope}}
+\begin{scope}[shift={(6.4,0)}]
+\foreach \u in {0,1.8,3.6}\foreach \v in {0,1.8}{
+ \foreach \t/\shadecol in {.23/rust,.46/sea,.69/rust}
+  \draw[\shadecol!72,line width=2.5pt] (\u+\t,\v+\t) rectangle (\u+1.8-\t,\v+1.8-\t);}
+\foreach \u in {0,1.8,3.6,5.4}\foreach \v in {0,1.8,3.6}
+ \fill[ink] (\u-.18,\v-.18) rectangle (\u+.18,\v+.18);
+\end{scope}
+\node at (2.7,-.55) {Walls of volume $O(N/h)$};
+\node at (9.1,-.55) {Intersections of volume $O(N/h^2)$};
+\end{tikzpicture}
+\caption{A planar section at spacing $h$. On the right, alternating shells and the trimmed walls form two families. Sites near wall intersections (dark squares) can be charged at their full information content.}\label{wallsfig}
+\end{figure}
+
+The collar lemma (\lref{record}) identifies a classical sector on the purifying copy of a shell's boundary. Given its value, the shell nearly decouples from distant systems, including their purifications. We measure only one family of collars. The two-colour lemma (\lref{twocolour}) bounds the loss on the other family before conditioning. The minimax argument of \lref{fixed} then replaces the state-dependent measurement by one measurement of the actual channel environment. This order avoids conditioning an equilibrium estimate on a rare exterior event.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\node[box] (s) at (0,0) {Setting and results\\\S\S\ref{setting}--\ref{results}};
+\node[box] (t) at (3.25,0) {Summed tests\\\S\ref{tests}};
+\node[box,fill=sea!9] (c) at (6.7,0) {Collars and shells\\\S\S\ref{collars}--\ref{geometry}};
+\node[box,fill=sea!9] (a) at (10.6,0) {One record, Theorem A\\\S\ref{measurement}};
+\node[box] (b) at (3.25,-1.8) {Swaps, Theorem B\\\S\ref{swaps}};
+\node[box] (r) at (6.7,-1.8) {Sweeps, Theorem C\\\S\ref{barriers}};
+\node[box,fill=sea!9] (o) at (10.6,-1.8) {Operational bounds\\\S\ref{ops}};
+\node[box,fill=gold!11] (l) at (0,-3.4) {Low-temperature\\examples, \S\S\ref{classical}--\ref{sharp}};
+\node[box,fill=gold!11] (d) at (6.7,-3.4) {Comparison and outlook, \S\ref{outlook}};
+\draw[flow] (s)--(t);\draw[flow] (t)--(c);\draw[flow] (c)--(a);
+\draw[flow] (t)--(b);\draw[flow] (c)--node[right]{geometry}(r);\draw[flow] (a)--(o);
+\draw[flow] (b.south)--++(0,-.29)-|(o.south);
+\draw[flow] (s)--(l);\draw[flow] (l)--(d);\draw[flow] (o.south east) |- (d.east);
+\end{tikzpicture}
+\caption{Proof dependencies. The lower comparisons supply no input to the upper bounds. The planar strip estimate enters the shell argument only in dimension two.}\label{deps}
+\end{figure}
+
+Figure~\ref{deps} traces the dependencies of Theorems A--C. Part I establishes the entropy estimate, constructs the record and derives its operational consequences. Part II proves the total bound and uses the same geometric partition for static codes. Part III constructs classical memories, states the conditional quantum comparison and discusses the open questions. Appendix~\ref{strip} details the planar strip input. Appendix~\ref{imports} records the external inputs and the finite local checks.
+
+For the extensions, the tests and swaps feed the Gibbs comparison in Appendix~\ref{patch}. With the entropy inequality of Appendix~\ref{cross} it proves the quantum bound in Appendix~\ref{taper}. The classical proofs in Appendices~\ref{bandproof}--\ref{planarpert} use the two-colour lemma directly. Appendix~\ref{screening} gives a sufficient local statement for the general classical problem. Appendix~\ref{simulation} uses only the classical extension conclusion of \thref{private} for the thermal application.
+
+The results here have mathematical proofs, with the quantum lower comparison conditional on a stated hypothesis. No new statement has been formalized in a proof assistant.

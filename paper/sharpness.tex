@@ -1,0 +1,82 @@
+\section{Sharpness at intermediate and endpoint scales}\label{sharp}
+We first replicate a single memory. This proves the total-information comparison directly from \thref{example}. We then state the extra hypothesis behind the private comparison and translate single-qubit instability into a bound for the complete Davies dynamics on cells.
+
+\begin{lem}[Independent blocks]\label{blocks}
+Take $b_0^D$ independent copies of a block of side $\ell$ with payload $k_\ell$ and error $\epsilon_\ell$ up to time $T_\ell$. For a classical memory use maximum block error, and for a quantum memory use the diamond norm of the recovered channel minus the identity. On side $b_0\ell$ the product memory stores $b_0^D k_\ell$ units up to the same time with error at most $b_0^D\epsilon_\ell$. A thermal encoding stays thermal.
+\end{lem}
+\begin{proof}
+Omit terms across block boundaries and take independent copies of the bath. For exact jumps the gap of a site operator depends only on its block, since the other factors have identical incoming and outgoing energies. The grouped jump is therefore the block jump tensored with identity. The total generator is a sum of independent generators. The Gibbs state and mean encoding factor. Use a union bound for classical errors. For quantum channels telescope the tensor product, using diamond norm one of every channel factor.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.83]
+\foreach \x in {0,1.6,3.2}\foreach \y in {0,1.6}{
+ \filldraw[draw=sea,fill=sea!9] (\x,\y) rectangle ++(1.48,1.48);
+ \node at (\x+.74,\y+.74) {$k_\ell$};}
+\draw[<->,ink] (0,-.25)--(1.48,-.25) node[midway,below] {$\ell$};
+\draw[flow] (5.15,1.54)--(6.4,1.54);
+\node[box,align=left,fill=gold!9] at (9.5,1.54) {Payload per site $k_\ell/\ell^D$\\[3pt]Common waiting time $T_\ell$\\[3pt]Error at most $b_0^D\epsilon_\ell$};
+\end{tikzpicture}
+\caption{A section of independent blocks. Empty seams indicate omitted interactions. All blocks run for the same time and are decoded separately.}\label{blockfig}
+\end{figure}
+
+\begin{cor}[Unconditional sharpness for total information]\label{classtight}
+At sufficiently low fixed temperature and in every $D\ge2$, the exponent $1/(D-1)$ in \eqref{gross} cannot be increased. The power $D-1$ in the ordinary side bound cannot be decreased. These conclusions hold within the diagonal subclass.
+\end{cor}
+\begin{proof}
+Take $\ell$ from \thref{example} and any positive integer $b_0$ polynomially bounded in $\ell$. The product error tends to zero as $\ell$ tends to infinity along the family. At the specified endpoint time $\log T_\ell=\Theta((\ell/\log\ell)^{D-1})$, the recoverable density is at least
+\[
+ c\,\ell^{-1}(\log\ell)^{-(D-1)}
+ \ \ge\ c'\,(\log T_\ell)^{-1/(D-1)}(\log\log T_\ell)^{-D}.
+\]
+By \lref{fano}, mutual information per site is at least a constant times this density for all large $\ell$. Any fixed improvement of the exponent contradicts this sequence. Taking $b_0=1$ gives the side assertion. The construction requires no quantum lower bound.
+\end{proof}
+
+\subsection{The conditional quantum comparison}
+Yuan proposes a family built by nesting codes starting from a geometric Layer code \cite[Theorem 11 and Eqs.~(15)--(24)]{yuan}. The seed is described in \cite[abstract and Section I]{seed}. The input needed here is a bound on Gibbs instability of the resulting decoder. We state it separately so that the comparison does not require identifying two definitions of memory time. Wang \cite[Section 13]{wang} already compares the three-dimensional powers with Yuan's family. See also his two-sided estimates for Yuan's towers \cite[Proposition 12 and Theorem 29]{wanglifetimes}, his recursive three-dimensional memory with a thermal write \cite[Theorem 1.1]{wangsquare}, and his local thermal encoding and matching lifetime for the recursive memory of Balasubramanian, Davydova and Lin \cite[Theorems 2.1--2.2]{wangencoding}. Unconditional quantum comparisons with smaller powers of $L$ are given in three dimensions by \cite[Theorem 1.1]{bdl}, \cite[Theorem A]{tiqm} and \cite[Theorem B]{spins}, and in four dimensions by the toric code \cite{ahhh}.
+
+\begin{ass}[Quantum construction, conditional]\label{yuaninput}
+For fixed $D\ge3$ at sufficiently low fixed temperature there are bounded-density local CSS stabilizer codes on an unbounded sequence of sides $L$, with the bounds of \aref{codes}, one unit of energy per failed check, and
+\[
+ k\ge c L^{D-2}/(\log L)^a .
+\]
+Here CSS means the listed generators are of pure $X$ or pure $Z$ type. Choose a Pauli representative $P_s$ for each allowed syndrome $s$, identifying the syndrome subspace with the code. Write $\pi(s)\propto e^{-\beta|s|}$ on allowed syndromes. Let $\mathcal U_1$ consist of sources $s$ from which some single-qubit $X$ or $Z$ flip $Q$ changes the decoded logical register, meaning that $P_{s'}^\dagger QP_s$ acts nonscalarly on the code for the resulting $s'$. We assume, for fixed exponents $a,a'\ge0$ and constants $c,c'>0$,
+\begin{equation}\label{conditional}
+ \pi(\mathcal U_1)\le\exp[-c'L^{D-2}/(\log L)^{a'}].
+\end{equation}
+\end{ass}
+This is the quantitative input from the instability estimate and geometric overhead in \cite[Eqs.~(23)--(24) and Appendix C]{yuan}. A fixed polynomial prefactor can be absorbed by decreasing $c'$. The existence and stability assertions in \aref{yuaninput} are assumptions for the next two results only.
+
+\begin{prop}[Grouped Davies jumps, conditional]\label{grouped}
+Under \aref{yuaninput} the complete exact Davies--Metropolis dynamics on cells admits a thermal encoding of the entire register and a decoder with diamond error at most $C e^{-c_3 f_L}$ for all $t\le e^{c_3 f_L}$, where $f_L=L^{D-2}/(\log L)^{a'}$ and $c_3>0$.
+\end{prop}
+\begin{proof}
+The encoding below is the decoder-defined thermal encoding of \cite[Eq.~(C3)]{yuan}, which Yuan attributes to Balasubramanian, Davydova and Lin \cite{bdl}. For single-qubit updates the telescoping and stationarity argument is the one Yuan gives after \cite[Eq.~(23)]{yuan}. The additional step here is the reduction of grouped cell jumps of the complete Davies dynamics to single flips.
+
+Let $V$ embed the logical space in the code. The encoding of a state $\xi$ is
+\[
+ \sum_s\pi(s)P_s V\xi V^\dagger P_s^\dagger .
+\]
+All allowed syndrome spaces have the same dimension, since each representative is a unitary between the code and its syndrome space. Thus the encoding of the maximally mixed register is exactly Gibbs. Readout measures $s$ and undoes the identification.
+
+Use tensor Pauli operators divided by the square root of cell dimension as the orthonormal site basis. Up to a phase each cell Pauli is a product of at most a constant $b_*$ single-qubit $X,Z$ flips. If its decoded action is nonscalar, some constituent flip has nonscalar action at the shifted intermediate syndrome. Indeed the product of corrected actions telescopes by inserting the representatives at intermediate syndromes. A fixed prefix of at most $b_*$ flips permutes allowed syndromes and changes only a bounded number of checks. Its pushforward of $\pi$ differs in likelihood ratio by at most a fixed factor at fixed $\beta$. Taking a union over the $O(N)$ cell Paulis and their bounded lists of prefixes shows that the probability of any unstable grouped source is at most $CN\pi(\mathcal U_1)$. This includes $Y$ factors and zero-energy transitions.
+
+On a state block diagonal in syndrome, a frequency component of a Pauli acts as that Pauli on exactly the source blocks with the indicated gap and as zero elsewhere. Different sources map to different syndromes under a fixed Pauli. The loss terms are scalar on each block. The Hamiltonian drift vanishes there. Thus the evolution on these blocks is a classical process of labelled Pauli updates with the corresponding corrected logical actions. This follows by applying the generator to each block and holds also in the presence of a reference. The rates are independent of the logical state, have total event intensity at most $CN$ including unchanged syndromes, and preserve $\pi$ by detailed balance.
+
+The probability of an unstable update by $t$ is at most $CN^2t\pi(\mathcal U_1)$ by integrating the stationary intensity. Every remaining history acts as the identity channel on the corrected register. The diamond error is at most twice the exceptional probability. Since $f_L/\log N\to\infty$ along the family, choose $c_3$ sufficiently small in terms of $c'$ in \eqref{conditional}.
+\end{proof}
+
+\begin{cor}[Conditional sharpness of the private power]\label{privtight}
+Under \aref{yuaninput}, at sufficiently low fixed temperature neither the exponent $2/(D-2)$ in \eqref{residual} nor the side power $D-2$ in \eqref{time} can be improved for $D\ge3$, up to logarithmic factors.
+\end{cor}
+\begin{proof}
+Apply \lref{blocks} to \pref{grouped} at block side $\ell$ and $b_0$ bounded by a fixed polynomial in $\ell$. The error tends to zero along the proposed family. At $\log T_\ell=c_3\ell^{D-2}/(\log\ell)^{a'}$, the density is at least $c\ell^{-2}(\log\ell)^{-a}$. This is bounded below by
+\[
+ c'(\log T_\ell)^{-2/(D-2)}
+       (\log\log T_\ell)^{-a-2a'/(D-2)}.
+\]
+Apply \pref{bell} and take $b_0=1$ for the side bound.
+
+For a private classical interpretation, purify the entire recovered Bell experiment. If the Bell fidelity is $1-\eta$, projection onto that Bell vector and normalization gives a product of the Bell vector and an exterior vector at trace distance $\sqrt\eta$ from the original pure state. Measuring both halves in the same basis and discarding systems cannot increase this distance. The disagreement tends to zero and the resulting key is secret against the entire environment, with error at most $2\sqrt\eta$ on replacing the ideal exterior marginal by the actual one. Measuring the reference first gives the corresponding uniform basis-message experiment.
+\end{proof}

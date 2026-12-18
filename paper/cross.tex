@@ -1,0 +1,98 @@
+\section{An entropy bound for the canonical purification}\label{cross}
+The ordinary conditional mutual information can be small while a purification exposes additional correlations. We need a bound on these correlations with the middle system on just one side. We first work without a lattice.
+
+\begin{defn}[Ordered norm and crossed cut]\label{orddef}
+For a faithful density matrix $\gamma$ on $XYF$ write $\psi=\ket{\sqrt\gamma}$ and $H_\times=H(XX'Y)_\psi$. In the order $XY,YF$ use Kim's norm \cite[Eq.~(8)]{kim}
+\[
+ \norm U_{\rm ord}=\inf_{U=\sum_j L_jR_j}\sum_j\norm{L_j}\norm{R_j},
+ \qquad L_j\in\mathcal B(XY),\quad R_j\in\mathcal B(YF).
+\]
+Set $\mathcal J(\gamma)=\int_{\mathbb R}\pi\cosh^{-2}(\pi t)
+ \log\norm{\gamma^{-\ii t}}_{\rm ord}\,\dd t$.
+\end{defn}
+
+\begin{thm}[Crossed entropy inequality]\label{crossed}
+With these conventions,
+\begin{equation}\label{crossineq}
+ \tfrac12 I(XX':FF'\mid Y)_\psi
+ =\tfrac12 I(XX':FF'\mid Y')_\psi
+ =H_\times-H(Y)_\gamma
+ \le I(X:F\mid Y)_\gamma+\mathcal J(\gamma).
+\end{equation}
+\end{thm}
+\begin{proof}
+Purity gives $H(XX'YFF')=H(Y')$ and $H(YFF')=H(XX'Y')$. Swapping copies conjugates the square-root vector, preserving the entropies. This proves both identities.
+
+Reshape a vectorized operator into its coefficient matrix across $XX'Y:Y'FF'$ by a map $\mathcal R$. It preserves the Hilbert--Schmidt inner product. On $0\le\Re z\le1/2$ form
+\[
+ M(z)=\mathcal R[\gamma_{XY}^z\gamma^{1/2-z}\gamma_{YF}^z].
+\]
+Write $M(0)=U\Lambda V^\dagger$ using only positive singular values. Their squares are the Schmidt probabilities at this cut. Test by the analytic scalar
+$f(z)=\tr V\Lambda^{1-2z}U^\dagger M(z)$.
+All powers are bounded on this strip at fixed dimension. On the imaginary edge both matrices in the pairing have Hilbert--Schmidt norm one, by unitary invariance. On the far edge the test matrix has operator norm one.
+
+To bound $\norm{M(1/2+\ii t)}_1$, decompose $\gamma^{-\ii t}$ in ordered products. For one product let $A=\gamma_{XY}^{1/2+\ii t}L_j$ and $B=R_j\gamma_{YF}^{1/2+\ii t}$. The reshaped coefficient is
+\[
+ \sum_b A_{xy,x'b} B_{bf,y'f'}.
+\]
+Hence the matrix factors through the single middle index $b$. The two rectangular factors have Hilbert--Schmidt norms $\norm A_{2,XY}\le\norm{L_j}$ and $\norm B_{2,YF}\le\norm{R_j}$, with trace on the indicated sites alone. Schatten H\"older, summation and the infimum give $|f(1/2+\ii t)|\le\norm{\gamma^{-\ii t}}_{\rm ord}$.
+
+We have $f(0)=1$ and, differentiating the test and the three powers,
+\begin{align*}
+ f'(0)&=-2\tr\Lambda^2\log\Lambda+\tr M(0)^\dagger M'(0)\\
+ &= H_\times +\tr\gamma(\log\gamma_{XY}-\log\gamma+\log\gamma_{YF})\\
+ &= H_\times-H(Y)_\gamma-I(X:F\mid Y)_\gamma .
+\end{align*}
+In the strip argument of \cite[Eq.~(15)]{kim} it is now the opposite edge that contributes. Indeed the subharmonic function $\log|f|$ is at most zero on the near edge. The Poisson majorant at $0<x<1/2$ therefore gives
+\[
+ \log|f(x)|\le\int_{\mathbb R}
+ \frac{\sin(2\pi x)}{\cosh(2\pi t)+\cos(2\pi x)}
+ \log\norm{\gamma^{-\ii t}}_{\rm ord}\,\dd t .
+\]
+This kernel follows by mapping with $e^{2\pi\ii z}$ to the upper half-plane. One can truncate the logarithm below before comparison and then take the limit. The log norm lies between zero and $2\log\dim X$, by operator norm domination and expansion in matrix units on $X$. Divide by $x$ and let $x\downarrow0$. The kernel quotient is bounded by an integrable exponential for $x<1/4$ and tends to $\pi/\cosh^2(\pi t)$. The left side tends to the real derivative above.
+\end{proof}
+
+For trivial $Y$, $H_\times$ is the reflected entropy $S_R(X:F)$. Thus the Markov gap $S_R(X:F)-I(X:F)$ \cite[Section 2]{gap} is at most $\mathcal J(\gamma)$. Here the ordered norm reduces to the projective tensor norm.
+
+\begin{cor}[Gibbs purification]\label{doublegibbs}
+If $\gamma$ is Gibbs for $K=K_{XY}+K_{YF}$, each doubled conditional information in \eqref{crossineq} is at most
+\[
+ 4\int_{\mathbb R}\frac{\pi}{\sinh^2(\pi t)}
+                   \log\norm{e^{-\ii tK}}_{\rm ord}\,\dd t .
+\]
+\end{cor}
+\begin{proof}
+Kim's free-energy bound \cite[Proposition 1 and Eq.~(6)]{kim}, evaluated on the two Gibbs marginals, bounds the ordinary conditional mutual information by this integral without the factor four. The phase of the partition function drops out and reversing $t$ leaves the integral unchanged. The kernel for $\mathcal J$ is smaller. Apply \eqref{crossineq}.
+\end{proof}
+
+\begin{lem}[An unrestricted exterior term]\label{weightedkim}
+Suppose $K$ satisfies the dimensionless local bounds of \aref{local}, with any additional Hermitian operator supported on $F$, including arbitrary reference systems there. If $\dist(X,F)>r$, the integral in \corref{doublegibbs} without the four is at most
+\[
+ C\sum_{x\in X} e^{-c\,\dist(x,F)} .
+\]
+A nonspatial reference has infinite distance.
+\end{lem}
+\begin{proof}
+We detail the modification of Kim's Lemma~1 and Eqs.~(20)--(30) \cite{kim}. Take the order $FY,YX$, allowed by adjunction and reversal of time. For $t\ge0$ let $G(t)$ be the supremum of the ordered norm of evolutions $U(t)$ over piecewise continuous generators of the same bounds, with an unrestricted term on $F$. Matrix units on $X$ bound $G$ by $(\dim X)^2$. Write $U_J$ for the evolution with terms contained in $J$ and put
+\[
+ D_O(t)=OU(t)-U(t)U_{YX}(t)^\dagger O U_{YX}(t),\qquad O\in\mathcal B(YX).
+\]
+Let $K_R=K-K_{FY}=K_{YX}-K_Y$ collect the terms meeting $X$. Differentiating $U_{FY}^\dagger U(U_Y^\dagger U_{YX})^\dagger$ gives
+$-\ii U_{FY}^\dagger D_{K_R}(U_Y^\dagger U_{YX})^\dagger$, with all factors evaluated at the same time. Left $FY$ and right $YX$ unitaries preserve the ordered norm, by absorption into the factors and the inverse operation. Thus
+\[
+ \norm{U(t)}_{\rm ord}\le1+\int_0^t\norm{D_{K_R(v)}(v)}_{\rm ord}\,\dd v.
+\]
+For fixed $O$ differentiate $U(t,v)D_O(v)$ instead. Its integral gives $D_O(t)$ with integrand
+\[
+ -\ii U(t,v)\big(D_{[O,K_{YX}(v)]}(v)+[O,K(v)-K_{YX}(v)]U(v)\big).
+\]
+The unrestricted term is absent from both commutators. Expand each bounded local operator in products of site unitaries, using shift and clock matrices. The coefficient sum is at most a constant times its norm. The identity
+$D_{AB}=A D_B+D_A U_{YX}^\dagger B U_{YX}$
+reduces subsequent steps to single sites. Each step costs a bounded coefficient sum by incidence, moves at most $r$, and can terminate only at a term meeting $F$.
+
+Each chronological product costs just $G(t)$. Its right factors are $YX$ unitaries. Move intervening site products to the far left by conjugating the later generators. They stay in the same class, and the intervals together have length $t$. The $X$ part of a left site product commutes through every first factor of an ordered decomposition. The unexpanded remainder after $j$ steps costs at most $2G(t)(Ct)^j/j!$ per unit initial norm by expanding the final difference. For a starting term incident to $x\in X$, termination requires $jr\ge\dist(x,F)-r$ and $j\ge1$. Weighting the series by $e^{c_0(jr+r-\dist(x,F))}$ therefore bounds the term by $CG(t)t\exp(vt-c_0\dist(x,F))$ times its norm. Summing by incidence and applying Gronwall to the integral inequality gives
+\[
+ \log G(t)\le Ct^2\sum_{x\in X} e^{vt-c_0\dist(x,F)} .
+\]
+This handles $|t|\le1$, including the singularity. For $|t|\ge1$ put the sites $X_0$ within $M|t|+2r$ of $F$ in the middle instead. Expand the first factor on $X_0$ in matrix units and move the units to the second factor. Each block has norm at most the original norm. This adds at most $2|X_0|\log d_0$ to the log bound (times the occupancy bound for grouped sites). With $M>2v/c_0$ every remaining site retains half its spatial exponent. Each moved site is charged only for $|t|\ge(\dist(x,F)-2r)/M$ against an exponentially decreasing kernel. Integrating and using both signs proves the result.
+\end{proof}

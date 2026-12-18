@@ -1,0 +1,116 @@
+\section{Thin shells cost one fewer power of length}\label{geometry}
+We construct a partition that works for both the entropy estimates and the static rank bound. The reserve count uses two independent coordinate restrictions. The deletion cost uses one bounded direction within each piece and a second restriction at each cut. The only dimension-specific input is the strip estimate for the plane.
+
+\begin{defn}[Two families and a reserve]\label{partition}
+For an integer $h$ with $1\le h\le L$ we seek a disjoint partition
+\[
+ S=A\sqcup B\sqcup C_0,\qquad A=\bigsqcup_{X\in\mathcal A}X,\qquad
+ B=\bigsqcup_{X\in\mathcal B}X .
+\]
+We require disjoint $r$-enlargements for distinct pieces of the same family. The set $C_0$ is called the reserve. Its sites will be charged at their full information content.
+\end{defn}
+
+\begin{defn}[Rooms, panels and shells]\label{rooms}
+Fix an integer $w>20r+20$ and $h_0=10w$. For $h_0\le h<L$, split each axis into $\lfloor L/h\rfloor$ intervals of nearly equal lengths, between $h$ and $2h$. Take the first $w$ sites of each interval as a band. Write $D_i$ for the union of the bands along coordinate $i$. The walls and their reserve are
+\[
+ \mathcal W=\{x:x_i\in D_i\text{ for some }i\},\qquad
+ C_0=\{x:\exists i\ne j,\ x_i\in D_i,\ \dist(x_j,D_j)\le w\}.
+\]
+Products of complementary intervals are rooms. The rectangular parts of $\mathcal W\setminus C_0$ within one band and one choice of trimmed transverse intervals are panels, all in $\mathcal B$.
+
+In a room $\prod_i [a_i,b_i]$ let
+\[
+ d_{\rm face}(x)=\min_i\min(x_i-a_i,b_i-x_i),\qquad
+ X_j=\{x:jw\le d_{\rm face}(x)<(j+1)w\},\quad j\ge0.
+\]
+Nonempty $X_j$ are shells. Use $\mathcal A$ for even $j$ and $\mathcal B$ for odd $j$.
+\end{defn}
+
+\begin{lem}[Size and separation]\label{count}
+The partition above satisfies Definition~\ref{partition} and
+\begin{equation}\label{counts}
+ |\mathcal W|\le CN/h,\qquad |C_0|\le CN/h^2,\qquad |X^{+r}|\le Ch^{D-1}.
+\end{equation}
+For $h=L\ge h_0$ there is a partition with $C_0=\varnothing$ into alternating parallel slabs of width between $w$ and $2w$, also satisfying the enlargement bound.
+\end{lem}
+\begin{proof}
+A band union has at most $wL/h$ positions and its $w$-enlargement at most $3wL/h$. Sum over coordinates for the first count and over the $D(D-1)$ ordered coordinate pairs for the second. Each panel is a bounded-width slab. A shell is contained in $2D$ such slabs of length at most $2h$ in each transverse direction. Enlargement adds a bounded number of layers.
+
+The distance to the faces is $1$-Lipschitz in the room. Consecutive shells of the same colour are separated by a full group of $w$ layers. The final, possibly shorter group never intervenes between two other groups. Distinct rooms are separated by a wall. A path using a periodic shortcut through a band must also cross its width. An interior shell in $\mathcal B$ lies behind the initial $\mathcal A$ shell. Parallel panels are separated either along their normal by a room or transversely by a trimmed band. Perpendicular panels cannot approach within $w$ because of the trimming. All these separations exceed $2r$.
+
+For $h=L$ divide one axis into $2\lfloor L/(2w)\rfloor$ balanced intervals. The even number allows alternating colours around the periodic direction. Each slab has the asserted volume after enlargement.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.94]
+\begin{scope}
+\fill[sea!15] (0,0) rectangle (5,3.8);
+\fill[white] (.49,.49) rectangle (4.51,3.31);
+\draw[sea,thick] (0,0) rectangle (5,3.8) (.49,.49) rectangle (4.51,3.31);
+\foreach \x in {0,4.25}\foreach \y in {0,3.05}
+ \filldraw[draw=rust,densely dashed,fill=rust!23] (\x,\y) rectangle ++(.75,.75);
+\draw[flow] (2.5,1.6)--(.5,1.6);
+\node[align=center,above] at (2.5,1.68) {one face slab};
+\node[align=center,below] at (2.5,-.22) {(a) Remove terms at ridges};
+\end{scope}
+\begin{scope}[shift={(7.1,.38)}]
+\filldraw[fill=sea!12,draw=sea] (0,0)--(3.9,0)--(5.1,2.6)--(1.2,2.6)--cycle;
+\filldraw[fill=sea!28,draw=sea] (0,0)--(0,-.28)--(3.9,-.28)--(5.1,2.32)--(5.1,2.6)--(3.9,0)--cycle;
+\draw[sea] (3.9,0)--(3.9,-.28);
+\draw[rust,line width=1.3pt] (1.95,-.28)--(1.95,0)--(3.15,2.6) (.6,1.3)--(4.5,1.3);
+\draw[ink,dashed] (.975,0)--(1.575,1.3) (.3,.65)--(2.25,.65);
+\node at (2.55,3.1) {bounded thickness};
+\node[below] at (2.55,-.6) {(b) Bisect the long directions};
+\end{scope}
+\end{tikzpicture}
+\caption{Cutting a shell. (a) In a planar section each shaded corner represents a ridge with $D-2$ free coordinates. The white interior has already been excluded from the comparison except for a bounded collar. (b) On a face in three dimensions each successive cut meets a strip of bounded width. The dashed lines show the next cuts in one child.}\label{cutfig}
+\end{figure}
+
+\begin{lem}[Opening and dividing a slab]\label{bisect}
+Consider terms of range at most $r$ on a subset of a rectangular slab of thickness bounded by $t_0$ and other lengths at most $a$, with the incidence and norm bounds of \aref{local}. For $D\ge3$ a recursive division into singletons costs at most $C(1+a^{D-2})$ in sum of norms on each branch. For $D=2$ the opened slab is a chain of slices with bounded size and bounded interaction norm across each cut. The constant may depend on $t_0$.
+\end{lem}
+\begin{proof}
+A short interval crossing the coordinate origin can be lifted to an interval of consecutive integers. If the missing part of an axis has length at least $r$, this lift breaks no interaction. For a periodic long direction with shorter missing part, open the interval by deleting the terms using the shortcut. Such a term meets the first or last $r+1$ layers. The two end regions contain at most $2(r+1)t_0(1+a)^{D-2}$ sites, up to the occupancy bound. Charge $z_0J$ per site and sum over at most $D-1$ long directions. The bounded direction itself lifts without a cut once $L>t_0+2r$. For smaller $L$ a constant cost suffices. This also covers a slab wrapping all the way around a long direction.
+
+In the opened slab bisect all nonsingleton long intervals simultaneously and delete every term crossing a midpoint. Along each such coordinate at most $2r+2$ layers can meet a crossing term. The total norm deleted is at most
+\[
+ C(D-1)(2r+2)t_0(1+a)^{D-2}.
+\]
+All children have maximum long length at most $\lceil a/2\rceil$. On a branch stop at bounded length and delete remaining terms there. In $D\ge3$ the sum of $(1+\lceil a/2^j\rceil)^{D-2}$ over these levels is at most $C(1+a^{D-2})$ by geometric summation. In $D=2$ use only the opening. The same layer count gives a constant across any one slice cut. Empty sites and missing terms only reduce the counts.
+\end{proof}
+
+\begin{lem}[Separating the faces]\label{ridges}
+For a shell $X$ of Definition~\ref{rooms}, the terms meeting $X^{+r}$ can be divided into independent subsets of bounded-thickness slabs and isolated sites by deleting terms of total norm at most $Ch^{D-2}$.
+\end{lem}
+\begin{proof}
+All sites of these terms lie in $X^{+2r}$. Write $P$ for the outer box obtained by insetting the room by $jw$ for shell $X_j$. The whole comparison region lies in the box obtained by enlarging $P$ by $2r$ in each direction, clipped at open boundaries. It lifts to ordinary coordinates, since a room misses at least a band of width $w$ on each periodic axis. If a side of $P$ is at most $10(w+2r+1)$ then this box is already a slab.
+
+Otherwise cover $X^{+2r}$ by the face slabs of thickness $t=w+4r+2$ at the $2D$ faces of the enlarged box. This works because a site of $X$ lies within $w$ layers of at least one face of $P$. Enlarge each face slab inside the box by another $2r+2$ layers. Opposite enlarged slabs are disjoint and the original opposite slabs are farther apart than $r$. For different axes, an intersection of two enlarged slabs fixes two coordinates to intervals of at most $t+2r+2$ layers. The number of sites in the union of these intersections is at most
+\[
+ 4\binom D2(t+2r+2)^2(2h+4r+2)^{D-2}
+\]
+times the occupancy bound. Delete every term meeting this union, at cost at most $z_0J$ per site.
+
+Every remaining site incident on a term belongs to a unique original face slab. If two sites of a remaining term belonged to different faces on different axes, the first would be within $r$ of the second face slab and hence in a deleted intersection. Opposite faces are separated. Thus remaining terms cannot connect different slabs, even through a shared site. This proves the division. In the plane only a bounded number of corner terms are lost.
+\end{proof}
+
+\begin{lem}[Uniform planar strip, {\cite[Lemma 4.1]{stripref}}]\label{stripinput}
+On an open chain of bounded-size slices with commuting terms of bounded incidence and norm, suppose each term spans at most $r$ in slice index and the norm of the sum crossing any cut is bounded. For any tested subset $U$ and any operator, the squared right-weighted distance to $\cK_U$ is at most $A_*$ times the sum of squared commutator tests on $U$. The constant is independent of the length. Untested spins may occur in every slice.
+\end{lem}
+\begin{proof}
+Appendix~\ref{strip} gives the overlap and projection argument with these normalizations. In particular the proof keeps untested factors on both sides of each overlap.
+\end{proof}
+
+\begin{prop}[Cost of a piece]\label{piece}
+For $h_0\le h\le L$, the partitions above give
+\begin{equation}\label{price}
+ d(X^{+r})^2\le C\exp(C h^{D-2})\,g(X^{+r})
+\end{equation}
+for every piece. For $L<h_0$ one may use just $X=S$, $C_0=\varnothing$, with an enlarged constant.
+\end{prop}
+\begin{proof}
+Apply \lref{delete} with $U=X^{+r}$. Panels and whole-side slabs remain of bounded thickness after enlargement by $2r$. Shells first use \lref{ridges}. In $D\ge3$ follow with \lref{bisect}. In the plane open the strips by the same lemma and use \lref{stripinput} on the leaves. The independent exterior can be included by orthonormal expansion. At bounded side length deleting all terms costs a bounded sum.
+\end{proof}
+
+The distinction between cutting the shell and cutting it \emph{off} is essential. Deleting every interaction from $U$ to its exterior would cost order $h^{D-1}$. The zero-cost isometry of \lref{delete} leaves the untested outer layer in place. The cuts in \figref{cutfig} run across this layer and the shell together.

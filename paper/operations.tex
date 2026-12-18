@@ -1,0 +1,120 @@
+\section{Consequences for qubits, messages and keys}\label{ops}
+Theorems~\ref{private} and~\ref{total} are statements in nats. We first convert them to bounds on the number of qubits or bits that can be recovered in one use. We then give a direct adaptive argument, identify the factor of two obtained from channel squashed entanglement and prove a uniform approximation in diamond norm. All uses of $\mathfrak B$ in this section assume the commuting hypotheses of \thref{private}.
+
+\begin{prop}[Bell test]\label{bell}
+Under \thref{private}, every code for $k\ge1$ qubits with $F\ge 2^{-k}+\delta$ satisfies $k\le C_\delta\mathfrak B$.
+\end{prop}
+\begin{proof}
+Apply the fixed measurement on the environment and decode to a $q=2^k$ dimensional register $Q$. Write $\omega=\sum_z p_z\omega^z_{RQ}$ for the recovered state. The separable comparison $s=\sum_z p_z\omega_R^z\otimes\omega_Q^z$ satisfies
+\[
+ D(\omega\Vert s)\le\sum_z p_z I(R:Q)_{\omega^z}
+ \le I(R:S_T\mid Z)\le\mathfrak B .
+\]
+The first inequality follows by keeping and then forgetting a classical flag. On any product vector the overlap probability with $\Phi_q$ is at most $1/q$ by Cauchy--Schwarz. Convexity gives $f=\tr\Phi_qs\le1/q$. Measuring the projector therefore gives
+\[
+ \mathfrak B\ge D_{\rm bin}(F\Vert f)\ge
+ \max\{2\delta^2,\ F\log q-\log 2\}.
+\]
+The two lower bounds follow from binary Pinsker and $h_2(F)\le\log2$. For $k\ge 2/\delta$ the second is at least $\delta k\log2/2$. Below that threshold the first is at least $\delta^3 k$.
+\end{proof}
+
+\begin{lem}[Errors of classical labels]\label{fano}
+For two variables on an alphabet of size $m\ge2$ with disagreement probability $p$,
+$H(X\mid\widehat X)\le h_2(p)+p\log(m-1)$. If $(X,Z)$ is at variation distance at most $\eps\le1/2$ from a uniform variable times its $Z$ marginal, then
+\[
+ H(X\mid Z)\ge(1-\eps)\log m-h_2(\eps).
+\]
+\end{lem}
+\begin{proof}
+Keep the error indicator. Conditional on an error, at most $m-1$ choices remain. For the second estimate couple $X$ to a uniform $X'$ at each $Z$, matching the common mass first. The total probability of disagreement is at most $\eps$. Use $\log m=H(X'\mid Z)\le H(X\mid Z)+H(X'\mid X,Z)$ and the first estimate.
+\end{proof}
+
+\begin{prop}[Ordinary and secret messages]\label{messages}
+Under \thref{total} a uniform $k$-bit message with block error $p_e$ obeys
+\[
+ k\log2-h_2(p_e)-p_e\log(2^k-1)
+ \le \sup_{\rho_{RS}}I(R:S_T).
+\]
+This holds also with prior shared entanglement and no other transmission. Under \thref{private} an unassisted $\eps$-secret message satisfies
+\begin{equation}\label{secretmsg}
+ (1-p_e-\eps)k\log2\le\mathfrak B+h_2(p_e)+h_2(\eps)
+ \qquad(\eps\le1/2).
+\end{equation}
+\end{prop}
+\begin{proof}
+Apply \lref{fano} after decoding and then data processing. If $B$ is the receiver's prior share, no signalling gives $I(M:B)=0$. Hence
+\[
+ I(M:BS_T)=I(M:S_T\mid B)\le I(MB:S_T).
+\]
+The same upper bound controls the increase in information on another forward use, by subtracting the old $I(M:B)$ before the inequality.
+
+For an unassisted message the record in \thref{private} gives
+\[
+ I(M:S_T)-I(M:Z)\le\mathfrak B,\qquad
+ H(M\mid Z)\le\mathfrak B+h_2(p_e)+p_e\log(2^k-1).
+\]
+Trace-distance secrecy against $E$ implies variation-distance secrecy against $Z$ by measurement. The second part of \lref{fano} gives \eqref{secretmsg}. In particular, along a sequence with $p_e\to0$, the uncertainty given the record is bounded by $\mathfrak B+o(k)$ nats, with the remainder divided by $k$ tending to zero uniformly for $k\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of \corref{lifetime}]
+For $p_e,\eps\le1/16$, the coefficient $(1-p_e-\eps)\log 2-h_2(p_e)-h_2(\eps)$ is positive. Thus \eqref{secretmsg} and \pref{bell} give a positive cost per private bit or qubit, even for $k=1$. For ordinary messages and $p_e\le p_*<1/2$, apply the first error bound separately to each message bit and use subadditivity. Each costs at least $\log 2-h_2(p_*)$. Inverting \eqref{residual} and \eqref{gross} gives the density terms and the planar assertion.
+
+For $D\ge3$ let $x=\log(1+T)$. The polynomial prefactor in \eqref{whole} is bounded by $C\exp(C' L^{D-2}+x/2)$, since $N=L^D$. Thus $x\ge C''L^{D-2}$ for sufficiently large $C''$ makes the residual smaller than the required cost of one register unit. For the ordinary case use $N e^{CL^{D-1}}T^{-a}$ in the same way, absorbing $\log N$ into $O(L^{D-1})$. This proves \eqref{time} and \eqref{publictime}.
+\end{proof}
+
+\subsection{Public discussion and independent channel uses}
+\begin{prop}[Direct adaptive key bound]\label{adaptive}
+For $n$ independent uses of a channel under \thref{private}, an adaptive protocol with unrestricted public discussion and initially independent laboratories satisfies
+\[
+ (1-p-\eps)\log m-h_2(p)-h_2(\eps)\le n\mathfrak B
+\]
+for keys on $m$ symbols, disagreement $p$ and trace-distance secrecy error $\eps\le1/2$ for Alice's key.
+\end{prop}
+\begin{proof}
+Store the public transcript and the answers of the fixed measurement on each environment in a classical history $E_c$. Measure each fresh environment immediately. The users cannot access it, so this choice realizes the same marginal as measuring those environments at the end. Track $I(A:B\mid E_c)$ between the full laboratories.
+
+Condition on an old history. Local processing cannot increase mutual information. If Alice broadcasts $J$ and retains $A'$, then
+\[
+ I(A':B\mid J)\le I(A'J:B)\le I(A:B).
+\]
+Bob's broadcast has the same property. For an input $S$ sent from Alice's $AS$, let $Y=S_T$ go to Bob and $Z$ to the history. The chain rule gives
+\begin{align*}
+ I(A:BY\mid Z)
+ &\le I(AZ:B)+I(AB:Y\mid Z)\\
+ &\le I(AS:B)+\mathfrak B .
+\end{align*}
+Indeed after discarding $Y$, $AZ$ is obtained locally from $AS$. The second term uses the theorem with reference $AB$. Averaging and iterating costs at most $n\mathfrak B$. On passing to the keys, \lref{fano} bounds the conditional entropy of Alice's key below given the history and above given Bob's key and the history. Their difference yields the result.
+\end{proof}
+
+\begin{cor}[Two-way capacities]\label{capacityrates}
+Under \thref{private},
+\[
+ Q_2(\cN_T),\ P_2(\cN_T)\le \mathfrak B/(2\log2).
+\]
+\end{cor}
+\begin{proof}
+Takeoka, Guha and Wilde \cite[Theorems 9 and 12]{tgw} upper bound both rates by the channel squashed entanglement. In our units this is the supremum over purified inputs of $(2\log2)^{-1}$ times the infimum of $I(R:S_T\mid E')$ over channels $E\to E'$. The measurement in \thref{private} is one such channel. The factor $1/2$ here uses their theorem. Proposition~\ref{adaptive} gives the scaling for keys directly.
+\end{proof}
+
+\subsection{A single simulation of the noisy channel}
+In three dimensions Wang already gave a uniform diamond approximation by an entanglement-breaking channel, inserting a dephasing at a random time \cite[Proposition 9.6]{wang}. Here we obtain one measure-and-prepare channel from the environmental information bound, in every dimension.
+
+\begin{prop}[Entanglement-breaking approximation]\label{eb}
+Under \thref{private} there is one measure-and-prepare channel $\mathcal M$ with
+\[
+ \norm{\cN_T-\mathcal M}_\diamond\le\sqrt{2\mathfrak B}.
+\]
+For $D\ge3$ and $T\ge\exp(C' L^{D-2})$ with $C'$ sufficiently large, the distance is at most $C\exp(-c L^{D-2})$.
+\end{prop}
+\begin{proof}
+Let $\cN_z$ be the subchannels induced by the POVM in \thref{private}. Their effects on the input are $D_z=\cN_z^*(I)$. For a purified input of marginal $p$, let $\omega^z$ be the conditional state with probability $p_z$. Prepare its output marginal $\eta_z=\omega^z_{S_T}$ for that answer, taking any state on a zero-probability branch. The trace-norm error with flags kept is
+\[
+ \sum_z p_z\norm{\omega^z-\omega^z_R\otimes\eta_z}_1
+ \le\sum_z p_z\sqrt{2 I(R:S_T)_{\omega^z}}\le\sqrt{2\mathfrak B}.
+\]
+The first step is Pinsker's inequality in nats, the second Cauchy--Schwarz. Forgetting flags only reduces the error.
+
+For a fixed preparation list $\eta$, define $\mathcal M_\eta(X)=\sum_z\tr(D_z X)\eta_z$. The trace-norm error on a purification is a continuous concave function of $p$. As in \lref{fixed}, purify a mixture with coherent flags on the reference. Dephasing the flags decreases the trace norm, leaving the mean of the component errors. Apply \lref{minimax} at threshold $\sqrt{2\mathfrak B}+\xi$ for $\xi>0$. Averaging the lists componentwise gives error no larger than the mean by convexity. Compactness of the finite list of state spaces gives a limiting list as $\xi\downarrow0$.
+
+The resulting bound holds on all states with arbitrary reference by purification and contraction. To see that it bounds the full diamond norm, embed a test matrix $X$ into the Hermitian block matrix with off-diagonal entries $X,X^\dagger$ and zero diagonal. Input and output trace norms both double because the channel difference preserves adjoints. Decomposing a Hermitian test into its positive and negative parts now proves the bound. The exponential estimate follows from \eqref{whole}.
+\end{proof}

@@ -1,0 +1,60 @@
+\section{The reserve bounds the rank of logical commutation}\label{barriers}
+Here we use \aref{codes} alone. The underlying three-region rank inequality is also Wang's \cite[Lemma 4.2]{survival}. A monotone sweep makes every logical Pauli on a whole colour accessible below a common barrier. Cleaning then gives two representatives of each class in the orthogonal complement. Pairing the representatives forces the restricted commutation form through the reserve.
+
+\begin{lem}[Sweeping one colour]\label{sweep}
+For the partition of \secref{geometry}, any Pauli commuting with all checks and supported on $A$, or on $B$, can be implemented by single-qubit steps of barrier at most $C h^{D-2}$. In $D=2$ this bound is constant.
+\end{lem}
+\begin{proof}
+Distinct pieces of one colour have disjoint $r$-enlargements. A check meets at most one such piece, so the restrictions of the Pauli to these pieces individually commute with every check. Implement them consecutively. Completed pieces have zero syndrome.
+
+For a panel sweep one long direction, completing each slice before beginning the next. Apply each nonidentity factor once. A violated check must see an applied and an unapplied factor. If either is missing, its commutation is that of the identity or of the complete operator. It therefore meets a bounded number of layers at the current front or at a periodic seam. Their volume is $O(h^{D-2})$ by the layer count in \lref{bisect}. Bounded incidence converts this to the claimed cost, also for an incomplete slice. When all lengths are bounded use an arbitrary order.
+
+For a shell with a short side use a single slab. Otherwise assign each site to the first face slab containing it in a fixed ordering. Sweep the faces successively. In addition to a front on the current face, a check can see applied and unapplied factors on different faces. Such a check meets a ridge enlarged by the interaction range, since opposite faces are separated. The intersection count of \lref{ridges} bounds all these sites together by $Ch^{D-2}$. This argument counts the original checks throughout.
+\end{proof}
+
+\begin{lem}[Cleaning a subspace]\label{clean}
+If every logical class with a representative supported on $A$ belongs to $W_b$, then every element of $W_b^\perp$ has a representative avoiding $A$. Such representatives can be chosen linearly.
+\end{lem}
+\begin{proof}
+For a physical representative $v\in S_0^\perp$ let $P_A$ be coordinate restriction. One can remove its restriction by adding a stabilizer exactly when $P_Av\in P_AS_0$. The symplectic orthogonal of $P_AS_0$ on $A$ consists of the restrictions of normalizer Paulis supported there. To see this, extend a vector by zero and test against $S_0$. Nondegeneracy on the physical coordinates and double orthogonality prove the criterion. A class in $W_b^\perp$ pairs to zero with every such normalizer. Choose cleaned lifts of basis vectors and extend linearly.
+\end{proof}
+
+\begin{lem}[Translated walls for sparse codes]\label{sparse}
+With $n$ occupied bits or qubits, there is a translate of the partition with at most $Cn/h^2$ occupied qubits in $C_0$. For classical walls one can obtain at most $Cn/h$ occupied bits on $\mathcal W$.
+\end{lem}
+\begin{proof}
+Translate the pattern uniformly on the torus. Each occupied coordinate lies in the indicated set with probability equal to its volume fraction in \eqref{counts}. Take a translate with count at most the mean. For a box use the torus as an auxiliary geometry. All original checks have at most their original diameter there. Artificial adjacencies across the boundary introduce no checks. Sweeps of wrapped pieces include any possible seam in their count.
+\end{proof}
+
+\begin{proof}[Proof of \thref{rank}]
+For $b\ge C h^{D-2}$, \lref{sweep} and \lref{clean} supply linear lifts $v_A,v_B$ of $v\in W_b^\perp$ avoiding $A,B$, respectively. For two classes $v,w$,
+\[
+ \langle v,w\rangle=\langle v_A,w_B\rangle
+ =\langle P_{C_0}v_A,P_{C_0}w_B\rangle .
+\]
+The first equality holds because changing a lift adds a stabilizer and every lift normalizes the stabilizer. The second holds because the two supports intersect only on $C_0$. Thus the matrix of the restricted form factors through twice the number of qubits in the reserve. Take a translate as in \lref{sparse}. For $D\ge3$ choose $h$ the integer part of a sufficiently small multiple of $b^{1/(D-2)}$, capped at $L$. Use the dimension bound for scales below $h_0$ and the empty reserve when $h=L$. For $D=2$ the whole-side sweep already costs a constant. Small exceptional lattices are covered by increasing the threshold.
+
+For a classical linear code leave the whole wall set aside. Every word vanishing on the walls splits into words on the rooms, since each parity check meets at most one room. Sweep one coordinate of each room. A violated check must see both an applied and an unapplied bit, so a front or seam of size $O(h^{D-1})$ bounds the cost. For $b\ge C h^{D-1}$ the kernel of wall restriction therefore lies in $\cC_b$. Compare the proof of \cite[Theorem 6.1]{survival}, where the same restriction is injective above a minimum-barrier threshold. The quotient dimension is bounded by the number of wall bits. Use \lref{sparse} and $h$ of order $b^{1/(D-1)}$. At the endpoint sweep the whole system directly without walls. This proves both claims.
+\end{proof}
+
+\begin{cor}[Known minimum-barrier tradeoffs]\label{known}
+For $k>0$ and $n$ occupied coordinates,
+\[
+ k\Delta^{2/(D-2)}\le C n\quad\text{for stabilizers in }D\ge3,\qquad
+ k\Delta^{1/(D-1)}\le C n\quad\text{for linear codes in }D\ge2 .
+\]
+\end{cor}
+\begin{proof}
+If $\Delta\ge2$ take $b=\Delta/2$. The spans consist of zero alone. The full logical Pauli form has rank $2k$ and the classical quotient has dimension $k$. For smaller barriers use $k\le n$.
+\end{proof}
+
+These are the orders proved by He \cite[Theorems 1 and 2]{he}. They also follow from Wang \cite[Corollary 2.2]{wang} for stabilizers and \cite[Theorem 6.1]{survival} for linear codes. The classical comparison also follows from \cite[Theorem D]{capacity}. For the quantum power take the families of \cite[Corollary 1.5]{lwh} with $\Delta\ge c(n/k)^{(D-2)/2}$ in the stated parameter range. At $b=\Delta/2$ the rank in \eqref{symprank} is $2k$, which also shows sharpness of that power along families with $n/k$ growing.
+
+For general $b$ the canonical form of an alternating bilinear form gives one pair per two units of rank. One can see this by picking two vectors pairing to one, splitting off their nondegenerate plane and continuing on the orthogonal complement. What remains pairs to zero with every vector. This explains why a bound on the number of pairs may leave many commuting degrees of freedom.
+
+\begin{prop}[Comparison with the ordered list]\label{orderedcomparison}
+Wang's ordered-list theorem \cite[Theorem 2.1 and Eq.~(2.3)]{wang} implies the stabilizer assertions of \thref{rank} under \aref{codes}.
+\end{prop}
+\begin{proof}
+For $k>0$ that theorem gives $k$ independent commuting classes, the $j$th of barrier at most $C\min\{L,\sqrt{n/j}\}^{D-2}$, since the total penalty incident to a qubit is bounded. In $D\ge3$ omit the first $t=\min(k,\lfloor n(C/b)^{2/(D-2)}\rfloor)$ of them. The remaining span $U$ is isotropic, has dimension $k-t$ and lies in $W_b$. Thus $W_b^\perp\subset U^\perp$. The form on $U^\perp$ has radical $U$, so has rank $(2k-\dim U)-\dim U=2t$. Restriction cannot increase rank. At $b\ge CL^{D-2}$ all $k$ classes qualify directly, also in dimension two, and the rank is zero. For $k=0$ the space is zero.
+\end{proof}

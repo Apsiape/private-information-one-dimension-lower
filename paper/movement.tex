@@ -1,0 +1,96 @@
+\section{Moving the partition without a logarithmic loss}\label{movement}
+The first answer selects a family of separated regions. We construct an integer coordinate map constant on most of those regions, and take inverse images of fixed-width shells. Counting the actual sites at each cut will give the exponent $D-2$.
+
+\begin{defn}[Displaced coordinates]\label{coordinates}
+Take a complexity limit $w$ and suppose $L>C_2w$, $C_2>100(C_b+1)$. An ordinary step of maximum length one costs two. A jump inside a single $H_\gamma$ of size parameter $m_\gamma\le w/2$ is free. Use each such neighbourhood for at most one jump. A path with $n_1$ ordinary steps has complexity $k=n_1+\sum_{\rm jumps}m_\gamma$. With $\Delta_i$ its displacement along axis $i$, define
+\[
+ F_i(x)=x_i+\max_{\pi\ {\rm from}\ x,\ k\le w}(\Delta_i(\pi)-2n_1(\pi)).
+\]
+Include the empty path. Clamp to a physical interval or reduce modulo $L$ on a torus, lifting each step by its short displacement. Paths compared below have length in space at most $C_bw$, so the lifts agree for fixed endpoints. A nonempty path is profitable if $\Delta_i\ge2n_1$ for some $i$. Call a vertex bad if a profitable path from it has $w/2\le k\le w$.
+\end{defn}
+
+\begin{lem}[Local behaviour and probability tails]\label{pathtail}
+On neighbouring nonbad vertices $F$ changes by at most two. On the nonbad vertices of any allowed jump neighbourhood it is constant. Uniformly under every law $\pi_M$ of \lref{branch},
+\[
+ |F(x)-x|_\infty\le C_b w,\qquad
+ \Pr\{|F(x)-x|_\infty\ge t\}\le C e^{-ct}\quad(t\ge1).
+\]
+Reserve all vertices within $10r$ of a bad vertex, all $H_\gamma$ meeting that set and all $H_\gamma$ with $m_\gamma>w/2$. This reserve has expected size at most $CN(1+w)^D e^{-cw}$. The rate $c$ can be made arbitrarily large by reducing $\lambda$.
+\end{lem}
+\begin{proof}
+A maximizing path at a nonbad vertex can be taken with $k<w/2$. Prefix a step from a neighbour and reverse the roles for the first bound. Within a neighbourhood prefix a free jump instead. If this repeats a neighbourhood, replace the prefix through its last jump by a single jump to its landing point, omitting it if unnecessary. The displacement is unchanged and the price cannot increase. Clamping preserves the conclusions.
+
+Profitability forces $n_1\le C_b\sum m_\gamma$. There are at most $C_3^k$ possible paths from a fixed start, by compositions of $k$, bounded step choices, the rooted count of Definition~\ref{roots} and at most $C_bm$ choices of landing point for a jump of size $m$. Each path requires distinct members of the answer, at probability cost at most $\lambda^{k/(1+C_b)}$ by \eqref{orderprob} and \lref{branch}. Sum this geometric series from $k\ge t/C_b$ for displacement or $k\ge w/2$ for badness. For several starts separated by $C_4w$ with $C_4$ sufficiently large the resulting bounds multiply. All paths and their required indices lie within $C_4w/3$ of their start, so apply the joint inclusion estimate before summing. The large neighbourhoods are bounded directly by the rooted count. Membership in a newly reserved small neighbourhood implies a bad site within $C_bw+10r$, proving the reserve estimate.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.81cm,y=.67cm]
+\foreach \x in {0,8}{
+ \draw[step=.5,ink!16] (\x,0) grid ++(5,4);
+ \draw[ink] (\x,0) rectangle ++(5,4);}
+\fill[sea!19] (2,0) rectangle (3,4);
+\draw[sea,very thick] (2,0)--(2,4) (3,0)--(3,4);
+\fill[sea!19] (10,0)--(11,0)--(11,1)--(12,1)--(12,3)--(11,3)--(11,4)--(10,4)--(10,3)--(9.5,3)--(9.5,1)--(10,1)--cycle;
+\draw[sea,very thick] (10,0)--(10,1)--(9.5,1)--(9.5,3)--(10,3)--(10,4)
+ (11,0)--(11,1)--(12,1)--(12,3)--(11,3)--(11,4);
+\draw[gold,thick,dashed] (9.7,1.24) rectangle (11.79,2.76);
+\fill[rust] (10.16,1.67) rectangle (11.43,2.31);
+\fill[rust] (2.5,2) circle (.11);
+\draw[flow] (7.65,2)--node[above] {$F$}(5.35,2);
+\node[below] at (2.5,-.14) {target strip};
+\node[below] at (10.5,-.14) {physical inverse image};
+\end{tikzpicture}
+\caption{An entire neighbourhood $H_\gamma$ (dashed) maps to one point. The strip in physical coordinates contains $U_\gamma$ (solid) with room for a collar.}\label{movefig}
+\end{figure}
+
+\begin{lem}[Reserve and local volumes]\label{movedreserve}
+Take $w=\lceil A_0\log(2+h)\rceil$ with $A_0$ sufficiently large. For sufficiently large $h$, also allowing $h>L$, a partition depending on the first answer satisfies \lref{branchsector} and
+\[
+ \mathbb E|C_0|\le C{\bf1}_{h<L}N/h^2+CNh^{-D-6}.
+\]
+For $D\ge3$ one can require on every retained piece that target boxes nearby with $j=1,2$ fixed bounded widths and remaining lengths at most $l$, $w^{D+2}\le l\le Ch$, have at most $Cl^{D-j}$ inverse images counted in sites.
+\end{lem}
+\begin{proof}
+Assume first $L>C_2w$. In the target lattice use Definition~\ref{rooms} with fixed width $b>1000(r+1)$ and $\lceil L/h\rceil$ balanced intervals per axis for $h<L$. They have lengths between $h/3$ and $2h$ and at least two intervals on a periodic axis. For $h\ge L$ take alternating parallel slabs of widths between $b$ and $2b$ with even count. Pull back by $F$, overriding it by the reserve of \lref{pathtail}. Each $H_\gamma$ is wholly assigned. Distinct same-colour pieces have disjoint $r$-enlargements since a path of length at most $2r$ from a piece stays on nonbad vertices and moves at most $4r$ in the target. Each of the $O(N/h^D)$ nominal intersection boxes for $h<L$ has two fixed widths and other lengths $O(h)$. Summing $Ce^{-c\dist(x,\mathrm{box})}$ over $x$ costs $Ch^{D-2}$ by counting distance layers. This proves the first reserve contribution.
+
+For $D\ge3$ colour the physical lattice greedily with $m\le C(1+w)^D$ colours separated within each class by $C_4w$. For a target box $B$ as in the statement, the joint probability of membership for any subset of a class is at most the product of $p_x=\min(1,Ce^{-c\dist(x,B)})$ by \lref{pathtail}. Write $N_i$ for its inverse count in class $i$. Expanding a product gives
+$\mathbb E e^{N_i}\le\exp((e-1)\sum_{x\in i} p_x)$.
+H\"older over the classes bounds $\mathbb E\exp(\sum_i N_i/m)$ by $\exp(Cl^{D-j}/m)$. Thus the probability of exceeding $C' l^{D-j}$ is at most $\exp(-c l^{D-j}/(1+w)^D)$ for sufficiently large $C'$.
+
+Use all such integer boxes within a fixed $O(h)$ neighbourhood of each target piece, including periodic intervals, with the width bound covering the fixed margins below. Their endpoints and lengths have polynomially many choices in $h$. Since $D-j\ge1$, failure for that piece costs at most $Ch^C e^{-cw^2}$ in probability. Reserve the entire failed piece. Its size is at most $Ch^D$ by the displacement cap, and there are at most $N$ pieces. Whole-piece removal preserves the required assignment. The remaining reserve costs satisfy the asserted bound by increasing $A_0$. In the plane omit the volume test. For $L\le C_2w$ use one piece with no reserve. The counting assertion there follows from $L^D=O(w^D)$ whenever the indicated $l$ occurs.
+\end{proof}
+
+\begin{lem}[Cost of the displaced shells]\label{movedcut}
+For the retained partition,
+\[
+ d_{\mathcal D}(X^{+r})^2\le Ch^C e^{C q_D(h)}g_{\mathcal D}(X^{+r}).
+\]
+\end{lem}
+\begin{proof}
+If $L\le C_2w$, use \lref{splitbranch} on the whole sample with no children since $L^D\le C q_D(h)$. Otherwise all nodes are subsets of $J=X^{+r}$, mapping into the $2r$-enlargement of the target piece. Separate children in target distance by more than $20r+20$. Their physical $r$-enlargements are disjoint by the step bound on nonbad sites. A $U_\gamma$ meeting such an enlargement is within $2r$ of $X$, hence its $H_\gamma$ meets $X$ and lies in it with constant image. It cannot meet both enlargements, since then both children intersect $H_\gamma$. Thus \lref{splitbranch} applies.
+
+As in \figref{cutfig}, remove inverse images of fixed-width margins where two face slabs meet to separate the faces of a shell. If one side is already bounded by a fixed multiple of the width, use a single slab. For panels or parallel slabs start with one slab. Open full periodic directions at two antipodal strips, also using the whole circle for a nearly full interval with short complementary gap. These finitely many cuts have two bounded widths, so cost $O(h^{D-2})$ sites by \lref{movedreserve} for $D\ge3$ and $O(w^2)$ by displacement in the plane.
+
+For a remaining slab of greatest tangential length $l$, stop at $l\le l_*=\lceil w^{D+2}\rceil$ in $D\ge3$ or $l\le l_*=C_6w$ in the plane. Twirling the node costs at most $C(1+w)(l_*+Cw)^{D-1}$ sites by displacement, at most $C q_D(h)$. Above threshold its count is at most $Cl^{D-1}$ by \lref{movedreserve} in $D\ge3$, or $Cwl$ by displacement in the plane. Split every axis of length at least $l/2$ with a fixed-width strip in its middle third. Averaging positions costs at most $C/l$ times the count per axis since a site has only one image. Choose such positions, removing the union of the preimages. Lengths decrease geometrically, so the path sum of $O(l^{D-2})$ costs is $O(h^{D-2})$ for $D\ge3$. In two dimensions $O(w)$ per level gives $O(\log^2(2+h))$. There are polynomially many nodes and the product of constant factors along any path is polynomial. Apply \lref{splitbranch} recursively and square.
+\end{proof}
+
+\begin{prop}[Scale estimate for small perturbations]\label{movedlaw}
+For every sufficiently large integer $h$ and $T\ge1$ a single finite POVM with the quantifiers of \thref{private} gives
+\begin{equation}\label{pertlaw}
+ I(R:S_T\mid Z)\le C{\bf1}_{h<L}N/h^2+CNh^{-D-6}
+                  +CNh^C e^{Cq_D(h)}T^{-1/4}.
+\end{equation}
+Consequently the bound is $CN u^{-2/(D-2)}$ in $D\ge3$ and $CN e^{-c\sqrt u}$ in the plane.
+\end{prop}
+\begin{proof}
+Within each answer the tested regions overlap at most twice. Thus Lemmas~\ref{pertpower}, \ref{branch} and~\ref{movedcut} give
+\[
+ \sum_{\mathcal D,X}a_{\mathcal D}d_{\mathcal D}(X^{+r})^2
+ \le Ch^C e^{Cq_D(h)}\sum_{\mathcal D}2a_{\mathcal D}g_{\mathcal D}(S)
+ \le CNh^C e^{Cq_D(h)}/T.
+\]
+Every local volume is at most $Ch^D$. Use \lref{branchsector} and $y\log(e/y)\le Cy^{1/4}$. H\"older bounds the probability-weighted sum of fourth roots by $N^{3/4}$ times the fourth root of four times the displayed sum. Use \lref{twocolour} in each branch. Conditioning on the first answer takes the mean with no charge for its entropy. The second measurement depends on that answer. Its effects pulled back by the corresponding first Kraus operator sum over the transcripts to identity. This gives one finite POVM on the primed system. Apply \lref{fixed} after the remaining evolution, including its finite randomization, and use \lref{movedreserve}.
+
+Choose the integer part of $c_0u^{1/(D-2)}$ or $\exp(c_0\sqrt u)$ respectively, with $c_0$ small, without capping at $L$. For bounded times use dimension. At $h=L$ the first term vanishes and $Nh^{-D-6}=L^{-6}$. Thus the fixed accuracy tests of \secref{ops} imply $u\le C_\delta q_D(L)$, using the whole-system bound for bounded $L$. This proves \thref{pert} in $D\ge3$.
+\end{proof}

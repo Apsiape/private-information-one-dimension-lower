@@ -1,0 +1,80 @@
+\section{Main results}\label{results}
+The first two theorems concern the entire noisy channel. For the first, we fix the dilation and then choose the measurement before the input. For the second one can optimize over the joint input and the size of the reference. Constants are independent of those choices.
+
+\begin{mainthm}[One record of the purified bath]\label{private}
+Under Assumptions~\ref{local}--\ref{comm}, for every $T\ge0$ and every isometric dilation of $\cN_T$ there is one finite POVM on $E$ such that for every $\rho_{RS}$,
+\begin{equation}\label{residual}
+ I(R:S_T\mid Z)\le B_D(N,T):=
+ \begin{cases}
+ C N u^{-2/(D-2)}, &D\ge3,\\
+ C N(1+T)^{-2/3}, &D=2 .
+ \end{cases}
+\end{equation}
+One may replace $B_D$ by its minimum with
+\begin{equation}\label{whole}
+ B_D^{\rm side}(N,T)=
+ \frac{C N (1+L^{D-1}+\log(1+T))\,\exp(C L^{D-2})}{1+T}.
+\end{equation}
+In particular the same answer satisfies $I(R:Z)\ge I(R:S_T)-\min\{B_D,B_D^{\rm side}\}$.
+
+The bath identification uses the symmetric-form and rotation lemmas \cite[Lemmas 4.1 and 2.1]{plane}. Dimension two also uses the uniform strip estimate with untested spins \cite[Lemma 4.1]{stripref}.
+\end{mainthm}
+
+Since $Z$ is obtained by measuring $E$, data processing gives $I(M:S_T)-I(M:E)\le I(M:S_T)-I(M:Z)\le I(M:S_T\mid Z)$. Hence Theorem~\ref{private} bounds the private information of every classical input ensemble by $\min\{B_D,B_D^{\rm side}\}$, and the coherent information of every pure input by half of it. This is the sense of private information in the title.
+
+We prove \thref{private} in \secref{measurement}. The smaller bound is selected using $L,T$ alone. The two bounds may be attained by different measurements. We use $\mathfrak B=\min\{B_D,B_D^{\rm side}\}$ below.
+
+\begin{mainthm}[Total information]\label{total}
+Under Assumptions~\ref{local}--\ref{bath}, for every $T\ge0$,
+\begin{equation}\label{gross}
+ \sup_{\rho_{RS}} I(R:S_T)\le C N u^{-1/(D-1)} .
+\end{equation}
+For $T\ge1$ the supremum is also at most $C N e^{C L^{D-1}} T^{-a}$ for a fixed $a>0$. These conclusions allow noncommuting terms. The bath identification uses the symmetric-form and rotation lemmas \cite[Lemmas 4.1 and 2.1]{plane}.
+\end{mainthm}
+
+The proof is in \secref{swaps}. Both theorems assume \eqref{diss} directly. The cited bath lemmas enter when verifying the hypothesis for the reference and exact dynamics. Table~\ref{const} summarizes the choices of scales.
+
+\begin{cor}[Private and ordinary lifetimes]\label{lifetime}
+Under Assumptions~\ref{local}--\ref{comm}, $k\ge1$ qubits at the Bell accuracy in Definition~\ref{scores}, or $k$ reliable secret bits there, satisfy $k\le C_\delta\mathfrak B$. For $D\ge3$,
+\begin{equation}\label{time}
+ \log(1+T)\le C_\delta\min\{L^{D-2},(N/k)^{(D-2)/2}\}.
+\end{equation}
+In dimension two $1+T\le C_\delta(N/k)^{3/2}$. Under Assumptions~\ref{local}--\ref{bath} an ordinary message with error bounded strictly below $1/2$, even with shared entanglement and no auxiliary communication, satisfies
+\begin{equation}\label{publictime}
+ \log(1+T)\le C_{p_e}\min\{L^{D-1},(N/k)^{D-1}\}.
+\end{equation}
+\end{cor}
+The proof follows Propositions~\ref{bell} and~\ref{messages} in \secref{ops}. For qubits in three dimensions, both bounds in \eqref{time} already follow from \cite[Proposition 9.5 and Theorem 10.1]{wang} under Wang's dissipation hypothesis. For joint Bell recovery under that hypothesis his planar estimate \cite[Theorem 11.1 and Eq.~(11.3)]{wang} is sharper in the register size. The bounds here also apply to secret classical bits.
+
+\begin{mainthm}[Rank of logical commutation]\label{rank}
+Under \aref{codes}, in the stabilizer case for $D\ge3$ and $b\ge1$,
+\begin{equation}\label{symprank}
+ \frac12\rank\!\left(\langle\, ,\,\rangle\big|_{W_b^\perp}\right)
+ \le C N b^{-2/(D-2)}.
+\end{equation}
+For $b\ge C L^{D-2}$ the subspace $W_b^\perp$ is isotropic, also for $D=2$ with a constant threshold. In the classical linear case for $D\ge2$,
+\[
+ \dim(\cC/\cC_b)\le C N b^{-1/(D-1)}\qquad(b\ge1),
+\]
+and $\cC_b=\cC$ for $b\ge C L^{D-1}$. In the dimension bounds $N$ may be replaced by the number of occupied qubits or bits.
+\end{mainthm}
+
+The proof in \secref{barriers} uses no thermal hypothesis. Isotropy allows a nonzero radical, the part pairing to zero with the whole restricted space. In particular, the endpoint does not imply $W_b=V$.
+
+\begin{table}[ht]
+\small\centering
+\caption{Choices of constants. The local data are $D,d_0,r,J,z_0$, the occupancy bound and $\beta$. Bath data include the fixed constants of \eqref{filters} and \eqref{diss}.}\label{const}
+\begin{tabular}{@{}p{.18\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}@{}}
+\toprule Symbol & Choice & Dependence\\\midrule
+$C,c$ & variable positive bounds throughout & local and bath data in dynamics, geometry and check bounds in static results\\[2pt]
+$m,s,a$ & $s=1/(2m)$ in \lref{radius}, $a=s/2$ in \secref{swaps} & local data\\[2pt]
+$w,h_0$ & $w>20r+20$, $h_0=10w$ in \secref{geometry} & range\\[2pt]
+$A_*$ & strip constant in \lref{stripinput} & slice, cut and local bounds\\[2pt]
+$c_1,c_2$ & prefactors for the scales in \secref{measurement} and \secref{swaps} & local and bath data\\[2pt]
+$C_\delta,C_{p_e}$ & conversion from nats in \secref{ops} & also the fixed accuracy\\[2pt]
+$\beta_0,C_w$ & inverse temperature threshold and strip width factor in \secref{classical} & dimension and fixed code family\\[2pt]
+$p,w$ & $p\asymp (1+w)^D$, $w\asymp\log(2+h)$ in \mbox{Appendices~\ref{patch}--\ref{taper}} & local bounds, then desired decay power\\[2pt]
+$\eps_0$ & perturbation threshold in \mbox{Appendices~\ref{instrument}--\ref{planarpert}} & local bounds including $\beta J_c$, independent of $L,T,h$\\
+\bottomrule
+\end{tabular}
+\end{table}

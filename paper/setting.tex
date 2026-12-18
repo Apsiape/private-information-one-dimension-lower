@@ -1,0 +1,189 @@
+\section{Setting and assumptions}\label{setting}
+We specify the lattice, environment, bath and storage tests before stating the bounds. The dissipation inequality is an assumption on the generator at each time. The exact Davies example below explains its normalization. The static code statement uses only geometry and a list of checks.
+
+\subsection{The lattice and its channel}
+\begin{ass}[Local interactions]\label{local}
+The system $S$ occupies the box $\{1,\ldots,L\}^D$ or its periodic version, with $D\ge2$ and $N=L^D$. Distances use the maximum norm, with periodic distances on a torus. A site has Hilbert space dimension at most $d_0$. The Hamiltonian $H=\sum_\lambda H_\lambda$ is fixed. Each Hermitian term has diameter at most $r\ge1$ and norm at most $J$, and each site meets at most $z_0$ terms. The inverse temperature $0<\beta<\infty$ is fixed. We set
+\[
+ K=\beta H,\qquad \sigma=e^{-K}/\tr e^{-K},\qquad
+ \alpha_t(A)=e^{\ii tK}Ae^{-\ii tK}.
+\]
+\end{ass}
+We discard scalar terms. Unused sites may have dimension one. A bounded number of spins can form one site, with the bath acting on the full site algebra. Alternatively one may take them as separate vertices at the same position, with a basis on each spin. With bounded multiplicity the same arguments count vertices in place of positions at a constant cost. In this convention $N$ remains the volume.
+
+\begin{defn}[Storage channel and environment]\label{channel}
+We write $\cN_{t,s}$ for the channel on states from $s$ to $t$, and $\cN_T=\cN_{T,0}$. An isometry $V_T:S\to S_T\otimes E$ realizes $\cN_T$ by tracing out $E$. We call $E$ the environment. It includes all purifying degrees of freedom of an initially mixed bath. A finite measurement on $E$ is a positive operator-valued measure (POVM) $\{M_z\}$ with $\sum_zM_z=I$. Its classical answer $Z$ defines the joint output
+\[
+ \omega_{RS_T Z}=\sum_z\tr_E\!\left[(I\otimes M_z)V_T\rho_{RS}V_T^\dagger\right]\otimes\ket z\bra z .
+\]
+Here and below identities on a reference are implicit. The reference $R$ is arbitrary and finite dimensional. The environmental support of a finite-dimensional channel can be restricted to the span of the matrix entries of its isometry over input and output. Measurements on this span extend to any larger dilation.
+\end{defn}
+
+\begin{ass}[Stationary Markov evolution]\label{markov}
+The completely positive trace-preserving propagators compose at intermediate times, are absolutely continuous in each endpoint on compact intervals and satisfy
+\[
+ \partial_t\cN_{t,s}=\cL_{t*}\cN_{t,s},\qquad
+ \partial_s\cN_{t,s}=-\cN_{t,s}\cL_{s*}
+\]
+almost everywhere. The locally integrable frozen generators $\cL_t$ in the Heisenberg picture generate unital completely positive semigroups and satisfy $\cL_{t*}\sigma=0$ almost everywhere. The star denotes trace duality.
+\end{ass}
+In particular $\cN_{t,s}(\sigma)=\sigma$ by the second equation. During the wait there is no intervention by the encoder or decoder. We allow any spatial range for the dynamics subject to the following bound.
+
+\subsection{Dissipation in every single-site direction}
+\begin{defn}[Norms and tests]\label{norms}
+We use the ordinary trace for the Schatten norms $\norm{X}_p=(\tr |X|^p)^{1/p}$, with $\norm{X}$ the operator norm. With $\tau=\sigma\otimes I_R/\dim R$, we set
+\[
+ (X,Y)_{\KMS}=\tr\sqrt\tau X^\dagger\sqrt\tau Y,\quad
+ \norm{X}_{\KMS}=\norm{\tau^{1/4}X\tau^{1/4}}_2,\quad
+ \norm{X}_\tau=\norm{X\sqrt\tau}_2 .
+\]
+The first norm uses the symmetric Kubo--Martin--Schwinger inner product. The last norm places the entire weight on the right. At each site take a Hermitian orthonormal basis for the trace inner product on matrices. We denote their combined list by $(A_j)_j$, extending each element by identities elsewhere. The sums over $j$ have no volume normalization.
+\end{defn}
+
+If $K=\sum_\lambda \lambda P_\lambda$ is the spectral resolution, write
+\[
+ A_x=\sum_{\lambda-\lambda'=x}P_\lambda A P_{\lambda'},\qquad
+ J_{j\ell}=\sum_x f_\ell(x)(A_j)_x,\qquad
+ \widehat J_{j\ell}= e^{K/4}J_{j\ell}e^{-K/4}.
+\]
+Thus $x$ is the dimensionless output energy minus the input energy. Equal gaps stay grouped. We use either row of the following display, with fixed $b>0$ and $c_0\ne0$.
+\begin{equation}\label{filters}
+\begin{array}{lll}
+& f_\ell(x)&\dd\nu(\ell)\\[2pt]
+\text{Time shifts}&\exp(-bx^2-x/4+\ii\ell x/\beta)&
+ \tfrac12{\bf1}_{[-1,1]}(\ell)\,\dd\ell\\
+\text{Frequency shifts}&c_0\sqrt{\gamma(\ell)}\exp[-b(x-\beta\ell)^2]&
+ \dd\ell\quad(\ell\in\mathbb R).
+\end{array}
+\end{equation}
+In the second row $\gamma$ is nonnegative, bounded above and bounded away from zero on $[-1,1]$, and the following form is finite. The condition on this interval suffices for our estimates. Define
+\begin{equation}\label{form}
+ \cD(X)=\sum_j\int\!\!\int_{\mathbb R}
+ \norm{[\alpha_v(\widehat J_{j\ell}),X]}_{\KMS}^2
+ \frac{\dd v}{\cosh(2\pi v)}\,\dd\nu(\ell).
+\end{equation}
+The time-shift row is the Gaussian-filtered reference generator of Chen, Kastoryano and Gily\'en \cite{ckg}, in the conventions of \cite[Section 2.3]{plane}.
+
+\begin{ass}[Dissipation bound]\label{bath}
+At almost every time $t$ there is a probability law $\mu_t$ on the compact closure of the rotations $\{\alpha_v:v\in\mathbb R\}$ such that, with fixed $c_{\rm d}>0$, all system matrices satisfy
+\begin{equation}\label{diss}
+ -\Re (X,\cL_t X)_{\KMS}
+ \ \ge\ c_{\rm d}\int\cD(\cU X)\,\dd\mu_t(\cU).
+\end{equation}
+Here $\tau=\sigma$ on the system alone. The same filter parameters and dissipation constant apply throughout the family.
+\end{ass}
+
+\begin{lem}[Extension to a reference]\label{tensor}
+Inequality \eqref{diss} holds on $RS$ with $\cL_t$ and the rotations acting on $S$ alone.
+\end{lem}
+\begin{proof}
+Expand $X$ in reference matrix units. The two quadratic forms are the sums of the forms on the matrix coefficients divided by $\dim R$. The law for the system works for every coefficient.
+\end{proof}
+
+\begin{lem}[Gibbs-preserving remainders]\label{remainder}
+For a unital completely positive map $P$ with $P_*\tau=\tau$, we have $\norm{PX}_{\KMS}\le\norm{X}_{\KMS}$. Thus a stationary Markov generator contributes a nonnegative term to the left of \eqref{diss}.
+\end{lem}
+\begin{proof}
+The Schwarz inequality $P(X)^\dagger P(X)\le P(X^\dagger X)$ and stationarity give contraction in $\norm{X\sqrt\tau}_2$. Apply this also to $X^\dagger$ for the left norm. On Hilbert--Schmidt space interpolate the maps
+\[
+ Y\longmapsto\tau^{w/2}P(\tau^{-w/2}Y\tau^{-(1-w)/2})\tau^{(1-w)/2}
+ \qquad(0\le\Re w\le1).
+\]
+On either edge the extra imaginary powers are unitary. The three-lines inequality on scalar matrix elements gives contraction at $w=1/2$. Differentiate the squared norm for the semigroup at time zero.
+\end{proof}
+
+\begin{defn}[Complete exact Davies--Metropolis \cite{davies} dynamics]\label{exact}
+For $\kappa>0$ the list of jumps contains
+\[
+ B_{jx}=\sqrt{\kappa\min(1,e^{-x})}\,(A_j)_x
+\]
+for all $j$ and all gaps, including zero. The generator is the sum of the maps $X\mapsto B_{jx}^\dagger X B_{jx}-\tfrac12\{B_{jx}^\dagger B_{jx},X\}$, with optional drift $\ii[H,X]$. In the lower examples we use this dynamics alone.
+\end{defn}
+
+\begin{prop}[Exact noise satisfies the dissipation bound]\label{compare}
+Under \aref{local}, the generator in Definition~\ref{exact} plus any Gibbs-preserving Markov generator satisfies \eqref{diss} for the first row of \eqref{filters}, with Haar probability on the rotation group and $c_{\rm d}=\kappa e^{-1/(32b)}$.
+\end{prop}
+\begin{proof}
+We give the comparison from \cite[Lemmas 4.1 and 2.1]{plane} in the present units. The symmetric-form lemma identifies \eqref{form} with the negative form of the reference generator with the first filter. Its time variable is $\beta v$ and its Gaussian parameter is $\beta^2 b$. The Hamiltonian correction there has vanishing zero-gap component. These are matrix identities in any dimension.
+
+Average the conjugated reference generators over the group. A product from two distinct gaps acquires a nontrivial character, whose integral vanishes by translation invariance. At coincident gaps the entire product survives. Only the zero-gap part of the correction could survive. Thus the averaged form comes from rates $q(x)=e^{-2bx^2-x/2}$ on $(A_j)_x$. Since
+\[
+ \log\!\left(\frac{q(x)}{\min(1,e^{-x})}\right)=-2bx^2+|x|/2\le 1/(32b),
+\]
+the difference rates $\kappa\min(1,e^{-x})-c_{\rm d}q(x)$ are nonnegative. They obey $r(x)=e^{-x}r(-x)$. Pairing adjoints at opposite gaps and using $A_x\sigma=e^x\sigma A_x$ proves stationarity for both the difference and the original rates. The drift also preserves $\sigma$. Now apply \lref{remainder}. This argument uses no lower bound on the spacing of distinct gaps. Lemma~\ref{directform} also verifies the averaged form directly.
+\end{proof}
+
+\begin{ass}[Commuting interactions]\label{comm}
+All the terms in the given local decomposition of $H$ commute pairwise.
+\end{ass}
+This extra hypothesis enters the private-information proof. The dissipation bound itself makes sense for either class of Hamiltonians.
+
+\subsection{Information, accuracy and secrecy}
+\begin{defn}[Information measures]\label{info}
+Logarithms are natural. For a state $\rho$, $H(A)=-\tr\rho_A\log\rho_A$, $H(A\mid B)=H(AB)-H(B)$ and $I(A:B\mid C)=H(A\mid C)-H(A\mid BC)$. We omit a trivial conditioning register. For classical $C$ this is the mean of the mutual informations in the conditional states. We write $D(\rho\Vert\eta)=\tr\rho(\log\rho-\log\eta)$ on nested supports, and $+\infty$ otherwise. The binary entropy is $h_2(p)=-p\log p-(1-p)\log(1-p)$. Zero terms are interpreted by continuity. We set $u=1+\log(1+T)$. For a classical register $M$ and the environment $E$ of Definition~\ref{channel}, $I(M:S_T)-I(M:E)$ is the private information of the input ensemble. For a pure input, the coherent information is $I(R\rangle S_T)=\tfrac12[I(R:S_T)-I(R:E)]$.
+\end{defn}
+
+\begin{defn}[Codes for the channel]\label{scores}
+A classical encoder prepares a state for each of $2^k$ equally likely messages $M$. A decoder acts on $S_T$ and has block error $p_e$. The message is $\eps$-secret if
+\[
+ \tfrac12\norm{\omega_{ME}-2^{-k}I_M\otimes\omega_E}_1\le\eps.
+\]
+For a key, $E$ includes all public communication and all channel environments. Reliability means agreement with high probability. In one-use lifetime statements we take $p_e$ and $\eps$ sufficiently small and fixed, for example at most $1/16$ each.
+
+For $k$ qubits let $q=2^k$ and $\Phi_q$ denote the projector onto $q^{-1/2}\sum_{a=1}^q\ket a\ket a$. The recovered entanglement fidelity of encoder $\cE$ and decoder $\cR$ is
+\[
+ F=\tr\big[\Phi_q(\id\otimes\cR\cN_T\cE)(\Phi_q)\big].
+\]
+We require $F\ge q^{-1}+\delta$ for a fixed $\delta>0$. Both channels may be global and depend on $T$. An encoding is thermal if the maximally mixed message gives $\sigma$ on the lattice. We impose this only when specified.
+\end{defn}
+
+\begin{defn}[Channel distance and rates]\label{rates}
+We use the full diamond norm $\norm{\Lambda}_\diamond=\sup_{m,X\ne0}\norm{(\id_m\otimes\Lambda)X}_1/\norm X_1$. An entanglement-breaking channel measures the input and prepares a state depending on the outcome. We use $Q_2,P_2$ for the asymptotic qubit and secret-key rates per independent use, respectively, with unlimited two-way public classical communication, initially independent laboratories and errors tending to zero. The channel is fixed while the number of uses tends to infinity.
+\end{defn}
+
+\subsection{Static codes}
+\begin{ass}[Local checks]\label{codes}
+A bounded number of bits or qubits occupy each position of the box or torus. The listed checks have bounded diameter and bounded incidence per bit or qubit. They are binary parity equations with zero right side, or commuting Pauli generators of a stabilizer code. A violated check costs one unit. A uniform upper bound on nonnegative check costs suffices for the upper estimates.
+\end{ass}
+
+\begin{defn}[Barrier and logical commutation]\label{pauli}
+A path starts at the identity and applies one single-qubit Pauli at a time. Its cost is the maximum total weight of checks anticommuting with the current product. The barrier of a logical class minimizes the cost over paths and representatives. For classical codes paths start at zero and flip one bit at a time. We denote the minimum barrier of a nonzero logical class or nonzero word by $\Delta$ when the encoded dimension $k$ is positive.
+
+Modulo phase the physical Pauli space on $n$ qubits is $\bF^{2n}$. Its alternating form $\langle\, ,\,\rangle$ records commutation, with value one for anticommutation. For the stabilizer subspace $S_0$ the logical space is $V=S_0^\perp/S_0$ of dimension $2k$. We write $W_b\subset V$ for the span of all classes with barrier at most $b$. The orthogonal complement $W_b^\perp$ is taken in $V$. For a classical linear code $\cC$ we denote the corresponding span of words by $\cC_b$.
+\end{defn}
+
+\begin{table}[ht]
+\centering\small
+\caption{Notation and geometric terms. The threshold $b$ in the static problem is separate from the Gaussian parameter in \eqref{filters}.}\label{notation}
+\begin{tabular}{@{}lp{.59\linewidth}l@{}}
+\toprule Symbol & Meaning & Definition\\\midrule
+$S,R,S_T,E,Z$ & lattice, reference, output, environment, answer & \ref{channel}\\
+$\tau,\norm\cdot_{\KMS},\norm\cdot_\tau$ & joint reference weight, symmetric and right norms & \ref{norms}\\
+$T,u,N$ & time, shifted logarithm of time, lattice volume & \S\ref{setting}\\
+$V,W_b$ & logical Pauli space and span below a barrier & \ref{pauli}\\
+$E_s,g_s$ & error at power $s$ and sum of its squared norms & \ref{err}\\
+$X,Y,U,F$ & piece, exterior collar, their union, remainder & \ref{collardef}\\
+$A,B,C_0$ & two unions of separated pieces and the reserve & \ref{partition}\\
+$w,h$ & wall width and room scale & \ref{rooms}\\
+$P,F$ & box in the swap bound and its complement & \S\ref{swaps}\\
+$Q_e,K_*$ & quantum conditioning system, simulation levels & \ref{quantum}, \ref{simdef}\\
+$\gamma,H_\gamma$ & connected set and its neighbourhood & \ref{roots}\\
+$F_i,\pi_M$ & displaced coordinate and weighted outcome law & \ref{coordinates}, \ref{branch}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Additional hypotheses and simulation resources}
+The next two assumptions are alternatives to \aref{comm}. In each case the bath is tested against the actual $K$.
+\begin{variant}[Parallel bands]\label{bandhyp}
+Call a term exceptional if it fails to commute with at least one other term. All exceptional supports lie in $k$ parallel coordinate bands of widths at most $b_0$. For a fixed integer $a_0>20r+20$, successive bands have gaps at least $200a_0$, also around a periodic axis. Gaps to physical ends are unrestricted. Constants may depend on $a_0,b_0$, independently of $k$.
+\end{variant}
+For a bounded number of bounded-width bands we can merge across shorter gaps, increasing the width bound by a constant. Bounded sides are covered directly by the whole-system estimates.
+
+\begin{variant}[Small perturbations]\label{smallhyp}
+Write $K=K_c+\sum_\nu V_\nu$ where $K_c=\beta\sum_i H_{c,i}$ is a sum of pairwise commuting terms. Both lists obey fixed local bounds as in \aref{local}, with $J_c=\sup_x\sum_{i:\,x\in\mathrm{supp}(H_{c,i})}\norm{H_{c,i}}$. The Hermitian perturbations have $\norm{V_\nu}\le\eps_0$. Their mutual commutators and those with the background are unrestricted within these bounds.
+\end{variant}
+\begin{defn}[Classical extension and simulation]\label{simdef}
+A classical extension of $\omega_{RY}$ is a state $\sum_z\omega_z\otimes\ket z\bra z$ with $\omega_z\ge0$ and $\sum_z\omega_z=\omega$. A simulation through a classical label and $K_*$ levels consists of an instrument with quantum output of dimension at most $K_*$ on each branch, followed by a decoding channel depending on its finite classical outcome. There is no other communication or shared resource. We compare the composite to the target in Definition~\ref{rates}.
+\end{defn}
+We use $\ket M$ for vectorization with columns on a conjugate copy marked by primes. Spatial enlargements $X^{+b}$ use the lattice distance. A nonspatial reference lies outside every enlargement of a lattice region.

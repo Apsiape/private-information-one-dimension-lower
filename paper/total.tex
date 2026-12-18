@@ -1,0 +1,140 @@
+\section{A surface bound for arbitrary local interactions}\label{swaps}
+We return to Assumptions~\ref{local}--\ref{bath}. The fractional power in \pref{summed} allows comparison with a Gibbs copy of a box even for noncommuting terms. First we bound the cost of a partial swap. We then contract the copy and compare logarithms on the support of an approximate state. The entropy continuity estimate will depend on the box dimension alone.
+
+Let $P$ be a rectangular box with side lengths between $h$ and $2h$, and let $F$ include the entire complement and the reference. Write $K_0=K_P+K_F$ for $K$ with the terms crossing from $P$ to its exterior deleted. Here $K_P$ and $K_F$ are the respective sums of internal terms, extended by identities. Write $v$ for the sum of norms of the removed terms of $K$, including the factor $\beta$. We use $s=1/(2m)$ from \lref{radius}, $p=1/s$ and the corresponding intermediate state $\rho$.
+
+\begin{lem}[Short comparison of exponentials]\label{comparepower}
+Suppose $K'$ differs from $K$ by a sum of terms each supported on at most $Q$ sites, of total norm sum $v'$. Then
+\[
+ \norm{e^{sK}e^{-sK'}},\quad \norm{(e^{sK}e^{-sK'})^{-1}}\le e^{2sv'} .
+\]
+The conclusion holds also with $K$ extended by an independent copy of $K_P$.
+\end{lem}
+\begin{proof}
+For $G(x)=e^{xK}e^{-xK'}$ one has $G'(x)=\Gamma_x(K-K')G(x)$. The norm of the left multiplier is at most $2v'$ for $0\le x\le s$ by \lref{radius}. The inverse has the negative right multiplier. Integrate from $G(0)=I$. The incidence bound on disjoint copies is unchanged.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.82]
+\foreach \x/\labeltext in {0/{Physical box $P$},7/{Independent copy $P'$}}{
+\begin{scope}[shift={(\x,0)}]
+\fill[ink!4] (0,0) rectangle (5,3);
+\fill[sea!21] (0,0)--(2.5,0)--(2.5,1.5)--(3,1.5)--(3,3)--(0,3)--cycle;
+\draw[step=.5,ink!27,very thin] (0,0) grid (5,3);
+\draw[ink,semithick] (0,0) rectangle (5,3);
+\draw[rust,very thick] (2.5,0)--(2.5,1.5)--(3,1.5)--(3,3);
+\draw[gold,very thick,dashed] (0,.03)--(0,2.97) (5,.03)--(5,2.97);
+\node[above] at (2.5,3.1) {\labeltext};
+\end{scope}}
+\draw[<->,ink,thick] (5.22,1.5)--(6.78,1.5);
+\node[below] at (6,-.32) {Exchanged sites (shaded), moving front (solid), possible seam (dashed)};
+\end{tikzpicture}
+\caption{A prefix of the site swaps. Terms entirely inside the shaded region exchange copies in pairs. A partially completed slice requires only a bounded number of extra layers at the front.}\label{swapfig}
+\end{figure}
+
+\begin{lem}[Counting terms at a partial swap]\label{prefix}
+Adjoin a copy $P'$ with Hamiltonian $K_{P'}$ identical to $K_P$ and set $\widetilde K=K+K_{P'}$. Order the sites of $P$ lexicographically, completing slices of the first coordinate in order. For any prefix swap $U_j$ the difference $\widetilde K-U_j\widetilde K U_j^\dagger$ has a presentation with summands supported on at most $Q$ sites of total norm sum at most $Ch^{D-1}$. Also $v\le Ch^{D-1}$, with $v=0$ for $P=S$.
+\end{lem}
+\begin{proof}
+The inner boundary strip of $P$ within range of the exterior has at most $2D(r+1)(2h)^{D-1}$ positions. Indeed select the coordinate of exit, the lower or upper end and one of at most $r+1$ layers. Every crossing term has a site there. Multiplication by $z_0\beta J$ and the multiplicity bound gives the estimate for $v$. This contribution is absent for the whole system.
+
+A crossing term of $K$ changes under $U_j$ only if it meets an exchanged site of $P$. Such a term has a site in the inner boundary strip. These terms and their images therefore contribute at most $2v\le Ch^{D-1}$ to the difference, as summands on at most $Q$ sites each.
+
+For an internal term and its duplicate, if all sites are exchanged the sum is unchanged. It is also unchanged if no site is exchanged. In a mixed term the support meets both the exchanged and unexchanged positions. Let $j_1$ denote the current first-coordinate slice, including the possibility that it is only partly exchanged. If the first-coordinate gap does not use the periodic seam, such a term meets one of at most $2r+1$ layers at $j_1$. This includes terms contained in the partial slice. If it uses the seam it meets an end layer within $r$ of one of the two ends. The end layers add at most $2(r+1)$ choices. A general upper bound allowing openings on every periodic axis is $2D(r+1)$ extra layers. Each layer contains at most $(2h)^{D-1}$ positions. The first and final prefixes also satisfy the bound by dropping the moving front.
+
+Charge each incident term and its copy once per counted site, and count both the old and the permuted summand in the difference. This multiplies the count by at most $4z_0\beta J$ times the occupancy bound. A permutation may separate sites, but preserves the number of sites in a support. This is exactly the condition in \lref{comparepower}.
+\end{proof}
+
+\begin{lem}[Exchange with a Gibbs copy]\label{exchange}
+Let $\gamma=e^{-K_P}/\tr e^{-K_P}$. There is a matrix $Y$ on $F$ such that, for
+$W_0=\gamma^s\otimes Y$ and $Q_0=e^{sK_0}e^{-sK}$,
+\begin{equation}\label{close}
+ \norm{\rho^s-W_0 Q_0}_p\le e^{Ch^{D-1}}\sqrt{g_s(P)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+On the enlarged system take the error $\widetilde E_s$ for $\rho\otimes\gamma$ and $\widetilde K$. Operators on $P'$ have zero error. For $A$ on the original system we get $E_s(A)\otimes\gamma^s$, of the same $p$-norm since $\norm{\gamma^s}_p=1$. The swap at site $x$ is
+\[
+ U(x)=\sum_a A_{xa}\otimes A'_{xa}
+\]
+for the same Hermitian basis on the two copies. This identity follows by pairing with products under trace and using trace orthogonality. By the product rule and \lref{radius}, its error has norm at most $C\sum_a\norm{E_s(A_{xa})}_p$.
+
+Let $U$ be the full swap, writing later factors to the left. On expanding the error of the product, each term contains a unitary suffix on the left, the error of one site swap and a single conjugated prefix on the right. For that prefix,
+\[
+ \norm{e^{s\widetilde K}U_j e^{-s\widetilde K}}
+ =\norm{e^{s\widetilde K}e^{-sU_j\widetilde K U_j^\dagger}}
+ \le e^{Ch^{D-1}}
+\]
+by Lemmas~\ref{comparepower} and~\ref{prefix}. Cauchy--Schwarz over the list of sites and basis elements costs $Ch^{D/2}$, absorbed in the exponential for $D\ge2$. This bounds $\norm{\widetilde E_s(U)}_p$ by the right side of \eqref{close} with an adjusted constant.
+
+Set $G=e^{sK}e^{-sK_0}$ and $M=\rho^sG$. Right multiplication of the error by $G\otimes I$ gives
+\[
+ \widetilde E_s(U)(G\otimes I)=[U,M\otimes\gamma^s],
+\]
+since $[U,K_0+K_{P'}]=0$. The cost is at most $e^{2sv}$. Multiply on the right by $U$ and contract $P'$ against $\gamma^{1-s}$, that is, apply $Z\mapsto\tr_{P'}[Z(I\otimes\gamma^{1-s})]$. Its $S_p$ norm is at most one by trace duality, since tensoring a dual matrix by $\gamma^{1-s}$ preserves the conjugate Schatten norm. On $U(M\otimes\gamma^s)U$ the result is $\gamma^s\otimes Y$, where $Y$ is the same contraction of $M$ over $P$. On the unswapped product it is $M$. Multiply by $Q_0=G^{-1}$ at another cost $e^{2sv}$ to obtain \eqref{close}.
+\end{proof}
+
+\begin{lem}[Logarithmic comparison]\label{logcomp}
+If $W=W_0 Q_0$ with $W_0$ as in \lref{exchange} and $\norm W_p=1$, then $\omega=(WW^\dagger)^m$ is a state satisfying
+\[
+ I(P:F)_\omega\le C m v .
+\]
+\end{lem}
+\begin{proof}
+Let $D_0=W_0W_0^\dagger$. The bounds on $Q_0$ and its inverse imply
+\[
+ e^{-4sv}D_0\le WW^\dagger\le e^{4sv}D_0 .
+\]
+The supports agree. On this support the logarithm preserves order, by its integral representation through $(1+t)^{-1}I-(A+tI)^{-1}$. Thus
+$\norm{\log\omega-m\log D_0}\le 4smv$.
+Separately, the ordered eigenvalues satisfy the same two scalar comparisons by the min--max principle. Raise those scalar inequalities to the $m$th power and sum. Since $\tr\omega=1$, this gives $|\log\tr D_0^m|\le4smv$. This use of eigenvalues avoids any assumption of operator monotonicity of integer powers.
+
+We have $D_0^m=\gamma\otimes(YY^\dagger)^m$. Its normalization is a product state. Relative entropy to a product equals mutual information plus the two marginal relative entropies, so
+\[
+ I(P:F)_\omega\le D(\omega\Vert D_0^m/\tr D_0^m)\le 8smv .
+\]
+\end{proof}
+
+\begin{lem}[Continuity using only the smaller register]\label{continuity}
+For states $\rho,\omega$ on $PF$ and $d=\tfrac12\norm{\rho-\omega}_1$,
+\[
+ |I(P:F)_\rho-I(P:F)_\omega|\le C\sqrt d\,\log(2\dim P).
+\]
+\end{lem}
+\begin{proof}
+For $d>0$ divide the positive and negative parts of $\rho-\omega$ by $d$ to obtain states $\eta_+,\eta_-$. Then
+$(\rho+d\eta_-)/(1+d)=(\omega+d\eta_+)/(1+d)$. For either entropy $H(P)$ or $H(P\mid F)$ the entropy of a mixture exceeds its mean by an amount between zero and the entropy of the mixing flag. This follows by retaining a classical flag and applying the chain rule. Both entropies lie between $\pm\log\dim P$. Comparing the two mixtures costs at most $2d\log\dim P+(1+d)h_2(d/(1+d))$ for each entropy. The binary term is at most $C\sqrt d$. Subtract the entropies, with equality of the states handling $d=0$.
+\end{proof}
+
+\begin{prop}[Surface bound for a box]\label{surface}
+For the intermediate state of \pref{summed},
+\begin{equation}\label{boxbound}
+ I(P:F)_\rho\le Cv+C h^D e^{Ch^{D-1}}g_s(P)^{1/4}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Call the right side of \eqref{close} $\eta$. If $\eta<1/2$ normalize $W_0Q_0$ in $S_p$, scaling $W_0$ by the same scalar. This changes the approximation error to at most $2\eta$. Compare $\rho$ and $\omega$ by replacing the $2m$ factors in $(\rho^s\rho^s)^m$ successively by $W,W^\dagger$. Each term of the telescoping sum has trace norm at most $2\eta$ by Schatten H\"older, since $p=2m$ and all other factors have $p$-norm one. Apply Lemmas~\ref{logcomp} and~\ref{continuity}, using $\log(2\dim P)\le Ch^D$. For $\eta\ge1/2$ use $I(P:F)\le2\log\dim P$ and increase the constant.
+\end{proof}
+
+\begin{proof}[Proof of \thref{total}]
+Partition each coordinate into $\lfloor L/h\rfloor$ balanced intervals, giving $M$ boxes $P_i$ with $M$ between $N/(2h)^D$ and $N/h^D$. The remaining physical channel cannot increase mutual information. At the intermediate time each term $I(R:P_i\mid P_{<i})$ is at most $I(P_i:F_i)$ with $F_i$ the entire complement. By \eqref{boxbound} and H\"older,
+\[
+ \sum_i g_s(P_i)^{1/4}\le M^{3/4}g_s(S)^{1/4}
+ \le C M^{3/4}N^{1/4}T^{-s/2}.
+\]
+After absorbing a power of $h$ into the exponential we get
+\begin{equation}\label{tiling}
+ I(R:S_T)\le CN/h+CN e^{Ch^{D-1}}T^{-s/2}.
+\end{equation}
+For $h=L$ the first term vanishes since $v=0$, proving the second assertion with $a=s/2$.
+
+For the density estimate take $h=\min(L,\lfloor c_2 u^{1/(D-1)}\rfloor)$ with $c_2$ sufficiently small. At large $T$ the second term is at most $CN T^{-s/4}$. When uncapped, the first is at most $CN u^{-1/(D-1)}$, and when capped it vanishes. Bounded $u$ is covered by the dimension bound. All choices are independent of the input and reference.
+\end{proof}
+
+\begin{cor}[Continuous-time classical heat bath]\label{heat}
+The bound \eqref{gross} holds for the information between an arbitrary initial classical register and the output of rate-one single-site heat-bath updates for a bounded local classical energy as in \aref{local}.
+\end{cor}
+\begin{proof}
+For a diagonal Hamiltonian change the full site basis to matrix units. Each jump at a specified gap is a partial injection of configurations, so diagonal states evolve by one-site proposals at the corresponding Metropolis rates. The unitary change of the list preserves the jump sum separately at each gap. The conditional probability of each proposed site value under a heat-bath update is bounded below by $d_0^{-1}e^{-2\beta z_0J}$. Subtract Metropolis rates with this prefactor. The remaining off-diagonal rates are nonnegative and satisfy Gibbs detailed balance, since both original lists do. Realize them by jumps between individual configurations. This gives a stationary Markov remainder preserving diagonality. Proposition~\ref{compare} and \thref{total} apply. This argument concerns continuous-time updates and leaves the synchronous case of \cite[Theorem A]{capacity} separate.
+\end{proof}

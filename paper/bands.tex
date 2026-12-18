@@ -1,0 +1,99 @@
+\section{Noncommuting terms in parallel bands}\label{bandproof}
+We put every exceptional support inside a wall. On the ordinary pieces the square-root tests suffice. A short power controls the exceptional panels, where we need only the live conditional mutual information.
+
+\begin{lem}[Two powers at the same time]\label{twopowers}
+Call a site ordinary if every incident term commutes with the whole list. For a fixed sufficiently large even $p$, $s=1/p$, one can attain \eqref{small} and simultaneously
+\[
+ \sum_{j:\,\mathrm{site}(j)\ {\rm ordinary}}\norm{E_{1/2}(A_j)}_2^2\le CN/T .
+\]
+\end{lem}
+\begin{proof}
+In \lref{line} choose the rotation by averaging the sum of the integrated form and the form at zero. Their means are both bounded by $C\mathcal I$. This gives \eqref{small} and the filtered half-power estimate of \lref{interpolate}. At an ordinary site only the incident Hamiltonian acts on $A_j$ in real time. The remainder commutes with both, so the incident spectral components $A_{j,\lambda}$ are exact eigenoperators of $\ad_K$. Their distinct frequencies number $m\le m_0$ and lie in a fixed compact interval by bounded support and strength.
+
+For fixed $\ell\in[-1,1]$ let $D(t)=E_{1/2}(\alpha_t J_{j\ell})$. Its expansion has coefficients $f_\ell(\lambda) E_{1/2}(A_{j,\lambda})$ at frequencies $\lambda$. Each scalar coordinate solves the differential equation of characteristic polynomial $\prod_\lambda(z-\ii\lambda)$. The sum of squared norms of derivatives through order $m-1$ at zero is at most $C\int_{-1}^1\norm{D(t)}_2^2\dd t$. Indeed on the compact set of coefficients including repeated roots and unit initial derivative data, the integral for a scalar solution is continuous by the companion matrix exponential and positive by uniqueness. Sum over coordinates. Interpolate $1/f_\ell$ by a polynomial of degree below $m$ at the frequencies. Its Newton coefficients are bounded by derivative suprema divided by factorials by iterated integration of first differences. These are uniform for both rows of \eqref{filters}, using the lower bound on $\gamma$. The nodes are bounded too. Applying this polynomial in $\ii^{-1}\partial_t$ at zero gives $E_{1/2}(A_j)$. Integrate over $\ell$, sum, and pass to the joint compact limit of \pref{summed}.
+\end{proof}
+
+\begin{lem}[Position of the exceptional panels]\label{bandgeom}
+For $h$ sufficiently large, $h\le L$, one can arrange the two families with
+\[
+ |C_0|\le C{\bf1}_{h<L}N(h^{-2}+k/(Lh)).
+\]
+At most $Ck(L/h)^{D-1}$ panels, all in $\mathcal B$, need exceptional terms. They have bounded normal thickness, lengths $O(h)$ and normal faces clear of exceptional terms by at least $5a_0$ wherever an exterior exists. Every other piece with its $r$-collar has only ordinary sites.
+\end{lem}
+\begin{proof}
+Thicken the bands by $20a_0$ on either side and fill end gaps shorter than $100a_0$. The remaining internal gaps have length at least $160a_0$. For $h<L$ leave gaps of length at most $3h$ intact. In each longer gap of length $l$, insert walls of width $10a_0$ separating $\lceil l/(2h)\rceil$ balanced rooms. In other axes, and in the absence of bands, use the balanced grid of Definition~\ref{rooms} with width $10a_0$. All room lengths are between $50a_0$ and $3h$ for large $h$. Place all panels in $\mathcal B$, trimming where another wall comes within $10a_0$, and alternate shells of width $10a_0$ from $\mathcal A$. The separations follow as in \lref{count}. Counting pairs of walls gives $CL^{D-2}((L/h)^2+kL/h)$ reserved sites. Counting transverse rooms per exceptional wall gives the panel count.
+
+At $h=L$ keep only parallel slabs. Fill each gap with an odd number of alternating slabs beginning and ending in $\mathcal A$, of balanced widths between $5a_0$ and $30a_0$ by rounding its length divided by $10a_0$ to a nearby odd integer. With no exceptional wall use \lref{count}. There are no tangential cuts here.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.93cm,y=.73cm]
+\fill[sea!10] (0,0) rectangle (12,3.6);
+\foreach \x in {2,6,10}{\fill[ink!17] (\x-.24,0) rectangle (\x+.24,3.6);}
+\fill[gold!25] (0,1) rectangle (12,2.6);
+\fill[rust!65] (0,1.58) rectangle (12,2.02);
+\foreach \x in {2,6,10}{\fill[ink] (\x-.44,1) rectangle (\x+.44,2.6);}
+\draw[ink,thick] (2.44,1) rectangle (5.56,2.6);
+\node at (4,3.1) {ordinary shell};
+\node at (4,.48) {special panel};
+\draw[flow] (4,.78)--(4,1.36);
+\node at (8,3.1) {exceptional band};
+\draw[flow] (8,2.8)--(8,1.88);
+\node at (8,.48) {reserve};
+\draw[flow] (7.13,.48)--(6.18,1.34);
+\end{tikzpicture}
+\caption{Thickening leaves the two long faces in commuting regions. Only the transverse ends of the outlined panel require a deletion.}\label{bandfig}
+\end{figure}
+
+Use $m=p/2$, $V=\rho^s e^{sK}$, $\norm M_*=\norm{M e^{-sK}}_p$. Write $d_*(J)$ for the distance of $V$ to $\cK_J$, the algebra of matrices acting as identity on $J$.
+
+\begin{lem}[Local contraction after deletion]\label{bandmap}
+Suppose deleting terms of total strength $v$ gives $K'=K_i+K_o$, where $K_i$ collects the terms meeting $J$ and $[K_i,K_o]=0$. There is a linear map $P$ acting within $J^{+r}$, with range in $\cK_J$, fixing $\cK_{J^{+r}}$ pointwise and of norm at most $e^{Csv}$ in $\norm{\cdot}_*$.
+\end{lem}
+\begin{proof}
+Put $\Omega=e^{-K_i}$, $\Omega_0=\tr_J\Omega$ and $G=\Omega^{1/2}\Omega_0^{-1/2}$. Take $P$ trace adjoint to $D\mapsto G(I_J\otimes\tr_JD)G^\dagger$. Since $\tr_J G^\dagger G=I$, the adjoint is unital completely positive, with the stated support and range. The state map fixes $e^{-K'}$ because $K_o$ commutes with both $\Omega$ and $\Omega_0$. Schwarz therefore gives contraction for $\norm{M e^{-K'/2}}_2$ as well as in operator norm.
+
+Interpolate $M\mapsto P(Me^{zK'})e^{-zK'}$ on $0\le\Re z\le1/2$. The edge norms on operator and Hilbert--Schmidt spaces are at most one, since the imaginary powers are unitary. Explicitly, for unit Schatten $p$ input and unit dual test keep singular vectors and replace positive singular values $a,b$ by $a^{pz}$ and $b^{(1-z)/(1-s)}$ in the bilinear pairing. These have edge norms one in the corresponding spaces and their duals, so three lines applies at $s$. Changing weights back and forth by \lref{comparepower} proves the bound.
+\end{proof}
+
+\begin{lem}[Recursive comparison]\label{bandrec}
+For a special panel of \lref{bandgeom},
+\[
+ d_*(X^{+r})\le Ch^C e^{Cq_D(h)}
+                  \sqrt{g_s(X^{+C\log(2+h)})}.
+\]
+\end{lem}
+\begin{proof}
+The normalized partial trace $\mathcal E_M$ restoring identity on $l$ sites $M$ has norm at most $e^{Csl}$ in $\norm{\cdot}_*$. Delete all terms touching $M$, apply unitary conjugations there and restore the weight by \lref{comparepower}. For a product of site unitaries, telescope the commutator with $V$. The right products cost $e^{Csl}$ by the same deletion, left products are isometric and $[A_j,V]e^{-sK}=E_s(A_j)$. Expand site unitaries in the bounded basis and average to get
+$\norm{(I-\mathcal E_M)V}_*\le Ce^{Csl}\sqrt{l g_s(M)}$.
+
+At a rectangular node split the long tangential axes at their midpoints, removing strips of width $4r+4$ as $M$. Open full periodic axes also at a seam, with the same margin. Axes below a sufficiently large constant need no cut. For each remaining rectangle $J_i$, extend the normal interval only to include every exceptional band it intersects, obtaining $J_i^*$. Each face adds at most $b_0$ layers. Delete terms meeting $J_i^*$ and crossing a tangential face, of strength $v_i$. Every remaining crossing term is ordinary, since an exceptional support cannot cross a normal face. Internal terms miss the terms wholly outside. Thus \lref{bandmap} applies. Its map $P_i$ acts within $U_i=(J_i^*)^{+r}$, disjoint for different children, and
+$\norm{(I-P_i)V}_*\le(1+e^{Csv_i})d_*(U_i)$
+by subtracting any matrix avoiding $U_i$.
+
+The product of the maps followed by $\mathcal E_M$ avoids the parent $J$. Expanding its difference from identity with each individual error acting on the original $V$ gives
+\[
+ d_*(J)\le C e^{Cs(l+\sum_i v_i)}
+ \left(\sqrt{l g_s(M)}+\sum_i d_*(U_i)\right).
+\]
+Recurse on $U_i$. At depth $j$ the normal width is $O(1+j)$ and each tangential length is $O(1+h2^{-j})$, since enlargement adds at most $2r$ on that axis. Taking the stopping threshold above this fixed rounding cost gives depth $O(1)+\log_2 h$ at most. A seam or deleted face costs at most $C(1+j)(1+h2^{-j})^{D-2}$ by incidence. Twirl the entire terminal rectangle at cost $O(1+j)$ sites. The path sum is $O(h^{D-2})$ for $D\ge3$ and $O(\log^2(2+h))$ in the plane. All tests remain in the stated enlargement, and both the node count and the product of fixed factors along a path are polynomial in $h$.
+\end{proof}
+
+\begin{lem}[Information at a special panel]\label{bandinfo}
+For $Y=X^{+r}\setminus X$, $F=(XY)^c$, write $v_X$ for the strength of terms meeting $X$ across tangential faces. Then
+\[
+ I(X:F\mid Y)_\rho\le Cv_X+Ch^C d_*(X^{+r})^{1/4}.
+\]
+\end{lem}
+\begin{proof}
+For distance $d_*<1/2$ take a normalized approximant $W=Z e^{-sK}$ with $Z$ avoiding $XY$. Then $\omega=(WW^\dagger)^m$ differs from $\rho$ by at most $2p d_*$ in trace norm by telescoping. Delete just the indicated terms to get $K'$ and put $W'=Ze^{-sK'}$. Normalize $(W'W'^\dagger)^m$ to $\omega'$. Both states have the same support. Lemma~\ref{comparepower} compares $WW^\dagger$ and $W'W'^\dagger$ in positive order within factors $e^{\pm Csv_X}$. As in \lref{logcomp}, operator monotonicity before raising to powers and eigenvalue comparison for normalization give $\norm{\log\omega-\log\omega'}\le Cv_X$ on the support.
+
+Split $K'$ at $X$ as in \lref{bandmap}. The comparison is proportional to $e^{-K_i}(Ze^{-2sK_o}Z^\dagger)^m$, a product of commuting positive factors on $XY,YF$. The sector decomposition of \lref{sector} gives $\log\omega'=\log\omega'_{XY}+\log\omega'_{YF}-\log\omega'_Y$ on support. Hence $D(\omega\Vert\omega')-I(X:F\mid Y)_\omega$ is the sum of the two marginal relative entropies less that on $Y$, nonnegative by data processing. Apply \lref{continuity} to the two conditional entropies of $X$, weakening the exponent to $1/4$. Larger distances use dimension.
+\end{proof}
+
+\begin{proof}[Proof of \thref{bands}]
+Use \lref{twopowers}. On each ordinary $U=X^{+r}$ all incident terms commute with one another and with the remaining sum. The isometry in \lref{delete} removes that sum even if it contains noncommuting pairs. The proof of \pref{piece} works on these bounded-width panels and shells of lengths at most $3h$, and the two factors at $X$ in \lref{sector} commute. Thus \lref{record} applies with the ordinary tests. On special panels only \lref{bandinfo} is needed. The sum of $v_X$ is zero at $h=L$ and otherwise at most $Ck(L/h)^{D-1}h^{D-2}=CNk/(Lh)$. The enlarged test sets in \lref{bandrec} have at most polynomial overlap by counting nearby sites of distinct panels. H\"older and \eqref{small} give at most $CN h^C e^{Cq_D(h)}T^{-s/4}$ for their error sum. Ordinary errors obey the same bound by \eqref{localerror} and $p\log(e/p)\le C\sqrt p$ on $[0,1]$. Measure the ordinary $\mathcal A$ collars on the same square-root vector and apply Lemmas~\ref{twocolour} and~\ref{fixed}. This proves the scale estimate.
+
+Cap $h$ at $L$, otherwise taking the integer part of $c_1u^{1/(D-2)}$ or, in the plane, $\exp(c_1\sqrt u)$. Small $c_1$ absorbs the exponential and polynomial costs into a power of $T$. Use $k\le L$ in the plane, and $k/(Lh)\le k/h^2$ for bounded $k$. Taking $h=L$ directly absorbs $\log L$ into $q_D(L)$ for the cutoff. Bounded times use dimension and bounded sides use \thref{total} with a trivial record.
+\end{proof}

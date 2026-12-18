@@ -1,0 +1,69 @@
+\section{The strip estimate with untested boundary spins}\label{strip}
+We give the argument of \cite[Lemma 4.1]{stripref} for the length-independent constant used in \lref{stripinput}. In two dimensions midpoint deletion alone would accumulate a constant loss at every scale. Overlapping intervals let us sum the losses. Untested spins can run beside the tested spins along the whole interval. The angle estimate of Lemma~\ref{angle} is that of Lucia, P\'erez-Garc\'ia and P\'erez-Hern\'andez \cite[Theorem 18 and Corollary 19]{lpp}. The averaging over overlaps in Lemma~\ref{overlap} is the method of Kastoryano and Lucia \cite[Lemma 14 and Theorem 15]{kl}. The cited proof adapts both to untested spins running beside the tested ones.
+
+Let $W=e^{-\beta H}$ on the open chain, possibly times a weight on an independent reference. Use $\langle X,Y\rangle_W=\tr W X^\dagger Y$. For an interval $I$ let $U_I$ consist of its tested sites, and let $d_I(Z)$ be the distance of $Z$ to $\cK_{U_I}$ in this norm. Let $b_*$ bound the norm of the sum crossing each cut, and $\eta=e^{-2\beta b_*}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.84cm,y=.78cm]
+\fill[gold!17] (4,-.12) rectangle (8,2.15);
+\foreach \x in {0,...,11}{
+ \draw[ink!55] (\x+.5,.5)--(\x+.5,1.5);
+ \draw[ink,fill=white] (\x+.5,1.5) circle (.12);
+ \fill[sea] (\x+.5,.5) circle (.12);}
+\draw[sea,thick] (0,0)--(0,-.28)--(8,-.28)--(8,0);
+\draw[ink,thick] (4,2)--(4,2.3)--(12,2.3)--(12,2);
+\node[below] at (4,-.3) {$I_1$};
+\node[above] at (8,2.32) {$I_2$};
+\draw[flow,rust] (4,1)--(7.85,1);
+\draw[rust,thick,dashed] (4,.08)--(4,1.95);
+\node[left] at (-.08,1.5) {untested};
+\node[left] at (-.08,.5) {tested};
+\end{tikzpicture}
+\caption{Residual transport through an overlap. The first cut (dashed) crosses the whole chain. Each step advances the tested frontier by at most $r$ slices while leaving the untested spins available.}\label{stripfig}
+\end{figure}
+
+\begin{lem}[Angle between the two ranges]\label{angle}
+Cover $I=[p,q]$ by $I_1=[p,v]$ and $I_2=[u,q]$ with overlap $a=v-u+1\ge1$. Put $\cK=\cK_{U_I}$. For
+$X\in\cK_{U_{I_1}}\ominus_W\cK$ and $Y\in\cK_{U_{I_2}}\ominus_W\cK$,
+\[
+ |\langle X,Y\rangle_W|\le\theta_a\norm X_W\norm Y_W,\qquad
+ \theta_a=(1-\eta)^{\lceil a/r\rceil/2}.
+\]
+\end{lem}
+\begin{proof}
+If either range is zero the assertion is immediate. Initially $Y$ uses tested sites in $I$ only through $k=u-1$. Cut the whole chain after $k$, deleting the crossing sum $G_k$. The product weight is $W_0=FW$ with $F=e^{-\beta b_*}e^{\beta G_k}$ and $\eta I\le F\le I$. Let $P_l,P_r$ be the projections in $W_0$ avoiding the tested sites of $I$ to the left and right of the cut. They commute and their product projects onto $\cK$. For $k\le v$, $P_lX=X$, and we have $P_rY=Y$. Hence
+\[
+ D'=Y-P_lP_rY=(I-P_l)Y
+\]
+is orthogonal to both $X$ and $\cK$ in $W_0$. The replacement $Y'=Y-D'F$ preserves $\langle X,Y\rangle_W$ and orthogonality to $\cK$ in $W$. Indeed $\langle Z,D'F\rangle_W=\langle Z,D'\rangle_{W_0}$. Since $F$ commutes with $W$ and $F^2\le F$,
+\begin{align*}
+ \norm{Y'}_W^2
+ &\le\norm Y_W^2-2\norm{D'}_{W_0}^2+\norm{D'}_{W_0}^2\\
+ &\le (1-\eta)\norm Y_W^2 .
+\end{align*}
+The last comparison takes the infimum over the same subspace $\cK$ in both norms. The projected part avoids all tested sites in $I$, while $F$ reaches at most $r$ slices past $k$. Thus the new frontier is at most $k+r$. Repeat with the original weight and a fresh cut at each successive frontier bound. The last of $\lceil a/r\rceil$ steps starts before $v$. Cauchy--Schwarz gives the result.
+\end{proof}
+
+\begin{lem}[Average over overlaps]\label{overlap}
+For the same intervals,
+\[
+ (1-\theta_a)d_I(Z)^2\le d_{I_1}(Z)^2+d_{I_2}(Z)^2 .
+\]
+For length $n\ge144$, the least uniform distance constant $A_n\ge1$ for intervals of length $n$ obeys
+\[
+ A_n\le
+ \frac{1+4/\sqrt n}{1-\exp(-\eta\sqrt n/(4r))}
+ \max_{j\le4n/5} A_j .
+\]
+The constants refer to squared distance divided by the sum of squared tests, always in the original whole-chain weight.
+\end{lem}
+\begin{proof}
+On $\cK^\perp$ the sum of the projections onto the two centered ranges has norm at most $1+\theta_a$. Indeed the addition map from their Hilbert direct sum has squared norm at most $1+\theta_a$ by \lref{angle}, and its product with its adjoint is the sum of projections. Subtract this sum from twice the identity and apply to $Z-P_\cK^W Z$.
+
+For the recursion choose $a=\lfloor\sqrt n\rfloor$. The middle half of the interval holds at least $\sqrt n/4$ disjoint choices of overlap, and both children for each choice have length at most $\lceil3n/4\rceil\le4n/5$. Average the first inequality over these choices. Every test occurs once in each cover and at most once more in all overlaps together. Now $\theta_a\le\exp(-\eta a/(2r))$ and $a\ge\sqrt n/2$. This proves the recursion.
+\end{proof}
+
+\begin{proof}[Completion of \lref{stripinput}]
+For length below $144$ remove terms missing the tested set by the isometry of \lref{delete}, then delete all terms meeting it at bounded cost. This also shows finiteness at every fixed length. Iterate \lref{overlap} along a maximizing branch. Read backwards, lengths grow by at least $5/4$ at each step. The sum of $4/\sqrt n$ is then bounded. The sum of $-\log(1-\exp(-\eta\sqrt n/(4r)))$ is also bounded, since its arguments $\eta\sqrt n/(4r)$ increase at least geometrically from a fixed positive lower bound. The product of the recursion factors is therefore bounded independently of the original length. This proves the constant required for the planar leaves.
+\end{proof}

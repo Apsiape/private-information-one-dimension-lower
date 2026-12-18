@@ -1,0 +1,132 @@
+\section{A classical sector on the purifying collar}\label{collars}
+Assumptions~\ref{local}--\ref{comm} are in force throughout Sections~\ref{collars}--\ref{measurement}. Apply \pref{summed} at $s=1/2$. In this section we first approximate the state by an operator that avoids a tested region. We then use the commuting Gibbs factors to identify a sector on its collar. The last lemma bounds three entropy losses by the \emph{squared} approximation error times a logarithmic factor.
+
+\begin{defn}[Tested region and collar]\label{collardef}
+For the intermediate state $\rho$ let $V_\rho=\sqrt\rho\,\tau^{-1/2}$. For a tested set $U$ write
+\[
+ \cK_U=I_U\otimes\operatorname{End}(\cH_{U^c}),\quad
+ d(U)=\inf_{W\in\cK_U}\norm{V_\rho-W}_\tau,\quad
+ g(U)=\sum_{j:\,\mathrm{site}(j)\in U}\norm{[A_j,V_\rho]}_\tau^2 .
+\]
+Here complements include $R$. A piece $X\subset S$ has exterior collar $Y$ and tested region $U$ given by
+\[
+ X^{+a}=\{x\in S:\dist(x,X)\le a\},\qquad
+ Y=X^{+r}\setminus X,\quad U=XY,\quad F=(RS)\setminus U .
+\]
+Juxtaposition joins disjoint registers. A prime denotes the conjugate copy in the canonical purification $\ket{\sqrt\rho}=\sum_{ij}(\sqrt\rho)_{ij}\ket i\ket{j'}$.
+\end{defn}
+
+Multiplying $[A_j,V_\rho]$ on the right by $\sqrt\tau$ gives $E_{1/2}(A_j)$. Thus $g(U)=g_{1/2}(U)$ and $g(S)\le CN/T$. The norm of $V_\rho$ in operator norm could be very large. Only its weighted distance is used.
+
+\begin{lem}[Testing a subset of a commuting system]\label{delete}
+Keep the terms meeting $U$ and every site of those terms, as well as $U$ itself. Suppose one can recursively delete terms to obtain disjoint children, ending at isolated sites. If the maximum sum of deleted term norms on a root-to-leaf path is $b_*$, then
+\begin{equation}\label{cost}
+ d(U)^2\le e^{2\beta b_*}g(U).
+\end{equation}
+More generally, leaf estimates with a common squared-distance constant $A_*$ in place of the free-site estimate multiply the right side by $\max(1,A_*)$.
+\end{lem}
+\begin{proof}
+We prove the comparison for an arbitrary operator in place of $V_\rho$. A scalar multiple of the weight changes both squared norms by the same factor. Work with $W=e^{-\beta H}$ tensored with identity on the reference. If $H_{\rm out}$ is the sum of terms missing $U$, then
+\[
+ Z\mapsto Z e^{-\beta H_{\rm out}/2}
+\]
+is an isometry from the right norm with weight $W$ to that with weight $e^{-\beta(H-H_{\rm out})}$. This follows by commutation and cyclicity of trace. The map takes $\cK_U$ onto itself and intertwines the tested commutators. Thus the terms missing $U$ can be removed at zero cost. Every term meeting $U$ stays, even when part of it lies outside $U$. The exterior isometry, the cutting comparison and the free-site identity are those of \cite[Section 3.1 and Lemma 3.1]{stripref}. Wang \cite[Lemmas 8.4 and 9.1]{wang} already cuts thin shells with a common exterior in three dimensions. We use this comparison in a collar measurement argument in every dimension.
+
+If the next deletion removes $G$ with $\norm G\le b'$, the rescaled new weight $W_0=e^{-\beta b'}e^{\beta G}W$ satisfies
+\[
+ e^{-2\beta b'}W\le W_0\le W.
+\]
+Transfer a distance bound from $W_0$ to $W$ by the lower comparison for the infimum and the upper comparison for the tests. This costs $e^{2\beta b'}$.
+
+In a product weight the projections onto the spaces avoiding each child's tested sites act on distinct operator Hilbert spaces. For these commuting orthogonal projections $P_i$ one has $I-\prod_iP_i\le\sum_i(I-P_i)$. Expand in an orthonormal basis of the other factors to extend a child's inequality to any joint operator. The parent therefore takes the largest child constant. At an isolated tested site of dimension $d$, matrix units give
+\[
+ \sum_a\norm{[A_a,Z]}_2^2
+ =2d\norm{Z-I_d\otimes\tr_{\rm site} Z/d}_2^2 .
+\]
+Indeed the two square terms each give $d\norm Z_2^2$ and the cross terms each give $\norm{\tr_{\rm site}Z}_2^2$. A unitary basis change preserves the sum. Untested singleton sites contribute zero. Induction gives the stated path cost.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\l/\m/\n in {0/X/Y/F,1.65/{X'}/{Y'}/{F'}}{
+\foreach \x/\b/\col/\txt in {0/3/sea/\l,3/5.4/gold/\m,5.4/9.8/ink/\n}{
+ \filldraw[fill=\col!11,draw=\col] (\x,\y) rectangle (\b,\y+.9);
+ \node at ({(\x+\b)/2},\y+.45) {$\txt$};
+}}
+\draw[flow] (4.2,2.55)--(4.2,3.15) node[above]{sector $Z_X$};
+\draw[ink,densely dashed] (1.5,.9)--(1.5,1.65) (4.2,.9)--(4.2,1.65) (7.6,.9)--(7.6,1.65);
+\draw[sea,thick] (0,-.13)--(0,-.28)--(5.4,-.28)--(5.4,-.13);
+\node[sea,below] at (2.7,-.3) {tested region $U$};
+\draw[rust,line width=1.8pt] (4.95,.18)--(5.9,.18);
+\fill[rust] (4.95,.18) circle (.07) (5.9,.18) circle (.07);
+\node[below,rust] at (7.6,-.3) {crossing term retained};
+\draw[rust,thin] (5.9,.15)--(6.3,-.28)--(7.6,-.28);
+\end{tikzpicture}
+\caption{The primed row purifies the live row. The exterior $F$ includes the reference. The edge crossing from $Y$ into $F$ is kept in the comparison weight. Only $Y'$ is measured.}\label{collarfig}
+\end{figure}
+
+\subsection{An ideal state with a classical sector}
+For commuting terms the collar splits by the structure lemma of Bravyi and Vyalyi \cite{bv}, and commuting Gibbs states are quantum Markov networks in the sense of Brown and Poulin \cite{bp}. Lemma~\ref{sector} applies this splitting to the approximating operator and reads the sector on the purifying copy.
+
+\begin{lem}[Commuting factors and their purification]\label{sector}
+There is a decomposition $Y=\bigoplus_i L_i\otimes M_i$ depending only on the Hamiltonian and $X$. If $d(U)<1$, there is a state
+\begin{equation}\label{sectorstate}
+ \chi=\bigoplus_i a_i\,\chi^i_{XL_i}\otimes\chi^i_{M_i F},\qquad
+ \norm{\ket{\sqrt\rho}-\ket{\sqrt\chi}}_2^2\le 8d(U)^2 .
+\end{equation}
+The sector in $Y'$ agrees with the one in $Y$ in $\ket{\sqrt\chi}$. Conditional on it, $XL_iX'L_i'$ is pure and independent of $M_iFM_i'F'$.
+\end{lem}
+\begin{proof}
+Take a nearest $W\in\cK_U$ and normalize $W\sqrt\tau$ to Hilbert--Schmidt norm one, obtaining $M$. The norm changes by at most $d(U)$, so $\norm{M-\sqrt\rho}_2\le2d(U)$. Set $\chi=MM^\dagger$. For Hermitian $A,B$ with eigenbases $(u_i),(v_j)$,
+\[
+ \norm{|A|-|B|}_2^2
+ =\sum_{ij}(|a_i|-|b_j|)^2|\langle u_i,v_j\rangle|^2
+ \le\norm{A-B}_2^2.
+\]
+Apply this to two Hermitian block matrices with zero diagonal and upper off-diagonal blocks $M$ and $\sqrt\rho$. The upper diagonal block of the difference of absolute values is $\sqrt\chi-\sqrt\rho$. The full squared norm on the right is $2\norm{M-\sqrt\rho}_2^2$. Vectorization gives \eqref{sectorstate}.
+
+Let $P_{XY}$ be the exponential of $-\beta$ times the sum of terms touching $X$, with $Q_{YF}$ the remaining Gibbs factor. The collar contains all supports meeting $X$. Since $[P,Q]=[P,W]=0$, the state $\chi$ is proportional to $P_{XY}(WQW^\dagger)_{YF}$, a product of commuting positive operators.
+
+Expand $P$ over matrix units of $X$ and $WQW^\dagger$ over matrix units of $F$. Each coefficient on $Y$ in one expansion commutes with every coefficient in the other. The unital star algebra generated by the first list splits by its minimal central projections. In each summand choose matrix units of the simple algebra. Their diagonal subspaces have equal dimension, identified by the off-diagonal units. This identifies the summand with $L_i\otimes M_i$, the first algebra acting as all matrices on $L_i$ and its commutant as all matrices on $M_i$. Normalizing the factors within each nonzero block gives \eqref{sectorstate}. The decomposition used only $P$. Taking positive square roots and vectorizing in conjugate coordinates proves the assertions about the ideal vector.
+\end{proof}
+
+\subsection{One test controls three entropy costs}
+Suppose a bound $d(U)^2\le A_X g(U)$ is available. For this piece set
+\begin{equation}\label{localerror}
+ p_X=\min(1,8A_X g(U)),\qquad
+ e_X=p_X\big(1+|U|\log(2d_0)+\log(1/p_X)\big).
+\end{equation}
+We take $e_X=0$ at $p_X=0$.
+
+\begin{lem}[Purifying collar]\label{record}
+Measure the conjugate sector of \lref{sector} on $Y'$ of $\ket{\sqrt\rho}$, obtaining $Z_X$. Then
+\begin{align}
+ H(Z_X\mid Y)&\le C e_X,\label{guess}\\
+ I(X:F\mid Y)_\rho&\le C e_X,\label{live}\\
+ I(X:FF'\mid Z_X)&\le C e_X.\label{both}
+\end{align}
+In \eqref{both} any channel on $FF'$ is allowed.
+\end{lem}
+\begin{proof}
+For $p_X=1$ the label dimension is at most $\dim Y$ and the information terms are bounded by $2\log\dim X$. Otherwise compare to \eqref{sectorstate}. The projection onto disagreement between the two sector labels kills the ideal vector. Its probability in the actual vector is at most the squared vector distance, hence at most $p_X$. Guessing the classical answer from the live sector gives \eqref{guess} by the classical error bound $h_2(q)+q\log\dim Y$ at actual error $q$. We use $h_2(q)\le q\log(e/q)$ and monotonicity of the latter function on $[0,1]$.
+
+Fix outcome $i$. Embed all of $Y$ isometrically into $\widetilde L_i\otimes\widetilde M_i$, using the indicated tensor coordinates on sector $i$ and extra orthogonal coordinates for the remaining space. For instance, add one left coordinate and a copy of the remaining space on the right. Both dimensions can be taken at most $2\dim Y$. The measured $Y'$ uses only $L'_i M'_i$. Let
+\[
+ D_i=X\widetilde L_i X'L'_i.
+\]
+Test $D_i$ for the ideal pure vector from \lref{sector}, choosing any unit vector in a sector of zero ideal weight. The direct sum over outcomes of the success projections, pulled back through the isometries, is a positive contraction fixing the ideal vector. For its complementary effect, the expectation in the actual vector is therefore at most $p_X$. If $q_i$ is the conditional failure probability, $\sum_i\Pr(i)q_i\le p_X$.
+
+Pinching onto the tested vector and its orthogonal complement yields
+\[
+ H(D_i)_{\rho^i}\le h_2(q_i)+q_i\log\dim D_i .
+\]
+Here $\rho^i$ is the normalized postmeasurement pure state including all remaining registers. The dimension term is at most $C |U|\log(2d_0)$. Concavity of $q\log(e/q)$ bounds the mean entropy by $Ce_X$. This use of a projection retains the squared error in the entropy estimate.
+
+In each pure branch the mutual information of $D_i$ with the complement is $2H(D_i)$. Discarding systems proves \eqref{both}. Alternatively discard the primes and expand $I(X\widetilde L_i:F\widetilde M_i)$ first in $\widetilde L_i$ and then in $\widetilde M_i$. The nonnegative terms include $I(X:F\mid\widetilde L_i\widetilde M_i)$, which equals $I(X:F\mid Y,Z_X=i)$ by isometry. Finally,
+\[
+ I(X:F\mid Y)_\rho\le I(X:FZ_X\mid Y)
+ \le H(Z_X\mid Y)+I(X:F\mid YZ_X).
+\]
+Forgetting the outcome restores the live marginal, and classical conditional entropy with quantum side information is nonnegative. This proves \eqref{live}.
+\end{proof}

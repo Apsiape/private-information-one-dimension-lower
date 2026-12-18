@@ -1,0 +1,84 @@
+\section{One measurement works for every input}\label{measurement}
+We first combine the collar measurements in a purification of the intermediate state. The chain rule uses the two families in different orders. We then pass to the specified dilation of the output and remove the dependence on the input. The last step chooses the room scale.
+
+\begin{lem}[Two colours]\label{twocolour}
+For a partition as in Definition~\ref{partition} the intermediate state has a classical extension with
+\begin{equation}\label{extension}
+ I(R:S\mid Z)\le 2|C_0|\log d_0+C\sum_{X\in\mathcal A\cup\mathcal B} e_X .
+\end{equation}
+\end{lem}
+\begin{proof}
+Measure just the primed collars of the pieces in $\mathcal A$ and keep all answers as $Z$. The measurements are on disjoint factors. Forgetting all answers preserves the original state. By the chain rule, nonnegativity of the conditional entropy of a classical variable and strong subadditivity,
+\[
+ I(R:Z\mid S)\le H(Z\mid S)
+ \le\sum_{X\in\mathcal A} H(Z_X\mid Y_X)\le C\sum_{X\in\mathcal A}e_X.
+\]
+Here $Y_X$ denotes the collar of $X$. In any fixed order of $\mathcal A$, write $A_{<X}$ for the earlier pieces. In the chain rule for $I(R:A\mid Z)$ each summand obeys
+\[
+ I(R:X\mid Z A_{<X})\le I(X:R A_{<X} Z_{\ne X}\mid Z_X).
+\]
+Indeed moving a conditioning register to the second argument adds a nonnegative term. The earlier pieces are in $F$ for $X$ and the other measured collars in $F'$. Equation~\eqref{both} and data processing bound this by $Ce_X$.
+
+Independently, expand $I(R:B\mid AC_0)$ in the original state. Each piece $X\in\mathcal B$ has its collar in $AC_0$. Leave that collar in the conditioning argument, move the other conditioning registers to the side of $R$ and add the remaining exterior. Each term is then at most $I(X:F\mid Y_X)_\rho$, bounded by \eqref{live}. This step precedes any conditioning on $Z$.
+
+To combine the estimates, use $I(R:Z)+I(R:A\mid Z)=I(R:ZA)\ge I(R:A)$. Thus
+\begin{align*}
+ I(R:S\mid Z)
+ &=I(R:S)+I(R:Z\mid S)-I(R:Z)\\
+ &\le I(R:S)-I(R:A)+I(R:Z\mid S)+I(R:A\mid Z),\\
+ I(R:S)-I(R:A)&=I(R:C_0\mid A)+I(R:B\mid AC_0).
+\end{align*}
+The first term in the last line is at most $2\log\dim C_0$. Summing proves \eqref{extension}.
+\end{proof}
+
+\begin{lem}[Finite minimax argument]\label{minimax}
+Let $f_\lambda$ be continuous concave real functions on a compact convex set of finite dimension. Suppose for every point $p$ some $\lambda$ satisfies $f_\lambda(p)<t$. There is a finite probability vector $(a_i)$ and a list $(\lambda_i)$ such that $\sup_p\sum_i a_i f_{\lambda_i}(p)<t$.
+\end{lem}
+\begin{proof}
+Take a finite subcover of the open sets $f_\lambda<t$. For this list form the downward closure of the joint value vectors,
+\[
+ \{x:\ \exists p,\ x_i\le f_{\lambda_i}(p)\text{ for every }i\}.
+\]
+It is closed by compactness and convex by componentwise concavity. It omits $(t,\ldots,t)$. Strict separation from this point gives coefficients nonnegative by downward closure. Normalize their sum to one.
+\end{proof}
+
+\begin{lem}[From extensions to a fixed measurement]\label{fixed}
+Suppose the right side of \eqref{extension} is bounded by a common $b_0>0$ for all purifications of inputs. The time, rotation and extension may depend on that input. For every fixed isometric dilation of $\cN_T$ there is one finite POVM on its environment with
+\[
+ I(R:S_T\mid Z)\le 2b_0
+\]
+for every joint input.
+\end{lem}
+\begin{proof}
+Let $p$ be the input marginal on $S$ and start with a purification on $RS$. Apply the remaining channel from \pref{summed} to the live system in the extension. Data processing gives a classical extension of the actual joint output with the same upper bound. If $q=\sum_z q_z$ is this output decomposed into substates, the dilated output is a purification of $q$. In its Schmidt basis the effects
+\[
+ (q^{-1/2}q_zq^{-1/2})^{\mathsf T}
+\]
+on the purifying support produce the substates $q_z$ by contraction. Inverses are on the support. These effects sum to the support projection and can be completed arbitrarily on the complement. This gives a finite measurement, initially depending on $p$.
+
+For a fixed measurement $M$ write $f_M(p)$ for the resulting conditional mutual information on a canonical purification of $p$. It is continuous even on the boundary by continuity of the positive square root and of finite-dimensional entropy. To see concavity, purify $p=\sum_i a_i p_i$ by the vector
+$\sum_i\sqrt{a_i}\ket i\ket{\sqrt{p_i}}$ with the flag on the reference side. This differs from the canonical purification by an isometry on its support. Dephasing the reference flag cannot increase conditional mutual information. Expanding the dephased expression gives the mean $\sum_i a_i f_M(p_i)$ plus a nonnegative flag term.
+
+Apply \lref{minimax} with $t=2b_0$. Choosing a measurement at random and retaining the choice in the classical answer realizes the convex combination exactly. Equivalently, use effects $a_i M_z^{(i)}$ labelled by $(i,z)$. Every mixed extension of $p$ is a channel output from its purifying reference, as follows by purifying the extension and discarding the extra factor. Data processing on that side finishes the proof.
+\end{proof}
+
+\begin{prop}[Optimizing the scale]\label{scalebound}
+For every admissible partition at scale $h$ and $T>0$, one finite measurement works for all inputs with
+\begin{equation}\label{scale}
+ I(R:S_T\mid Z)\le C|C_0|+
+ CN v\big(1+h^{D-1}+\log(1/v)\big),\qquad
+ v=\min\{1,C\exp(C h^{D-2})/T\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+There are at most $N$ nonempty pieces on a lattice of single sites. With multiple vertices at one position we use the same pieces of positions and absorb multiplicity into constants. Disjoint enlargements within each family imply $\sum_X g(X^{+r})\le2g(S)$. Equations~\eqref{small}, \eqref{localerror} and \eqref{price} yield $\sum_X p_X\le Nv$. Pad the list by zeros to length $N$. The function $p\log(e/p)$ is concave and increasing on $[0,1]$, so the sum of these terms is at most $Nv\log(e/v)$. Bound $|U|$ by \lref{count}. Apply Lemmas~\ref{twocolour} and~\ref{fixed}, absorbing the factor two.
+\end{proof}
+
+\begin{proof}[Proof of \thref{private}]
+For $D\ge3$ take $h=\min(L,\lfloor c_1 u^{1/(D-2)}\rfloor)$ with $c_1$ small enough that the exponent in $v$ is at most $u/2$. For large $T$ we then have $v\le CT^{-1/2}$ and $h^{D-1}\le C u^{(D-1)/(D-2)}$. The second term in \eqref{scale} is at most $CN u^{-2/(D-2)}$, since the exponential decay in $u$ dominates any fixed polynomial. The first term has this bound by \eqref{counts} when $h<L$ and vanishes when $h=L$.
+
+For $D=2$ take $h=\min(L,\lfloor(1+T)^{1/3}\rfloor)$. The second term is at most $CN(1+h+\log(1+T))/(1+T)$ for large $T$ and the reserve contributes at most $CN(1+T)^{-2/3}$. In either dimension, taking $h=L$ directly and using $C_0=\varnothing$ gives \eqref{whole} when $v<1$. For $v=1$ the trivial bound $2\log\dim S$ suffices after increasing the constants. This dimension bound also handles $T=0$ and scales below $h_0$ caused by bounded time. For bounded $L$ use the one-piece case of \pref{piece}.
+
+Choose the smaller numerical guarantee before the input is supplied. The chain rule
+$I(R:S_T)-I(R:Z)=I(R:S_T\mid Z)-I(R:Z\mid S_T)$ gives the last assertion.
+\end{proof}

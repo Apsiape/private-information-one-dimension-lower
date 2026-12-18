@@ -1,0 +1,122 @@
+\section{The planar exponent under small perturbations}\label{planarpert}
+We prove the planar part of \thref{pert}. A worst-case comparison on a whole strip would lose the exponent. Instead we assign a coefficient to each tested site and bound its moments under the law weighted by that site's own error. We first control short physical squares, then the cost of opening and splitting a strip, and finally the sum over sites.
+
+\begin{lem}[Physical squares]\label{psquare}
+In dimension two, for any subset $J$ of a physical square of side $n$,
+\[
+ d_{\mathcal D}(J)^2\le e^{C_0(n+1)} g_{\mathcal D}(J).
+\]
+This holds for any variable in place of $V_*$ and any sublist of the commuting background, with the same disjoint factors. The exponent constant can be taken linear in $1+\beta J_c$ at fixed geometry and site bounds.
+\end{lem}
+\begin{proof}
+Cut both axes at their midpoints, removing central strips of fixed width greater than $10r+10$ from the tested set. If a factor $D_\gamma$ meets two children's $r$-enlargements, delete it for this split. Its support contains a chain of steps of bounded length between the meeting sites by Definition~\ref{roots}. Either the chain crosses a dividing strip or it leaves the square. In either case it visits a fixed enlargement of the strips or the perimeter. These contain $O(n+1)$ sites and the supports are disjoint. The deleted rightmost factors therefore cost at most $e^{C(n+1)}$ in norm ratios in either direction. Use \lref{splitbranch} and return every child distance and test to the original weight. The removed sites cost at most $e^{C(1+\beta J_c)(n+1)}$ since each incident exponential has bounded support and the condition numbers are fixed. Recurse in the original weight, twirling bounded terminal squares. The lengths along a path sum to $O(n+1)$ and the number of nodes is polynomial. For a square of size comparable to $L$ start on the whole lattice, including periodic seams in the first cuts, with the same perimeter count. Otherwise use a lift or clip at physical ends.
+\end{proof}
+
+Take large $h\le L$, now with $w=\lfloor c_*h\rfloor$, where $c_*$ is small enough for the lift in Definition~\ref{coordinates}. Use the target grid of \lref{movedreserve}, with the same number of balanced intervals on both axes, keeping all pieces after the initial reserve of \lref{pathtail}. At $h=L$ use parallel slabs. We can prescribe any fixed $B>0$ by reducing $\lambda$ so that under every $\pi_M$
+\begin{equation}\label{preserve}
+ \mathbb E|C_0|\le C{\bf1}_{h<L}N/h^2+C_B N e^{-Bh},\qquad
+ \Pr\{|F(x)-x|_\infty\ge t\}\le C_B e^{-Bt}.
+\end{equation}
+Indeed the initial reserve costs a polynomial times $e^{-cw}$ and $c$ is adjustable. The corner estimate is unchanged.
+
+\begin{lem}[Ordering a displaced strip]\label{bins}
+For each target piece $P$ one can use an interval or circle of at most $Ch$ bins with centres in $P$. Each target site within $4r$ of $P$ is assigned to a bin within fixed distance. In this enlargement sites within any required fixed distance have bin distance bounded by a constant. Successive centres are at bounded distance. A ball of radius $t$ contains at most $C(1+t)$ centres of one piece and $C(1+t)^2$ over all pieces. For its inverse piece $X$ and $J=X^{+r}$ the branch norm, after an isometry preserving distances and tests on subsets of $J$, has weight
+\[
+ W=H T_{\mathcal D}H,\qquad H=e^{-K_i/2},
+\]
+where the terms of $K_i$ have bounded span in these bins, and each retained $D_\gamma$ acts in just one bin. Independent spectators are allowed.
+\end{lem}
+\begin{proof}
+Use the long coordinate for a panel or slab, cyclically for a full periodic direction. For a shell walk around its outer perimeter, assigning each nearby site to a closest perimeter position. Room side lengths differ by at most one and each level removes equally from both axes. Nearby perimeter positions are on the same or adjacent sides unless the entire square is bounded. The latter case, including a bounded final shell, can use one bin. For $h<L$ the complementary periodic gap outside a room is at least $h/3-O(1)$ by the balanced grid. Thus the assertion also holds across seams. There are at most four straight sides per piece and the centres across pieces have bounded multiplicity by disjointness.
+
+Move all terms missing $J$ onto the variable as in \lref{splitbranch}. The incident terms lie within $X^{+2r}$. Assign the sites there by their images under $F$. Their paths of length at most $r$ stay among nonbad vertices, so the images of each term have bounded diameter. A $U_\gamma$ meeting this region has $H_\gamma$ meeting $X$, hence lies in $X$ with constant image. Remaining factors are independent spectators. This proves the claimed representation, with no bound on bin dimensions.
+\end{proof}
+
+\begin{defn}[Cuts with bounded cost]\label{cheap}
+Choose a fixed radius $a_0$ in the bin order larger than ten times the interaction span plus ten. A cut after a bin is cheap if at most $K_0$ physical sites have images in the target sites assigned to bins within $a_0$ of the cut. Choose $K_0$ larger than the volume, including multiplicities, of a ball containing those target sites and their one-step enlargement. Other cuts are expensive. Call an interval or arc $I$ of length $n$ failed if at least $n/8$ of its positions are expensive, indexing cuts by the preceding bin. Ignore a missing end cut. Write $R_I$ for the largest displacement of a site mapping to the bins of $I$, zero if there are none.
+\end{defn}
+
+\begin{lem}[Rare intervals]\label{rarearc}
+For every prescribed $B$ the threshold can be chosen so that under every $\pi_M$,
+\[
+ \Pr\{I\text{ failed}\}\le C_Be^{-Bn},\qquad
+ \Pr\{R_I\ge t\}\le C_B n e^{-Bt}\quad(t\ge1).
+\]
+\end{lem}
+\begin{proof}
+For the second bound, at each centre sum the displacement estimate over starts grouped by distance to its bounded target neighbourhood. Displacement must exceed both that distance and the given threshold, so a larger initial rate absorbs the count.
+
+An expensive cut requires a displaced site coming from outside the fixed ball. Choose a profitable maximizing path of largest complexity $k$ among the coordinate maximizers at this site, using empty paths for zero gain. Then $1\le k\le w$ and all coordinate changes are at most $C_b k$. The start, path and required sets lie within distance $C_1 k$ of the centre. At a specified position and $k$, there are $O((1+k)^2)$ possible starts. The proof of \lref{pathtail} bounds the sum of witness probabilities by $e^{-B_1 k}$ with $B_1$ arbitrarily large. For disjoint spatial balls of radii $2C_1k$ these upper bounds multiply by \eqref{orderprob} before summing.
+
+Choose a witness at each expensive position and greedily retain disjoint balls in decreasing order of radius. Their triples cover the expensive positions. By the one-piece count of \lref{bins}, failure forces the sum of retained complexities to be at least $c n$. Sum over choices of positions and complexities, dropping disjointness only after using the product bound. The result is at most
+\[
+ e^{-cB_1 n/2}\left(1+\sum_{k\ge1}e^{-B_1k/2}\right)^n .
+\]
+Increase $B_1$ to prove the first bound, including whole circles.
+\end{proof}
+
+\begin{lem}[Angle for a noncommuting strip weight]\label{pangle}
+In an open strip let two child intervals cover a parent interval with an overlap containing $q$ cheap cuts at least $a_0$ from its ends and at mutual distances at least $4a_0+4$. For the weighted Hilbert projections $P_l,P_r,P_*$ avoiding the tests in the left child, right child and parent,
+\[
+ \norm{(P_l-P_*)(P_r-P_*)}\le(1-\eta)^{q/2}
+\]
+for a fixed $\eta>0$. Tests outside the parent are unrestricted.
+\end{lem}
+\begin{proof}
+At a cheap cut remove from $K_i$ terms crossing it and denote the resulting exponential by $H_d$. There are at most $CK_0$ such terms. By the ratio argument of \lref{splitbranch} the new product weight $H_d T_{\mathcal D}H_d$ is comparable in both directions to $W$. Rescale it to $W_d$ with $\eta W\le W_d\le W$. Up to the scalar,
+\[
+ W_d W^{-1}=H_d T_{\mathcal D}(H_dH^{-1})T_{\mathcal D}^{-1}H^{-1}.
+\]
+The middle ratio uses only removed terms. Conjugation by $T_{\mathcal D}$ stays in their bins. Insert $H_d^{-1}H_d$ before the final $H^{-1}$. Conjugation by $H_d$ adds at most one span by commutation, so the ratio acts within $a_0$ of the cut.
+
+Start with a unit vector $Y$ in the range of $P_r-P_*$. Proceed through the cuts from left to right. Currently $Y$ is orthogonal to the parent range in $W$ and avoids parent tests to the right of the cut. Put $D'=Y-P_*^{W_d}Y$, using the projection in the deleted weight. Since this weight splits across the cut, the projections avoiding the two halves of the parent commute and their product is $P_*^{W_d}$. Thus $D'$ is orthogonal in $W_d$ to all matrices avoiding the left half, including the range of $P_l$. Replace $Y$ by $Y-D'W_dW^{-1}$. For the inner product $\tr W Z^\dagger Y$, the subtracted pairing equals $\tr W_d Z^\dagger D'$. It therefore preserves pairings with $P_l$ and the parent. The cross term with $Y$ equals $\norm{D'}_{W_d}^2$ and the squared norm of the subtraction is at most that, since $W_dW^{-1}W_d\le W_d$. The squared norm drops by at least $\eta\norm Y_W^2$ by comparing distances to the parent. The ratio's support leaves the tests beyond the next cut untouched. Repeat and apply Cauchy--Schwarz. This adapts \lref{angle} without interchanging the two weights.
+\end{proof}
+
+\begin{lem}[A coefficient for each test]\label{pcoeff}
+For a fixed sufficiently large $n_0$ and constant $C_1$ define
+\[
+ H_{Pb}=1+\sum_{I\ni b}{\bf1}_{\{|I|\le n_0\ \mathrm{or}\ I\ \mathrm{failed}\}}
+                   e^{C_1(|I|+1+R_I)}
+\]
+over all intervals or arcs of the nominal strip, including the full circle. For $J_P=X^{+r}$ and the assigned bin $b(j,P)$ of site $x(j)$,
+\[
+ d_{\mathcal D}(J_P)^2\le C\sum_{j:\,x(j)\in J_P}
+             H_{P,b(j,P)}\norm{[A_j,V_*]}_{\mathcal D}^2.
+\]
+For sufficiently small $\eps_0$, $\sup_{P,b,M\ne0}\mathbb E_{\pi_M} H_{Pb}^4\le C$ uniformly in $L,h$.
+\end{lem}
+\begin{proof}
+Open a long circle at one cheap cut by removing all terms whose short spans cross it. This costs a fixed factor in both squared distances and squared tests, and leaves bounded spans in the open order. If none exists the whole circle is failed. Bounded circles use the terminal estimate below.
+
+For an interval of length $n>n_0$ that has not failed, its middle half contains at least $n/4$ cheap positions. Divide the middle half into disjoint candidate overlaps of length $\lfloor\sqrt n\rfloor$, ignoring an incomplete last one. At least $c\sqrt n$ overlaps each contain at least $c\sqrt n$ cheap cuts, by summing their counts. Leaving the fixed end margins and thinning to the required spacing still leaves $q\ge c'\sqrt n$ in each for large $n_0$. The addition-map argument of \lref{overlap} and \lref{pangle} give a squared-distance bound by the sum of the two child bounds divided by $1-e^{-c\sqrt n}$. Average over all selected overlaps. Each test occurs in both children for at most one choice, so its largest child coefficient is multiplied by at most
+\[
+ (1+C/\sqrt n)/(1-e^{-c\sqrt n}).
+\]
+Both child lengths are at most $4n/5$. The product on any path is bounded, by summing the logarithms backwards as in Appendix~\ref{strip}. The weight stays fixed throughout these splits.
+
+In a failed or short interval, all tested sites lie in a physical square of side at most $C(n+1+R_I)$ by consecutive centre distances. Use \lref{psquare} with the peeled and possibly opened background, taking the whole lattice if the size is comparable to $L$. This gives terminal cost $e^{C_1(n+1+R_I)}$. Inducting for each test using the maximum over its possible terminal costs and then bounding that maximum by the displayed sum proves the first assertion. All possible opening positions are included. The isometry in \lref{bins} returns the distances and tests to the branch norm.
+
+At most $n+1$ intervals of length $n$ contain a given bin. Lemma~\ref{rarearc} gives $\mathbb E e^{8C_1 R_I}\le C_B(1+n)$ for $B>8C_1$. By Cauchy--Schwarz the fourth moment of a summand for $n>n_0$ is at most $C_B(1+n)^{1/2} e^{4C_1(n+1)-Bn/2}$. The fourth roots sum even with the factor $n+1$. For $n\le n_0$ use the same exponential moment alone. The triangle inequality in fourth mean proves the claim. The terminal exponent is fixed by \lref{psquare} and geometry before $B$ is chosen.
+\end{proof}
+
+\begin{lem}[Summing over random strips]\label{psum}
+For $i=0,1$,
+\[
+ \sum_{\mathcal D,P}a_{\mathcal D}(1+|J_P|)^i d_{\mathcal D}(J_P)^2
+ \le C h^i N/T .
+\]
+\end{lem}
+\begin{proof}
+Under any $\pi_M$, membership of a fixed physical site $x$ in bin $b$ of $J_P$ has probability at most $Ce^{-c\dist(x,b)}$, measuring to the centre. Sum fourth roots of these bounds over sites and the $O(h)$ centres of one strip to obtain $\||J_P|\|_{L^4(\pi_M)}\le Ch$. By H\"older with exponents $2,4,4$, the mean of the membership indicator times $(1+|J_P|)^i H_{Pb}$ is at most $Ch^i e^{-c'\dist(x,b)}$. Summing over $P,b$ costs $Ch^i$ by the all-piece count of \lref{bins}. Use \lref{pcoeff} with the law $\pi_{[A_j,V_*]}$ for each nonzero test, then \eqref{exactmean} and \lref{pertpower}.
+\end{proof}
+
+\begin{proof}[Completion of \thref{pert} in the plane]
+By \lref{branchsector} the weighted sums of $y_{\mathcal D,X}$ and $|J_P|y_{\mathcal D,X}$ are at most $CN/T$ and $ChN/T$ by \lref{psum}. Pad each branch to $N$ entries. Concavity of $y\log(e/y)$, \eqref{preserve} and the two-colour and fixed-measurement arguments give for $T\ge1$
+\[
+ I(R:S_T\mid Z)\le C{\bf1}_{h<L}N/h^2+C_B N e^{-Bh}
+                        +CN(h+\log(2+T))/T.
+\]
+For very long waits take $X=S$ directly in \lref{psquare}. The comparison amplitude is a product across doubled system and doubled reference. Projecting onto its pure system factor as in \lref{record}, with mean failure at most $\min(1,CNe^{C_0 L}/T)$ by \eqref{exactmean}, gives at most $C(N+\log(2+T))Ne^{C_0 L}/T$. This is at most $CN(1+T)^{-2/3}$ for $T\ge e^{C_9 L}$ with $C_9$ sufficiently large. Below that time choose $h=\min(L,\lfloor(1+T)^{1/3}\rfloor)$ and require $B>C_9$ as well as $B>8C_1$. The exponential reserve then suffices even at the cap. Bounded remaining scales use dimension.
+
+The rates required of the path count and rare intervals grow at most linearly in $1+\beta J_c$ by \lref{psquare}. The overlap constant may deteriorate with temperature but only affects a prefactor and the finite starting size. Taking $\lambda$ exponentially small in $1+\beta J_c$ thus suffices in \lref{pathtail} and \lref{rarearc}. The construction in \lref{resolution} and the series in \lref{pertpower} permit $\eps_0=c e^{-C\beta J_c}$ with suitably chosen local constants.
+\end{proof}
